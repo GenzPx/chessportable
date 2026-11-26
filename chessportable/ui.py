@@ -25,6 +25,8 @@ from .board import (
 )
 from .bots import BOTS, CORE_BOTS, EXTRA_BOTS, BotProfile
 from .evolving import EvolvingBrain, MatchTracker, PlayerDNA
+from .puzzles import PUZZLES
+from .scenarios import SCENARIOS
 from .storage import (
     ACHIEVEMENTS,
     TIME_CONTROLS,
@@ -191,6 +193,16 @@ def render_main_menu(profile: Dict[str, Any]) -> str:
         f"{RESET}{BOLD}L{RESET}{DIM}=Lanjut  "
         f"{RESET}{BOLD}R{RESET}{DIM}=Rekor  "
         f"{RESET}{BOLD}Q{RESET}{DIM}=Keluar{RESET}"
+    )
+    daily_st = int(profile.get("daily_streak", 0))
+    hist_cnt = len(profile.get("match_history", []))
+    d_tag = f"({daily_st}d)" if daily_st > 0 else ""
+    h_tag = f"({hist_cnt})" if hist_cnt > 0 else ""
+    lines.append(
+        f"{DIM}Seru Lain: {RESET}{BOLD}{YELLOW}C{RESET}{DIM}=Harian{d_tag}  "
+        f"{RESET}{BOLD}{CYAN}H{RESET}{DIM}=Riwayat&Replay{h_tag}  "
+        f"{RESET}{BOLD}{GREEN}F{RESET}{DIM}=Latihan Pembukaan  "
+        f"{RESET}{BOLD}{MAGENTA}W{RESET}{DIM}=Tonton Bot vs Bot{RESET}"
     )
     return "\n".join(lines)
 
@@ -385,7 +397,8 @@ def render_records(profile: Dict[str, Any]) -> str:
         f"  Rating Adaptif : {BOLD}{CYAN}{ad_elo}{RESET} (Tertinggi {YELLOW}{ad_peak}{RESET}) · "
         f"{ad_st.get('wins', 0)}M-{ad_st.get('draws', 0)}S-{ad_st.get('losses', 0)}K"
     )
-    lines.append(f"  Rating Puzzle  : {BOLD}{YELLOW}{puz_elo}{RESET} ({puz_cnt}/20 selesai)")
+    lines.append(f"  Rating Puzzle  : {BOLD}{YELLOW}{puz_elo}{RESET} ({puz_cnt}/{len(PUZZLES)} selesai) · Bertahan Terbaik: {GREEN}{profile.get('puzzle_rush_best', 0)}{RESET}")
+    lines.append(f"  Streak Harian  : {BOLD}{CYAN}{profile.get('daily_streak', 0)} hari{RESET}   ·   Arsip Replay: {len(profile.get('match_history', []))} game")
     lines.append("")
     for bot in BOTS:
         st = profile.get("bot_stats", {}).get(bot.bot_id, {})
@@ -502,6 +515,8 @@ def render_board(
     banner_title: Optional[str] = None,
     opening_label: Optional[str] = None,
     hot_streak: int = 0,
+    white_label: Optional[str] = None,
+    black_label: Optional[str] = None,
 ) -> str:
 
     theme = get_theme(theme_id)
@@ -530,6 +545,11 @@ def render_board(
         cap = _format_captured(cap_by_white if side == WHITE else cap_by_black, style)
         adv = mat if side == WHITE else -mat
         clk = _clock_for(side)
+        custom_lbl = white_label if side == WHITE else black_label
+        if custom_lbl:
+            adv_s = f" {GREEN}+{adv}{RESET}" if adv > 0 else ""
+            active = f" {YELLOW}◀{RESET}" if board.turn == side else ""
+            return f"{custom_lbl}{clk}  {cap}{adv_s}{active}"
         if pvp_mode:
             adv_s = f" {GREEN}+{adv}{RESET}" if adv > 0 else ""
             active = f"{YELLOW}◀{RESET}" if board.turn == side else ""
@@ -691,6 +711,7 @@ def render_help() -> str:
         f"    {YELLOW}undo{RESET} / {YELLOW}u{RESET}          Batalkan langkah terakhir",
         f"    {YELLOW}hint{RESET} / {YELLOW}h{RESET}          Minta saran langkah terbaik",
         f"    {YELLOW}coach{RESET} / {YELLOW}saran{RESET}     Pelatih: cek bidak tak terjaga, peluang & rencana terbaik",
+        f"    {YELLOW}ancaman{RESET} / {YELLOW}threat{RESET}  Intip ancaman paling berbahaya dari lawan saat ini",
         f"    {YELLOW}moves{RESET} [kotak]     Lihat langkah sah + sorot kotak tujuan (mis: moves e2)",
         f"    {YELLOW}eval{RESET}              Cek keunggulan posisi saat ini / nyalakan bar posisi",
         f"    {YELLOW}style{RESET}             Ganti bidak Unicode ↔ ASCII ↔ Polos",
@@ -704,3 +725,158 @@ def render_help() -> str:
         f"    {YELLOW}draw{RESET} / {YELLOW}resign{RESET}     Tawarkan remis / Menyerah",
         f"    {YELLOW}menu{RESET} / {YELLOW}quit{RESET}       Kembali ke menu utama / Keluar",
     ])
+
+
+def render_match_history(profile: Dict[str, Any]) -> str:
+    hist = profile.get("match_history", [])
+    lines: List[str] = [
+        f"{BOLD}{CYAN}╔══════════════════════════════════════════════════╗{RESET}",
+        f"{BOLD}{CYAN}║{RESET}     {BOLD}{WHITE_FG}♟  RIWAYAT PERTANDINGAN & PUTAR ULANG{RESET}        {BOLD}{CYAN}║{RESET}",
+        f"{BOLD}{CYAN}╚══════════════════════════════════════════════════╝{RESET}",
+        "",
+    ]
+    if not hist:
+        lines.append(f"  {DIM}Belum ada riwayat pertandingan yang selesai.{RESET}")
+        lines.append(f"  {DIM}Selesaikan satu pertandingan untuk membuka fitur Putar Ulang!{RESET}")
+        return "\n".join(lines)
+
+    for idx, entry in enumerate(hist, 1):
+        out = entry.get("outcome", "draw")
+        if out == "win":
+            res_tag = f"{BOLD}{GREEN}MENANG{RESET}"
+        elif out == "loss":
+            res_tag = f"{BOLD}{RED}KALAH {RESET}"
+        else:
+            res_tag = f"{BOLD}{YELLOW}REMIS {RESET}"
+        rank = entry.get("rank", "-")
+        acc = float(entry.get("accuracy", 0.0))
+        opp = entry.get("opponent", "Bot")
+        elo = entry.get("opponent_elo", "?")
+        moves = len(entry.get("uci_history", []))
+        turns = (moves + 1) // 2
+        op = entry.get("opening", "")
+        op_s = f" · {CYAN}{op}{RESET}" if op else ""
+        lines.append(
+            f"  ({BOLD}{idx:>2}{RESET}) {res_tag} [{BOLD}{rank:<2}{RESET}] {acc:5.1f}%  vs {BOLD}{opp}{RESET} ({elo}) "
+            f"{DIM}{turns} langkah · {entry.get('date', '')}{RESET}{op_s}"
+        )
+    lines.append("")
+    lines.append(f"{DIM}Ketik nomor (mis: 1) untuk memutar ulang langkah demi langkah · Enter kembali.{RESET}")
+    return "\n".join(lines)
+
+
+def render_replay_frame(
+    board: Board,
+    entry: Dict[str, Any],
+    step: int,
+    total_steps: int,
+    style: str = "unicode",
+    theme_id: str = "sage",
+    flipped: bool = False,
+) -> str:
+    player_color = WHITE if entry.get("player_color", "white") == "white" else BLACK
+    opp_name = str(entry.get("opponent", "Lawan"))
+    opp_elo = entry.get("opponent_elo", "?")
+    opening = entry.get("opening") or None
+    evals = entry.get("eval_history", [])
+    grades_map = entry.get("grades_by_ply", {})
+
+    ev_cp: Optional[int] = None
+    if step > 0 and step - 1 < len(evals):
+        ev_cp = int(evals[step - 1])
+    elif step == 0:
+        ev_cp = 0
+
+    pct = step / max(1, total_steps)
+    bar = render_stat_bar(pct * 100.0, 100.0, width=18, color=CYAN)
+    banner = (
+        f"{BOLD}{CYAN}▶ PUTAR ULANG: Kamu vs {opp_name} ({opp_elo}){RESET}  "
+        f"{DIM}Langkah {step}/{total_steps}{RESET} {bar}"
+    )
+
+    note_parts: List[str] = []
+    if step == 0:
+        note_parts.append(f"{DIM}Posisi awal pertandingan — tekan Enter atau D untuk maju.{RESET}")
+    else:
+        san_hist = entry.get("san_history", [])
+        last_san = san_hist[step - 1] if step - 1 < len(san_hist) else ""
+        turn_num = (step + 1) // 2
+        who = "Putih" if step % 2 == 1 else "Hitam"
+        g_info = grades_map.get(str(step))
+        if isinstance(g_info, dict):
+            sym = g_info.get("symbol", "")
+            lbl = g_info.get("label", "")
+            code = g_info.get("code", "")
+            best_san = g_info.get("best_san", "")
+            col = CYAN if code == "brilliant" else (
+                GREEN if code in ("great", "good") else (
+                    MAGENTA if code == "miss" else (
+                        RED if code in ("blunder", "mistake") else YELLOW
+                    )
+                )
+            )
+            tip = f" {DIM}(saran terbaik: {best_san}){RESET}" if best_san and best_san != last_san and int(g_info.get("cp_loss", 0)) >= 45 else ""
+            note_parts.append(f"#{turn_num} ({who}): {BOLD}{last_san}{RESET}  {col}[{sym} {lbl}]{RESET}{tip}")
+        else:
+            note_parts.append(f"#{turn_num} ({who}): {BOLD}{last_san}{RESET}")
+        if step == total_steps:
+            note_parts.append(f"{BOLD}{YELLOW}Hasil Akhir: {entry.get('reason', '')} ({entry.get('outcome', '').upper()}){RESET}")
+
+    w_lbl = (
+        f"{BOLD}{WHITE_FG}Kamu (Putih){RESET}"
+        if player_color == WHITE
+        else f"{BOLD}{CYAN}{opp_name}{RESET} {DIM}Elo {opp_elo}{RESET} (Putih)"
+    )
+    b_lbl = (
+        f"{BOLD}{WHITE_FG}Kamu (Hitam){RESET}"
+        if player_color == BLACK
+        else f"{BOLD}{CYAN}{opp_name}{RESET} {DIM}Elo {opp_elo}{RESET} (Hitam)"
+    )
+    board_txt = render_board(
+        board=board,
+        bot=None,
+        player_color=player_color,
+        style=style,
+        theme_id=theme_id,
+        flipped=flipped,
+        eval_cp=ev_cp,
+        eval_side=WHITE,
+        show_eval=True,
+        pvp_mode=True,
+        banner_title=banner,
+        opening_label=opening,
+        status_note="\n".join(note_parts),
+        white_label=w_lbl,
+        black_label=b_lbl,
+    )
+    controls = (
+        f"\n{DIM}Kontrol: {RESET}{BOLD}Enter/D{RESET}{DIM}=Maju  "
+        f"{RESET}{BOLD}A{RESET}{DIM}=Mundur  "
+        f"{RESET}{BOLD}0{RESET}{DIM}=Awal  "
+        f"{RESET}{BOLD}9{RESET}{DIM}=Akhir  "
+        f"{RESET}{BOLD}F{RESET}{DIM}=Putar  "
+        f"{RESET}{BOLD}Q{RESET}{DIM}=Keluar{RESET}"
+    )
+    return board_txt + controls
+
+
+def render_scenarios_menu() -> str:
+    lines: List[str] = [
+        f"{BOLD}{GREEN}╔══════════════════════════════════════════════════╗{RESET}",
+        f"{BOLD}{GREEN}║{RESET}       {BOLD}{WHITE_FG}♟  LATIHAN PEMBUKAAN & AKHIR PERMAINAN{RESET}     {BOLD}{GREEN}║{RESET}",
+        f"{BOLD}{GREEN}╚══════════════════════════════════════════════════╝{RESET}",
+        "",
+    ]
+    for s in SCENARIOS:
+        side_lbl = f"{WHITE_FG}Putih{RESET}" if s.recommended_color == WHITE else f"{CYAN}Hitam{RESET}"
+        cat_col = CYAN if s.category == "Pembukaan" else YELLOW
+        cat_tag = f"[{s.category}]"
+        lines.append(
+            f"  ({BOLD}{s.key:>2}{RESET}) {cat_col}{cat_tag:<17}{RESET} {BOLD}{s.title}{RESET} {DIM}(Saran: {side_lbl}{DIM}){RESET}"
+        )
+        lines.append(f"       {DIM}{s.desc}{RESET}")
+    lines.append("")
+    lines.append(f"  ({BOLD}F{RESET})  {MAGENTA}Masukkan FEN Posisi Custom{RESET} {DIM}(tempel FEN dari mana saja!){RESET}")
+    lines.append("")
+    lines.append(f"{DIM}Pilih nomor 1-10, ketik F untuk FEN custom, atau Enter untuk kembali.{RESET}")
+    return "\n".join(lines)

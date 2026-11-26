@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse
+from datetime import date
 import random
 import re
 import sys
@@ -36,7 +37,7 @@ from .board import (
     name_to_sq,
 )
 from .bots import BOT_BY_KEY, BOTS, CORE_BOTS, EXTRA_BOTS, BotProfile, nearest_bot_for_elo
-from .dialogue import react_to_bot_move, react_to_player_move
+from .dialogue import react_bot_vs_bot, react_to_bot_move, react_to_player_move
 from .evolving import (
     DEFAULT_BRAIN,
     DEFAULT_DNA,
@@ -47,7 +48,8 @@ from .evolving import (
     format_move_callout,
 )
 from .openings import detect_opening
-from .puzzles import PUZZLES, Puzzle, puzzles_near_rating
+from .puzzles import PUZZLES, Puzzle, daily_puzzle, puzzles_for_rush, puzzles_near_rating
+from .scenarios import SCENARIO_BY_KEY, SCENARIOS
 from .storage import (
     TIME_CONTROLS,
     check_match_achievements,
@@ -62,7 +64,10 @@ from .storage import (
     load_profile,
     record_adaptive_result,
     record_bot_result,
+    record_daily_completion,
+    record_match_history,
     record_per_bot_adaptive_result,
+    record_puzzle_rush_score,
     reset_bot_adaptive,
     save_game,
     save_profile,
@@ -92,8 +97,11 @@ from .ui import (
     render_help,
     render_main_menu,
     render_match_analysis,
+    render_match_history,
     render_move_review,
     render_records,
+    render_replay_frame,
+    render_scenarios_menu,
     render_settings_menu,
     ring_bell,
 )
@@ -105,6 +113,23 @@ STYLE_LABELS = {
     "ascii_plain": "ASCII Klasik (Tanpa Background)",
 }
 TC_KEYS = tuple(TIME_CONTROLS.keys())
+
+def _suggest_similar_moves(board: Board, raw: str) -> List[str]:
+    cleaned = re.sub(r"[^a-zA-Z0-9=]", "", raw).lower()
+    if not cleaned:
+        return []
+    legal = board.legal_moves()
+    sans = [board.move_to_san(m) for m in legal]
+    hits: List[str] = []
+    for s in sans:
+        sl = s.rstrip("+#").lower()
+        if sl.startswith(cleaned[:2]) or (len(cleaned) >= 2 and cleaned[-2:] in sl):
+            hits.append(s)
+    if not hits and cleaned[0] in "abcdefghnbrqk":
+        for s in sans:
+            if s.lower().startswith(cleaned[0]):
+                hits.append(s)
+    return hits[:4]
 
 def _safe_input(prompt: str) -> Optional[str]:
     try:
@@ -139,9 +164,17 @@ def _parse_menu_selection(
         return ("puzzles", None)
     if low in ("2p", "pvp", "2player", "local", "vs", "berdua"):
         return ("pvp", None)
+    if low in ("c", "daily", "harian"):
+        return ("daily", None)
+    if low in ("h", "history", "riwayat", "replay"):
+        return ("history", None)
+    if low in ("f", "fen", "latihan", "opening", "skenario"):
+        return ("scenarios", None)
+    if low in ("w", "watch", "bvb", "spectate", "tonton"):
+        return ("watch", None)
     if low in ("style", "ascii", "unicode"):
         return ("style", low)
-    if low in ("help", "?", "h"):
+    if low in ("help", "?"):
         return ("help", None)
 
     if cleaned in BOT_BY_KEY:
@@ -399,10 +432,495 @@ def run_dna_lab(profile: Dict[str, Any]) -> None:
             continue
         return
 
-def run_puzzles_mode(profile: Dict[str, Any]) -> None:
-
+def _solve_single_puzzle(
+    puzzle: Puzzle,
+    profile: Dict[str, Any],
+    banner_prefix: str,
+    allow_hints: bool = True,
+    max_attempts: Optional[int] = None,
+) -> Tuple[str, bool]:
     style = profile.get("board_style", "unicode")
     theme_id = profile.get("theme", "sage")
+    board = Board(puzzle.fen)
+    player_color = board.turn
+    step = 0
+    failed_once = False
+    attempts_left = max_attempts
+    status_note: Optional[str] = f"{YELLOW}◎ Tugas: {puzzle.theme} — Temukan langkah terbaik!{RESET}"
+    highlight_targets: Set[int] = set()
+    highlight_origin = -1
+
+    while step < len(puzzle.solution):
+        clear_screen()
+        print(
+            render_board(
+                board,
+                bot=None,
+                player_color=player_color,
+                style=style,
+                theme_id=theme_id,
+                show_eval=False,
+                status_note=status_note,
+                highlight_targets=highlight_targets,
+                highlight_origin=highlight_origin,
+                banner_title=banner_prefix,
+            )
+        )
+        print()
+        highlight_targets = set()
+        highlight_origin = -1
+
+        side_txt = "Putih" if player_color == WHITE else "Hitam"
+        hint_lbl = " / hint / moves" if allow_hints else ""
+        raw = _safe_input(f"{BOLD}Puzzle ({side_txt}){RESET} {DIM}[langkah{hint_lbl} / skip / menu]{RESET}: ")
+        if raw is None:
+            return ("quit", failed_once)
+        cmd_raw = raw.strip()
+        if not cmd_raw:
+            continue
+        parts = cmd_raw.split()
+        cmd = parts[0].lower()
+        arg = " ".join(parts[1:]).strip()
+
+        if cmd in ("q", "quit", "exit"):
+            return ("quit", failed_once)
+        if cmd in ("m", "menu", "back"):
+            return ("menu", failed_once)
+        if cmd in ("skip", "next"):
+            return ("skip", True)
+        if allow_hints and cmd in ("h", "hint"):
+            expected_uci = puzzle.solution[step]
+            highlight_origin = name_to_sq(expected_uci[:2])
+            highlight_targets = {name_to_sq(expected_uci[2:4])}
+            status_note = f"{CYAN}★ Petunjuk: {puzzle.hint} (lihat kotak yang disorot!){RESET}"
+            continue
+        if allow_hints and cmd == "moves":
+            matched, origin, targets = _filter_legal_moves(board, arg)
+            highlight_origin = origin
+            highlight_targets = targets
+            status_note = _format_moves_list(board, matched, arg)
+            continue
+        if cmd in ("style", "unicode", "ascii"):
+            idx = STYLE_CYCLE.index(style) if style in STYLE_CYCLE else 0
+            style = STYLE_CYCLE[(idx + 1) % len(STYLE_CYCLE)]
+            profile["board_style"] = style
+            save_profile(profile)
+            continue
+
+        try:
+            mv = board.parse_move(cmd_raw)
+        except PromotionRequiredError as prom:
+            picked = _prompt_promotion(board, prom.moves)
+            if picked is None:
+                continue
+            mv = picked
+        except IllegalMoveError as exc:
+            sugg = _suggest_similar_moves(board, cmd_raw)
+            sugg_txt = f" {DIM}(Mungkin: {', '.join(sugg)}?){RESET}" if sugg else ""
+            status_note = f"{BOLD}{RED}Illegal!{RESET} {RED}{exc}{RESET}{sugg_txt}"
+            continue
+
+        uci = move_to_uci(mv)
+        expected_uci = puzzle.solution[step]
+        is_alt_mate = False
+        if step == len(puzzle.solution) - 1 and puzzle.must_mate:
+            b_test = board.copy()
+            b_test.make_move(mv, record_san=False)
+            if b_test.is_checkmate():
+                is_alt_mate = True
+
+        if uci == expected_uci or is_alt_mate:
+            san = board.move_to_san(mv)
+            board.make_move(mv, record_san=True)
+            step += 1
+            if step < len(puzzle.solution):
+                reply_uci = puzzle.solution[step]
+                legal_map = {move_to_uci(m): m for m in board.legal_moves()}
+                reply_mv = legal_map[reply_uci]
+                reply_san = board.move_to_san(reply_mv)
+                board.make_move(reply_mv, record_san=True)
+                step += 1
+                status_note = f"{GREEN}✔ Tepat ({san})! Lawan membalas: {BOLD}{reply_san}{RESET} — Lanjutkan!"
+            else:
+                clear_screen()
+                print(
+                    render_board(
+                        board,
+                        bot=None,
+                        player_color=player_color,
+                        style=style,
+                        theme_id=theme_id,
+                        show_eval=False,
+                        status_note=f"{GREEN}✔ Langkah pemenang: {BOLD}{san}{RESET}",
+                        banner_title=f"{BOLD}{GREEN}★ PUZZLE SELESAI: {puzzle.title}!{RESET}",
+                    )
+                )
+                return ("solved", failed_once)
+        else:
+            failed_once = True
+            if attempts_left is not None:
+                attempts_left -= 1
+                if attempts_left <= 0:
+                    return ("failed", True)
+                status_note = f"{RED}✖ Belum tepat! Sisa percobaan: {attempts_left}.{RESET}"
+            else:
+                status_note = f"{RED}✖ Bukan langkah terbaik di puzzle ini! Coba lagi atau ketik 'hint'.{RESET}"
+    return ("solved", failed_once)
+
+
+def run_daily_challenge(profile: Dict[str, Any]) -> None:
+    today = date.today().isoformat()
+    puz = daily_puzzle(today)
+    cur_streak = int(profile.get("daily_streak", 0))
+    already = str(profile.get("daily_last_date", "")) == today
+    tag = f" {GREEN}(Sudah tuntas hari ini!){RESET}" if already else ""
+    banner = (
+        f"{BOLD}{YELLOW}☀ TANTANGAN HARIAN ({today}) · {puz.title}{RESET}  "
+        f"{DIM}(Streak: {cur_streak} hari · Rating {puz.rating}){RESET}{tag}"
+    )
+    res, _ = _solve_single_puzzle(puz, profile, banner, allow_hints=True)
+    if res == "solved":
+        new_streak, unlocked = record_daily_completion(profile, today)
+        print(f"\n{BOLD}{GREEN}★ Mantap! Tantangan Harian {today} tuntas!{RESET} {CYAN}Streak Harian: {new_streak} hari berturut-turut!{RESET}")
+        if unlocked:
+            print(f"{BOLD}{YELLOW}🏆 MEDALI BARU: ☀ Rajin Latihan!{RESET}")
+        _safe_input(f"\n{DIM}Tekan Enter untuk kembali ke menu...{RESET}")
+
+
+def run_puzzle_rush(profile: Dict[str, Any]) -> None:
+    lives = 3
+    score = 0
+    best = int(profile.get("puzzle_rush_best", 0))
+    queue = puzzles_for_rush()
+    for idx, puz in enumerate(queue, 1):
+        hearts = f"{RED}{'♥ ' * lives}{GRAY}{'♡ ' * (3 - lives)}{RESET}"
+        banner = (
+            f"{BOLD}{MAGENTA}⚡ PUZZLE BERTAHAN (3 NYAWA){RESET}  {hearts}  "
+            f"{BOLD}{GREEN}Skor: {score}{RESET}  {DIM}(Terbaik: {best} · #{idx} {puz.title}){RESET}"
+        )
+        res, _ = _solve_single_puzzle(puz, profile, banner, allow_hints=False, max_attempts=1)
+        if res in ("quit", "menu"):
+            break
+        if res == "solved":
+            score += 1
+            print(f"\n{BOLD}{GREEN}✔ Benar! Skor: {score}{RESET}")
+            if sys.stdout.isatty():
+                time.sleep(0.55)
+        else:
+            lives -= 1
+            print(f"\n{BOLD}{RED}✖ Kurang tepat! Nyawa berkurang ({lives} tersisa).{RESET}")
+            if sys.stdout.isatty():
+                time.sleep(0.75)
+            if lives <= 0:
+                break
+
+    new_best, unlocked = record_puzzle_rush_score(profile, score)
+    clear_screen()
+    print(f"{BOLD}{MAGENTA}═══ HASIL PUZZLE BERTAHAN ═══{RESET}")
+    print(f"  Skor Akhir Kamu : {BOLD}{GREEN}{score}{RESET}")
+    print(f"  Rekor Terbaik   : {BOLD}{YELLOW}{new_best}{RESET}")
+    if unlocked:
+        print(f"  {BOLD}{YELLOW}🏆 MEDALI BARU: ⚡ Taktik Tanpa Henti!{RESET}")
+    print()
+    _safe_input(f"{DIM}Tekan Enter untuk kembali ke menu...{RESET}")
+
+
+def run_replay_viewer(entry: Dict[str, Any], profile: Dict[str, Any]) -> None:
+    start_fen = entry.get("start_fen") or None
+    uci_hist = list(entry.get("uci_history", []))
+    style = profile.get("board_style", "unicode")
+    theme_id = profile.get("theme", "sage")
+    flipped = False
+
+    boards: List[Board] = [Board(start_fen)]
+    cur = Board(start_fen)
+    for uci in uci_hist:
+        leg = {move_to_uci(m): m for m in cur.legal_moves()}
+        if uci not in leg:
+            break
+        cur.make_move(leg[uci], record_san=True)
+        boards.append(cur.copy())
+
+    total = len(boards) - 1
+    step = 0
+    while True:
+        clear_screen()
+        print(
+            render_replay_frame(
+                board=boards[step],
+                entry=entry,
+                step=step,
+                total_steps=total,
+                style=style,
+                theme_id=theme_id,
+                flipped=flipped,
+            )
+        )
+        print()
+        raw = _safe_input(f"{BOLD}{CYAN}Replay [{step}/{total}] > {RESET}")
+        if raw is None:
+            return
+        low = raw.strip().lower()
+        if low in ("q", "quit", "exit", "m", "menu"):
+            return
+        if low in ("", "d", "n", "next", ">", "+"):
+            step = min(total, step + 1)
+        elif low in ("a", "p", "prev", "back", "<", "-"):
+            step = max(0, step - 1)
+        elif low in ("0", "start", "awal"):
+            step = 0
+        elif low in ("9", "end", "akhir"):
+            step = total
+        elif low in ("f", "flip", "putar"):
+            flipped = not flipped
+        elif low.isdigit():
+            step = max(0, min(total, int(low)))
+
+
+def run_history_mode(profile: Dict[str, Any]) -> None:
+    while True:
+        clear_screen()
+        print(render_match_history(profile))
+        print()
+        hist = profile.get("match_history", [])
+        if not hist:
+            _safe_input(f"{DIM}Tekan Enter untuk kembali ke menu...{RESET}")
+            return
+        raw = _safe_input(f"{BOLD}{CYAN}Pilih nomor game (1-{len(hist)}) atau Enter=Kembali: {RESET}")
+        if raw is None or not raw.strip():
+            return
+        if raw.strip().isdigit():
+            idx = int(raw.strip())
+            if 1 <= idx <= len(hist):
+                run_replay_viewer(hist[idx - 1], profile)
+                continue
+        print(f"{YELLOW}Nomor riwayat tidak ditemukan.{RESET}")
+
+
+def _pick_bot_prompt(label: str, default_key: str) -> Optional[BotProfile]:
+    default_bot = BOT_BY_KEY[default_key]
+    raw = _safe_input(
+        f"{BOLD}{label}{RESET} [0-19 atau nama, Enter={default_bot.name} ({default_bot.elo})]: "
+    )
+    if raw is None:
+        return None
+    s = raw.strip()
+    if not s:
+        return default_bot
+    if s in BOT_BY_KEY:
+        return BOT_BY_KEY[s]
+    low = s.lower()
+    for b in BOTS:
+        if low == b.bot_id or low == b.name.lower():
+            return b
+    print(f"{YELLOW}Bot tidak dikenal, memakai {default_bot.name}.{RESET}")
+    return default_bot
+
+
+def run_watch_bvb_mode(ai: ChessAI, profile: Dict[str, Any]) -> None:
+    clear_screen()
+    print(f"{BOLD}{MAGENTA}╔══════════════════════════════════════════════════╗{RESET}")
+    print(f"{BOLD}{MAGENTA}║{RESET}         {BOLD}{WHITE_FG}♟  MEJA PENONTON: BOT VS BOT{RESET}             {BOLD}{MAGENTA}║{RESET}")
+    print(f"{BOLD}{MAGENTA}╚══════════════════════════════════════════════════╝{RESET}")
+    print()
+    print(f"{DIM}Pilih 2 bot mana saja dari 20 bot (0-19 atau nama, mis: 4, 13, 19, budi, noctis).{RESET}")
+    w_bot = _pick_bot_prompt("Bot Putih (♔)", "4")
+    if w_bot is None:
+        return
+    b_bot = _pick_bot_prompt("Bot Hitam (♚)", "13")
+    if b_bot is None:
+        return
+
+    print(f"\n{BOLD}Pilih kecepatan tonton:{RESET}")
+    print(f"  ({BOLD}1{RESET}) Langkah per Enter {DIM}(kendali penuh){RESET}")
+    print(f"  ({BOLD}2{RESET}) Otomatis Cepat    {DIM}(0.35 detik/langkah){RESET}")
+    print(f"  ({BOLD}3{RESET}) Otomatis Santai   {DIM}(0.90 detik/langkah){RESET}")
+    spd = _safe_input(f"Pilihan [1/2/3] {DIM}(Enter=1){RESET}: ")
+    if spd is None:
+        return
+    auto_delay: Optional[float] = None
+    if spd.strip() == "2":
+        auto_delay = 0.35
+    elif spd.strip() == "3":
+        auto_delay = 0.90
+
+    board = Board()
+    style = profile.get("board_style", "unicode")
+    theme_id = profile.get("theme", "sage")
+    opening_eco, opening_name = "", ""
+    last_eval_cp = 0
+    last_eval_side = WHITE
+    bot_msg: Optional[str] = f"Duel seru dimulai! {w_bot.name} (♔) menghadapi {b_bot.name} (♚)!"
+    speaker_bot = w_bot
+    max_plies = 120
+
+    w_lbl = f"{w_bot.color_code}[✦]{RESET} {BOLD}{w_bot.name}{RESET} {DIM}Elo {w_bot.elo}{RESET} (Putih)"
+    b_lbl = f"{b_bot.color_code}[✦]{RESET} {BOLD}{b_bot.name}{RESET} {DIM}Elo {b_bot.elo}{RESET} (Hitam)"
+
+    while len(board.move_history) < max_plies:
+        res = board.game_result()
+        if res is not None:
+            res_code, reason = res
+            clear_screen()
+            banner = f"{BOLD}{MAGENTA}★ DUEL SELESAI: {w_bot.name} ({w_bot.elo}) vs {b_bot.name} ({b_bot.elo}){RESET}"
+            op_lbl = f"{opening_eco} · {opening_name}" if opening_name else None
+            print(
+                render_board(
+                    board, speaker_bot, WHITE, style=style, theme_id=theme_id,
+                    eval_cp=last_eval_cp, eval_side=last_eval_side, show_eval=True,
+                    banner_title=banner, opening_label=op_lbl,
+                    status_note=f"{BOLD}{YELLOW}Hasil Akhir: {res_code} ({reason}){RESET}",
+                    bot_message=bot_msg,
+                    white_label=w_lbl, black_label=b_lbl,
+                )
+            )
+            if unlock_achievement(profile, "spectator"):
+                print(f"\n{BOLD}{YELLOW}🏆 MEDALI BARU: ♟ Penonton Setia!{RESET}")
+            _safe_input(f"\n{DIM}Tekan Enter untuk kembali ke menu...{RESET}")
+            return
+
+        mover = w_bot if board.turn == WHITE else b_bot
+        opp = b_bot if board.turn == WHITE else w_bot
+        ai_side = board.turn
+        prev_op = opening_name
+
+        sr = ai.choose_move(board, mover, time_override=0.22)
+        if sr.move == 0:
+            break
+        cap = board.squares[move_to(sr.move)]
+        san = board.move_to_san(sr.move)
+        board.make_move(sr.move, record_san=True)
+        if len(board.move_history) <= 24:
+            hit = detect_opening(board)
+            if hit:
+                opening_eco, opening_name = hit
+        last_eval_cp = sr.score_cp
+        last_eval_side = ai_side
+
+        line = react_bot_vs_bot(
+            mover=mover, opponent=opp, san=san, ply=len(board.move_history),
+            captured_piece=cap, gave_check=board.in_check(),
+            opening_name=opening_name, opening_just_changed=(opening_name != prev_op),
+        )
+        if line is not None:
+            bot_msg = line
+            speaker_bot = mover
+
+        clear_screen()
+        banner = f"{BOLD}{MAGENTA}♟ DUEL: {w_bot.name} ({w_bot.elo}) ♔  vs  ♚ {b_bot.name} ({b_bot.elo}){RESET}"
+        op_lbl = f"{opening_eco} · {opening_name}" if opening_name else None
+        note = f"{CYAN}➜ {mover.name} ({'Putih' if ai_side == WHITE else 'Hitam'}) melangkah: {BOLD}{san}{RESET}"
+        print(
+            render_board(
+                board, speaker_bot, WHITE, style=style, theme_id=theme_id,
+                eval_cp=last_eval_cp, eval_side=last_eval_side, show_eval=True,
+                banner_title=banner, opening_label=op_lbl,
+                status_note=note, bot_message=bot_msg,
+                white_label=w_lbl, black_label=b_lbl,
+            )
+        )
+        print()
+
+        if auto_delay is not None:
+            try:
+                if sys.stdout.isatty():
+                    time.sleep(auto_delay)
+            except KeyboardInterrupt:
+                print(f"{YELLOW}Tontonan dihentikan.{RESET}")
+                return
+        else:
+            ctl = _safe_input(f"{DIM}[Enter] Langkah berikutnya · [Q] Berhenti:{RESET} ")
+            if ctl is None or ctl.strip().lower() in ("q", "quit", "m", "menu"):
+                return
+
+    if unlock_achievement(profile, "spectator"):
+        print(f"\n{BOLD}{YELLOW}🏆 MEDALI BARU: ♟ Penonton Setia!{RESET}")
+    _safe_input(f"\n{DIM}Batas langkah tontonan tercapai. Tekan Enter untuk kembali...{RESET}")
+
+
+def run_scenarios_mode(ai: ChessAI, profile: Dict[str, Any]) -> str:
+    clear_screen()
+    print(render_scenarios_menu())
+    print()
+    raw = _safe_input(f"{BOLD}{GREEN}Pilih Skenario (1-10 / F=FEN Custom / Enter=Kembali): {RESET}")
+    if raw is None or not raw.strip():
+        return "menu"
+    choice = raw.strip()
+    low = choice.lower()
+
+    custom_board: Optional[Board] = None
+    rec_color = WHITE
+    if low == "f":
+        fen_in = _safe_input(f"{BOLD}Tempel FEN posisi:{RESET} ")
+        if fen_in is None or not fen_in.strip():
+            return "menu"
+        try:
+            custom_board = Board(fen_in.strip())
+            rec_color = custom_board.turn
+        except Exception as exc:
+            print(f"{RED}FEN tidak valid: {exc}{RESET}")
+            _safe_input(f"{DIM}Tekan Enter untuk kembali...{RESET}")
+            return "menu"
+    elif choice in SCENARIO_BY_KEY:
+        sc = SCENARIO_BY_KEY[choice]
+        custom_board = Board(sc.fen)
+        rec_color = sc.recommended_color
+        print(f"\n{GREEN}✔ Posisi dimuat: {BOLD}{sc.title}{RESET}")
+    else:
+        print(f"{YELLOW}Pilihan skenario tidak ditemukan.{RESET}")
+        return "menu"
+
+    opp = _pick_bot_prompt("Pilih bot lawan", "4")
+    if opp is None:
+        return "quit"
+
+    def_lbl = "Putih" if rec_color == WHITE else "Hitam"
+    c_raw = _safe_input(f"{BOLD}Pilih warna{RESET} [1=Putih / 2=Hitam] {DIM}(Enter={def_lbl}){RESET}: ")
+    if c_raw is None:
+        return "quit"
+    c_low = c_raw.strip().lower()
+    if c_low in ("1", "w", "white", "putih"):
+        p_color = WHITE
+    elif c_low in ("2", "b", "black", "hitam"):
+        p_color = BLACK
+    else:
+        p_color = rec_color
+
+    nav, _ = play_match(
+        ai=ai,
+        profile=profile,
+        player_color=p_color,
+        bot=opp,
+        is_adaptive=False,
+        board=custom_board,
+    )
+    return nav
+
+
+def run_puzzles_mode(profile: Dict[str, Any]) -> None:
+    clear_screen()
+    rating = int(profile.get("puzzle_rating", 1000))
+    solved_cnt = len(profile.get("solved_puzzles", []))
+    rush_best = int(profile.get("puzzle_rush_best", 0))
+    daily_st = int(profile.get("daily_streak", 0))
+    print(f"{BOLD}{YELLOW}═══ MODE PUZZLE TAKTIK ({len(PUZZLES)} SOAL) ═══{RESET}")
+    print(f"  ({BOLD}1{RESET}) {GREEN}Latihan Rating Santai{RESET}  {DIM}(Rating: {rating} · Selesai: {solved_cnt}/{len(PUZZLES)}){RESET}")
+    print(f"  ({BOLD}2{RESET}) {MAGENTA}Mode Bertahan 3 Nyawa{RESET}  {DIM}(♥♥♥ · Rekor Terbaik: {rush_best}){RESET}")
+    print(f"  ({BOLD}3{RESET}) {CYAN}Tantangan Harian{RESET}       {DIM}(Streak: {daily_st} hari){RESET}")
+    print(f"  ({BOLD}0{RESET}) Kembali ke Menu")
+    print()
+    pick = _safe_input(f"{BOLD}Pilih mode [1/2/3/0]{RESET} {DIM}(Enter=1){RESET}: ")
+    if pick is None:
+        return
+    p_low = pick.strip().lower()
+    if p_low in ("0", "m", "menu", "q"):
+        return
+    if p_low in ("2", "rush", "bertahan"):
+        run_puzzle_rush(profile)
+        return
+    if p_low in ("3", "daily", "harian"):
+        run_daily_challenge(profile)
+        return
 
     while True:
         rating = int(profile.get("puzzle_rating", 1000))
@@ -410,142 +928,34 @@ def run_puzzles_mode(profile: Dict[str, Any]) -> None:
         candidates = puzzles_near_rating(rating, solved_ids)
         puzzle: Puzzle = candidates[0]
 
-        board = Board(puzzle.fen)
-        player_color = board.turn
-        step = 0
-        failed_once = False
-        status_note: Optional[str] = f"{YELLOW}🎯 Tugas: {puzzle.theme} — Temukan langkah terbaik!{RESET}"
-        highlight_targets: Set[int] = set()
-        highlight_origin = -1
-
-        while step < len(puzzle.solution):
-            clear_screen()
-            banner = (
-                f"{BOLD}{YELLOW}🧩 PUZZLE #{puzzle.puzzle_id.upper()}: {puzzle.title}{RESET}  "
-                f"{DIM}(Rating Puzzle: {puzzle.rating} | Rating Kamu: {rating} | Solved: {len(solved_ids)}/{len(PUZZLES)}){RESET}"
-            )
-            print(
-                render_board(
-                    board,
-                    bot=None,
-                    player_color=player_color,
-                    style=style,
-                    theme_id=theme_id,
-                    show_eval=False,
-                    status_note=status_note,
-                    highlight_targets=highlight_targets,
-                    highlight_origin=highlight_origin,
-                    banner_title=banner,
-                )
-            )
-            print()
-            highlight_targets = set()
-            highlight_origin = -1
-
-            side_lbl = "Putih" if board.turn == WHITE else "Hitam"
-            raw = _safe_input(f"{BOLD}Puzzle ({side_lbl}){RESET} {DIM}[langkah / hint / moves / skip / menu]{RESET}: ")
-            if raw is None:
+        banner = (
+            f"{BOLD}{YELLOW}❖ PUZZLE #{puzzle.puzzle_id.upper()}: {puzzle.title}{RESET}  "
+            f"{DIM}(Rating Puzzle: {puzzle.rating} | Rating Kamu: {rating} | Selesai: {len(solved_ids)}/{len(PUZZLES)}){RESET}"
+        )
+        res, failed_once = _solve_single_puzzle(puzzle, profile, banner, allow_hints=True)
+        if res in ("quit", "menu"):
+            return
+        if res == "skip":
+            rating = max(400, rating - 15)
+            profile["puzzle_rating"] = rating
+            save_profile(profile)
+            continue
+        if res == "solved":
+            gain = 25 if not failed_once else 10
+            if puzzle.rating > rating:
+                gain += 10
+            new_rating = min(2800, rating + gain)
+            profile["puzzle_rating"] = new_rating
+            if puzzle.puzzle_id not in solved_ids:
+                solved_ids.append(puzzle.puzzle_id)
+                profile["solved_puzzles"] = solved_ids
+            save_profile(profile)
+            print(f"\n{BOLD}{GREEN}🏆 PUZZLE SELESAI: {puzzle.title}!{RESET}  {CYAN}Rating: {rating} → {new_rating} (+{gain}▲){RESET}")
+            if len(solved_ids) >= 10 and unlock_achievement(profile, "puzzle_10"):
+                print(f"{BOLD}{YELLOW}🏆 MEDALI BARU: 🧩 Ahli Taktik!{RESET}")
+            ans = _safe_input(f"\n[{BOLD}Enter{RESET}] Puzzle berikutnya  [{BOLD}M{RESET}] Kembali ke Menu: ")
+            if ans is None or ans.strip().lower() in ("m", "menu", "q", "quit"):
                 return
-            cmd_raw = raw.strip()
-            if not cmd_raw:
-                continue
-            parts = cmd_raw.split()
-            cmd = parts[0].lower()
-            arg = " ".join(parts[1:]).strip()
-
-            if cmd in ("menu", "q", "quit", "exit", "back"):
-                return
-            if cmd in ("skip", "next"):
-                rating = max(400, rating - 15)
-                profile["puzzle_rating"] = rating
-                save_profile(profile)
-                print(f"{YELLOW}Puzzle dilewati. Solusi: {puzzle.solution[step]}{RESET}")
-                break
-            if cmd in ("hint", "h"):
-                status_note = f"{CYAN}💡 Hint: {puzzle.hint}{RESET}"
-                continue
-            if cmd in ("moves", "m"):
-                matched, origin, targets = _filter_legal_moves(board, arg)
-                highlight_origin = origin
-                highlight_targets = targets
-                status_note = _format_moves_list(board, matched, arg)
-                continue
-            if cmd in ("style", "unicode", "ascii"):
-                idx = STYLE_CYCLE.index(style) if style in STYLE_CYCLE else 0
-                style = STYLE_CYCLE[(idx + 1) % len(STYLE_CYCLE)]
-                profile["board_style"] = style
-                save_profile(profile)
-                continue
-
-            try:
-                mv = board.parse_move(cmd_raw)
-            except PromotionRequiredError as prom:
-                picked = _prompt_promotion(board, prom.moves)
-                if picked is None:
-                    continue
-                mv = picked
-            except IllegalMoveError as exc:
-                status_note = f"{BOLD}{RED}Illegal!{RESET} {RED}{exc}{RESET}"
-                continue
-
-            uci = move_to_uci(mv)
-            expected_uci = puzzle.solution[step]
-
-            is_alt_mate = False
-            if step == len(puzzle.solution) - 1 and puzzle.must_mate:
-                b_test = board.copy()
-                b_test.make_move(mv, record_san=False)
-                if b_test.is_checkmate():
-                    is_alt_mate = True
-
-            if uci == expected_uci or is_alt_mate:
-                san = board.move_to_san(mv)
-                board.make_move(mv, record_san=True)
-                step += 1
-                if step < len(puzzle.solution):
-
-                    reply_uci = puzzle.solution[step]
-                    legal_map = {move_to_uci(m): m for m in board.legal_moves()}
-                    reply_mv = legal_map[reply_uci]
-                    reply_san = board.move_to_san(reply_mv)
-                    board.make_move(reply_mv, record_san=True)
-                    step += 1
-                    status_note = f"{GREEN}✔ Tepat ({san})! Lawan merespon: {BOLD}{reply_san}{RESET} — Lanjutkan!"
-                else:
-
-                    gain = 25 if not failed_once else 10
-                    if puzzle.rating > rating:
-                        gain += 10
-                    new_rating = min(2800, rating + gain)
-                    profile["puzzle_rating"] = new_rating
-                    if puzzle.puzzle_id not in solved_ids:
-                        solved_ids.append(puzzle.puzzle_id)
-                        profile["solved_puzzles"] = solved_ids
-                    save_profile(profile)
-
-                    clear_screen()
-                    banner_done = f"{BOLD}{GREEN}🏆 PUZZLE SELESAI: {puzzle.title}!{RESET}  {CYAN}Rating: {rating} → {new_rating} (+{gain}▲){RESET}"
-                    print(
-                        render_board(
-                            board,
-                            bot=None,
-                            player_color=player_color,
-                            style=style,
-                            theme_id=theme_id,
-                            show_eval=False,
-                            status_note=f"{GREEN}✔ Langkah pemenang: {BOLD}{san}{RESET}",
-                            banner_title=banner_done,
-                        )
-                    )
-                    if len(solved_ids) >= 10 and unlock_achievement(profile, "puzzle_10"):
-                        print(f"\n{BOLD}{YELLOW}🏆 MEDALI BARU: 🧩 Ahli Taktik!{RESET}")
-                    ans = _safe_input(f"\n[{BOLD}Enter{RESET}] Puzzle berikutnya  [{BOLD}M{RESET}] Kembali ke Menu: ")
-                    if ans is None or ans.strip().lower() in ("m", "menu", "q", "quit"):
-                        return
-                    break
-            else:
-                failed_once = True
-                status_note = f"{RED}✖ Bukan langkah terbaik di puzzle ini! Coba lagi atau ketik 'hint'.{RESET}"
 
 def play_pvp_match(profile: Dict[str, Any]) -> str:
 
@@ -840,6 +1250,17 @@ def play_match(
         )
         save_profile(profile)
 
+        saved_entry = record_match_history(
+            profile=profile,
+            board=board,
+            player_color=player_color,
+            bot_name=active_bot.name,
+            bot_elo=active_bot.elo,
+            outcome=outcome,
+            reason=reason,
+            tracker=tracker,
+        )
+
         clear_screen()
         evo_tag = f"★ {active_bot.title}" if is_adaptive else None
         banner_title = (
@@ -890,11 +1311,14 @@ def play_match(
 
         while True:
             ans = _safe_input(
-                f"[{BOLD}1{RESET}] Rematch  [{BOLD}2{RESET}] Menu  [{BOLD}V{RESET}] Review  [{BOLD}E{RESET}] Ekspor PGN  [{BOLD}3{RESET}] Keluar: "
+                f"[{BOLD}1{RESET}] Rematch  [{BOLD}2{RESET}] Menu  [{BOLD}P{RESET}] Putar Ulang  [{BOLD}V{RESET}] Catatan  [{BOLD}E{RESET}] Ekspor PGN  [{BOLD}3{RESET}] Keluar: "
             )
             if ans is None:
                 return ("quit", outcome)
             low = ans.strip().lower()
+            if low in ("p", "replay", "putar"):
+                run_replay_viewer(saved_entry, profile)
+                continue
             if low in ("v", "review", "rvw"):
                 print()
                 print(render_move_review(tracker))
@@ -1204,6 +1628,24 @@ def play_match(
             needs_render = True
             continue
 
+        if cmd in ("ancaman", "threat", "bahaya"):
+            sys.stdout.write(f"{DIM}Mengecek ancaman lawan saat ini...{RESET}")
+            sys.stdout.flush()
+            thr = ai.detect_opponent_threat(board)
+            if sys.stdout.isatty():
+                sys.stdout.write("\r\033[K")
+            else:
+                print()
+            t_mv = int(thr["threat_move"])
+            if t_mv:
+                highlight_origin = move_from(t_mv)
+                highlight_targets = {move_to(t_mv)}
+            t_pv = list(thr["pv"])
+            pv_txt = f"\n  {DIM}Kalau dibiarkan: {' → '.join(t_pv)}{RESET}" if len(t_pv) > 1 else ""
+            status_note = f"{BOLD}{RED}⚠ CEK ANCAMAN LAWAN{RESET}\n  {YELLOW}{thr['note']}{RESET}{pv_txt}"
+            needs_render = True
+            continue
+
         if cmd in ("m", "moves"):
             matched, origin, targets = _filter_legal_moves(board, arg)
             if targets:
@@ -1371,7 +1813,9 @@ def play_match(
                     continue
                 mv = picked
             except IllegalMoveError as exc:
-                print(f"{BOLD}{RED}Illegal!{RESET} {RED}{exc}{RESET}")
+                sugg = _suggest_similar_moves(board, cmd_raw)
+                sugg_txt = f" {DIM}(Mungkin maksudmu: {', '.join(sugg)}?){RESET}" if sugg else ""
+                print(f"{BOLD}{RED}Illegal!{RESET} {RED}{exc}{RESET}{sugg_txt}")
                 continue
 
 
@@ -1700,6 +2144,20 @@ def main(argv: Optional[List[str]] = None) -> int:
                     break
                 if action == "puzzles":
                     run_puzzles_mode(profile)
+                    break
+                if action == "daily":
+                    run_daily_challenge(profile)
+                    break
+                if action == "history":
+                    run_history_mode(profile)
+                    break
+                if action == "scenarios":
+                    nav = run_scenarios_mode(ai, profile)
+                    if nav == "quit":
+                        return 0
+                    break
+                if action == "watch":
+                    run_watch_bvb_mode(ai, profile)
                     break
                 if action == "gauntlet":
                     nav = run_gauntlet_mode(ai, profile)

@@ -302,6 +302,70 @@ def react_to_player_move(
 
     return None
 
+BOT_VOICE_OPENING: Dict[str, List[str]] = {
+    "budi": [
+        "Wah main serius nih! Bentar, aku seruput kopi dulu ya~",
+        "Asyik, papan udah panas! Gorengan masih hangat lho di sebelah.",
+    ],
+    "tante_sari": [
+        "Hayo jangan grogi ya, Tante mainnya santai tapi tajam lho!",
+        "Eh rapi banget bukanya, belajar di mana nih?",
+    ],
+    "kakek_hasan": [
+        "Hmm, langkah klasik. Dulu tahun 80-an di pos ronda sering banget keluar ini.",
+        "Pelan-pelan nak, catur itu soal sabar — bukan soal buru-buru.",
+    ],
+    "mittens": [
+        "Meow~ kamu yakin mau masuk jalur ini? Cakar udah siap lho...",
+        "Purr... kelihatannya polos, padahal papan ini punyaku.",
+    ],
+    "raka": [
+        "Wihh, ini pembukaan yang kemarin dibahas di ekskul! Gas!",
+        "Oke oke, aku tau teori ini dikit-dikit — ayo adu cepat!",
+    ],
+    "surya": [
+        "Kalau ada kesempatan gambit, aku langsung sikat ya!",
+        "Jangan main terlalu aman dong, bikin papan ini meledak!",
+    ],
+    "kyoko": [
+        "Struktur rapi... tapi setiap petak lemah akan langsung aku hitung.",
+        "Menarik. Mari kita uji ketelitianmu dari awal.",
+    ],
+    "noctis": [
+        "Langkah pertama sudah tertulis. Sisanya tinggal menunggu celahmu terbuka.",
+        "Papan ini sunyi... sampai satu kesalahan kecil mengubah segalanya.",
+    ],
+    "jim": [
+        "Tunjukkan yang terbaik yang kamu punya. Aku tidak akan menahan diri.",
+        "Menarik. Mari kita lihat sejauh mana rencanamu bertahan.",
+    ],
+}
+
+def react_bot_vs_bot(
+    mover: BotProfile,
+    opponent: BotProfile,
+    san: str,
+    ply: int,
+    captured_piece: int,
+    gave_check: bool,
+    opening_name: str,
+    opening_just_changed: bool,
+) -> Optional[str]:
+    if ply == 1:
+        pool = BOT_VOICE_OPENING.get(mover.bot_id)
+        if pool:
+            return random.choice(pool)
+        return f"Siap, {opponent.name}? Aku buka dengan {san}!"
+    if gave_check:
+        return f"Skak untukmu, {opponent.name}! ({san}) — " + mover.say("check")
+    if captured_piece and abs(captured_piece) >= KNIGHT:
+        return f"Maaf ya {opponent.name}, bidak itu aku ambil! " + mover.say("capture")
+    if opening_just_changed and opening_name and ply <= 10:
+        return f"{opening_name}! Gaya banget nih duel lawan {opponent.name}."
+    if random.random() < 0.25:
+        return mover.say("idle")
+    return None
+
 def react_to_bot_move(
     bot: BotProfile,
     san: str,
@@ -339,6 +403,9 @@ def react_to_bot_move(
         for kw, quotes in OPENING_REACTION_BY_KEYWORD:
             if kw.lower() in opening_name.lower():
                 return random.choice(quotes)
+
+    if ply in (2, 3, 4) and bot.bot_id in BOT_VOICE_OPENING and random.random() < 0.55:
+        return random.choice(BOT_VOICE_OPENING[bot.bot_id])
 
     if pieces_left <= 10 and ply >= 30 and random.random() < 0.3:
         return random.choice(ENDGAME_QUOTES)

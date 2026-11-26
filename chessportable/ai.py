@@ -22,6 +22,7 @@ from .board import (
     ROOK,
     WHITE,
     move_promo,
+    move_to,
     move_to_uci,
     sq_to_name,
 )
@@ -1225,4 +1226,62 @@ class ChessAI:
             "from_book": hint_res.from_book,
             "pv": pv,
             "tips": tips,
+        }
+
+    def detect_opponent_threat(self, board: Board, think_time: float = 0.40) -> Dict[str, object]:
+        if board.in_check():
+            return {
+                "in_check": True,
+                "threat_move": 0,
+                "threat_san": "",
+                "pv": [],
+                "score_cp": 0,
+                "note": "Rajamu sudah langsung diancam skak saat ini — amankan rajamu dulu!",
+            }
+        wb = board.copy()
+        wb.turn = -wb.turn
+        wb.ep_sq = -1
+        wb.zobrist = wb._compute_zobrist()
+        if wb.in_check() or not wb.legal_moves():
+            return {
+                "in_check": False,
+                "threat_move": 0,
+                "threat_san": "",
+                "pv": [],
+                "score_cp": 0,
+                "note": "Tidak ada ancaman langsung yang mendesak dari lawan saat ini.",
+            }
+        self.use_quiescence = True
+        self.use_pruning = True
+        self.aggression = 1.0
+        self.positional = 1.0
+        res = self._search_root(wb, max_depth=3, think_time=think_time, noise_cp=0)
+        if not res.move:
+            return {
+                "in_check": False,
+                "threat_move": 0,
+                "threat_san": "",
+                "pv": [],
+                "score_cp": 0,
+                "note": "Lawan tidak punya ancaman langsung yang tajam.",
+            }
+        t_san = wb.move_to_san(res.move)
+        pv = self.extract_pv(wb, res.move, max_len=4)
+        to_sq = move_to(res.move)
+        cap = wb.squares[to_sq]
+        if res.score_cp >= MATE_THRESHOLD:
+            note = f"AWAS BAHAYA! Kalau kamu lengah, lawan mengancam skakmat dimulai dengan {t_san}!"
+        elif cap != EMPTY:
+            note = f"Lawan mengincar untuk memakan bidakmu di {sq_to_name(to_sq)} lewat {t_san}."
+        elif t_san.endswith("+"):
+            note = f"Lawan menyiapkan skak mengganggu dengan {t_san}!"
+        else:
+            note = f"Rencana paling berbahaya lawan kalau dibiarkan: {t_san}."
+        return {
+            "in_check": False,
+            "threat_move": res.move,
+            "threat_san": t_san,
+            "pv": pv,
+            "score_cp": res.score_cp,
+            "note": note,
         }

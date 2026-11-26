@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "chessportable"
-version = "3.0.0"
-description = "ChessPortable v3.0 by GenzPX - Pure-Python CLI chess for Termux with 20 Bots, Living Dialogues, Eval Momentum Graph, Per-Bot Adaptive (A 0-19), ARC auto-sequence, 135+ Openings, Coach & Puzzles"
+version = "3.1.0"
+description = "ChessPortable v3.1 by GenzPX - Pure-Python CLI chess for Termux with 20 Bots, Interactive Replay, Bot vs Bot, 35 Puzzles, Daily Challenge, Threat Detector, Per-Bot Adaptive & PGN"
 readme = "README.md"
 requires-python = ">=3.8"
 authors = [{name = "GenzPX"}]

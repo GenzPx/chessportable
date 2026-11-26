@@ -20,7 +20,7 @@ from chessportable.board import (
 )
 from chessportable.bots import BOT_BY_KEY, BOTS, CORE_BOTS, EXTRA_BOTS
 from chessportable.cli import _parse_menu_selection
-from chessportable.dialogue import react_to_bot_move, react_to_player_move
+from chessportable.dialogue import react_bot_vs_bot, react_to_bot_move, react_to_player_move
 from chessportable.evolving import (
     EvolvingAdaptiveController,
     EvolvingBrain,
@@ -30,7 +30,8 @@ from chessportable.evolving import (
     format_move_callout,
 )
 from chessportable.openings import OPENING_INDEX, detect_opening
-from chessportable.puzzles import PUZZLES
+from chessportable.puzzles import PUZZLES, daily_puzzle, puzzles_for_rush
+from chessportable.scenarios import SCENARIOS
 from chessportable.storage import (
     ACHIEVEMENTS,
     check_match_achievements,
@@ -42,7 +43,10 @@ from chessportable.storage import (
     load_game,
     load_profile,
     record_bot_result,
+    record_daily_completion,
+    record_match_history,
     record_per_bot_adaptive_result,
+    record_puzzle_rush_score,
     reset_bot_adaptive,
     save_game,
     set_bot_brain,
@@ -54,7 +58,10 @@ from chessportable.ui import (
     render_extra_bots_menu,
     render_main_menu,
     render_match_analysis,
+    render_match_history,
     render_move_review,
+    render_replay_frame,
+    render_scenarios_menu,
 )
 
 ANSI_RE = re.compile(r"\x1b\[[0-9;]*m")
@@ -329,13 +336,13 @@ class TestAIAndEvolving(unittest.TestCase):
         self.assertIn("Peringkat", anl)
         self.assertIn("Grafik Momentum", anl)
 
-    def test_move_grading_and_all_20_puzzles(self) -> None:
+    def test_move_grading_and_all_35_puzzles_and_scenarios(self) -> None:
         self.assertEqual(classify_move(0, is_book=True).symbol, "📖")
         self.assertEqual(classify_move(4, is_tactical_best=True).symbol, "!!")
         self.assertEqual(classify_move(10).symbol, "!")
         self.assertEqual(classify_move(300).symbol, "??")
 
-        self.assertEqual(len(PUZZLES), 20)
+        self.assertEqual(len(PUZZLES), 35)
         for p in PUZZLES:
             b = Board(p.fen)
             for uci in p.solution:
@@ -344,6 +351,25 @@ class TestAIAndEvolving(unittest.TestCase):
                 b.make_move(legal[uci], record_san=True)
             if p.must_mate:
                 self.assertTrue(b.is_checkmate(), f"Puzzle {p.puzzle_id} did not checkmate")
+
+        dp = daily_puzzle("2026-11-26")
+        self.assertIn(dp, PUZZLES)
+        self.assertEqual(len(puzzles_for_rush()), 35)
+
+        self.assertEqual(len(SCENARIOS), 10)
+        for sc in SCENARIOS:
+            sb = Board(sc.fen)
+            self.assertGreater(len(sb.legal_moves()), 0, f"Scenario {sc.key} has no moves")
+
+        ai = ChessAI()
+        b_thr = Board("r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3")
+        thr = ai.detect_opponent_threat(b_thr, think_time=0.25)
+        self.assertEqual(thr["threat_san"], "Qxf7#")
+
+        bvb_line = react_bot_vs_bot(
+            BOT_BY_KEY["4"], BOT_BY_KEY["13"], "e4", 1, 0, False, "", False
+        )
+        self.assertIsNotNone(bvb_line)
 
 class TestStorageThemesAndCLI(unittest.TestCase):
     def test_themes_storage_per_bot_adaptive_and_pgn(self) -> None:
@@ -393,11 +419,28 @@ class TestStorageThemesAndCLI(unittest.TestCase):
                 )
                 self.assertIn("first_blood", new_achs)
                 self.assertIn("cat_tamer", new_achs)
-                self.assertEqual(len(ACHIEVEMENTS), 12)
+                self.assertEqual(len(ACHIEVEMENTS), 15)
+
+                st1, u1 = record_daily_completion(prof2, "2026-11-24")
+                st2, u2 = record_daily_completion(prof2, "2026-11-25")
+                st3, u3 = record_daily_completion(prof2, "2026-11-26")
+                self.assertEqual((st1, st2, st3), (1, 2, 3))
+                self.assertTrue(u3)
+                rb, ur = record_puzzle_rush_score(prof2, 11)
+                self.assertEqual(rb, 11)
+                self.assertTrue(ur)
 
                 b = Board()
                 for m in ("e4", "e5", "Nf3", "Nc6", "Bc4"):
                     b.make_move(b.parse_move(m), record_san=True)
+                entry = record_match_history(prof2, b, WHITE, "Mittens", 1300, "win", "Skakmat", tr)
+                hist_txt = strip_ansi(render_match_history(prof2))
+                self.assertIn("RIWAYAT PERTANDINGAN", hist_txt)
+                self.assertIn("Mittens", hist_txt)
+                rep_txt = strip_ansi(render_replay_frame(b, entry, 2, 5))
+                self.assertIn("PUTAR ULANG", rep_txt)
+                sc_txt = strip_ansi(render_scenarios_menu())
+                self.assertIn("LATIHAN PEMBUKAAN", sc_txt)
                 save_game(
                     "slot_a4", b, WHITE, "4", "Adaptive·Mittens", 1420,
                     True, 1420, 1300, adaptive_anchor_key="4"
@@ -435,6 +478,7 @@ class TestStorageThemesAndCLI(unittest.TestCase):
                 "e5",
                 "E4",
                 "coach",
+                "ancaman",
                 "moves g1",
                 "theme neon",
                 "style",
@@ -444,11 +488,25 @@ class TestStorageThemesAndCLI(unittest.TestCase):
                 "save demo",
                 "resign",
                 "y",
+                "p",
+                "d",
+                "q",
                 "v",
                 "2",
-                "B",
+                "H",
+                "1",
+                "q",
+                "",
+                "W",
+                "4",
                 "13",
-                "2",
+                "1",
+                "",
+                "q",
+                "F",
+                "1",
+                "4",
+                "1",
                 "quit",
             ]) + "\n"
 
@@ -458,7 +516,7 @@ class TestStorageThemesAndCLI(unittest.TestCase):
                 text=True,
                 capture_output=True,
                 env=env,
-                timeout=45,
+                timeout=60,
             )
             self.assertEqual(proc.returncode, 0, f"stderr: {proc.stderr}")
             out = strip_ansi(proc.stdout)
@@ -472,6 +530,7 @@ class TestStorageThemesAndCLI(unittest.TestCase):
             self.assertIn("Pilih sisi mainmu:", out)
             self.assertIn("Illegal!", out)
             self.assertIn("SARAN PELATIH", out)
+            self.assertIn("CEK ANCAMAN LAWAN", out)
             self.assertIn("Midnight Cyber", out)
             self.assertIn("ASCII Berwarna", out)
             self.assertIn("Saran terbaik:", out)
@@ -479,9 +538,11 @@ class TestStorageThemesAndCLI(unittest.TestCase):
             self.assertIn("PGN berhasil diekspor", out)
             self.assertIn("disimpan sebagai 'demo'", out)
             self.assertIn("EVALUASI AKHIR PERTANDINGAN", out)
+            self.assertIn("PUTAR ULANG", out)
             self.assertIn("CATATAN LANGKAH PER LANGKAH", out)
-            self.assertIn("BOT KLUB & LEGENDA", out)
-            self.assertIn("Kakek Hasan", out)
+            self.assertIn("RIWAYAT PERTANDINGAN", out)
+            self.assertIn("MEJA PENONTON: BOT VS BOT", out)
+            self.assertIn("LATIHAN PEMBUKAAN", out)
 
             arc_script = "\n".join([
                 "1",
@@ -507,6 +568,7 @@ class TestStorageThemesAndCLI(unittest.TestCase):
 
             puz_script = "\n".join([
                 "P",
+                "1",
                 "hint",
                 "e8=Q",
                 "m",

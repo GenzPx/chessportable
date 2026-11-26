@@ -3,7 +3,7 @@ from __future__ import annotations
 import json
 import os
 import re
-from datetime import datetime
+from datetime import date, datetime, timedelta
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
@@ -24,6 +24,9 @@ ACHIEVEMENTS: Dict[str, Tuple[str, str, str]] = {
     "puzzle_10": ("🧩", "Ahli Taktik", "Selesaikan 10 puzzle taktik berbeda."),
     "gauntlet_clear": ("🏆", "Juara Turnamen", "Tamatkan Tantangan Beruntun 10 Bot (Starrys -> Jim)."),
     "collector_all": ("★", "Kolektor Lengkap", "Kalahkan seluruh 20 bot di ChessPortable!"),
+    "daily_3": ("☀", "Rajin Latihan", "Selesaikan Tantangan Harian 3 hari berturut-turut."),
+    "rush_10": ("⚡", "Taktik Tanpa Henti", "Capai skor 10+ di Mode Puzzle Bertahan 3 Nyawa."),
+    "spectator": ("♟", "Penonton Setia", "Tonton pertandingan seru Bot vs Bot sampai selesai."),
 }
 
 TIME_CONTROLS: Dict[str, Tuple[str, int, int]] = {
@@ -73,9 +76,13 @@ DEFAULT_PROFILE: Dict[str, Any] = {
     "evolving_brain": DEFAULT_BRAIN,
     "puzzle_rating": 1000,
     "solved_puzzles": [],
+    "puzzle_rush_best": 0,
+    "daily_streak": 0,
+    "daily_last_date": "",
     "gauntlet_stage": 0,
     "gauntlet_clears": 0,
     "achievements": [],
+    "match_history": [],
 }
 
 def load_profile() -> Dict[str, Any]:
@@ -91,7 +98,7 @@ def load_profile() -> Dict[str, Any]:
     for key in ("bot_stats", "bot_adaptive", "adaptive_stats", "player_dna", "evolving_brain"):
         if not isinstance(data.get(key), dict):
             data[key] = json.loads(json.dumps(DEFAULT_PROFILE[key]))
-    for key in ("solved_puzzles", "achievements"):
+    for key in ("solved_puzzles", "achievements", "match_history"):
         if not isinstance(data.get(key), list):
             data[key] = []
     return data
@@ -315,7 +322,7 @@ def save_game(
     payload = {
         "name": slot,
         "saved_at": datetime.now().strftime("%Y-%m-%d %H:%M"),
-        "start_fen": START_FEN,
+        "start_fen": board.start_fen,
         "fen": board.fen(),
         "uci_history": [move_to_uci(m) for m in board.move_history],
         "san_history": list(board.san_history),
@@ -372,7 +379,7 @@ def export_pgn_file(
     black_name: str,
     white_elo: str,
     black_elo: str,
-    event: str = "ChessPortable v3.0 Match",
+    event: str = "ChessPortable v3.1 Match",
     result: str = "*",
     eco: Optional[str] = None,
     opening: Optional[str] = None,
@@ -392,3 +399,82 @@ def export_pgn_file(
     )
     out.write_text(text, encoding="utf-8")
     return out
+
+
+def record_match_history(
+    profile: Dict[str, Any],
+    board: Board,
+    player_color: int,
+    bot_name: str,
+    bot_elo: int,
+    outcome: str,
+    reason: str,
+    tracker: MatchTracker,
+) -> Dict[str, Any]:
+    rank_code, _, _ = tracker.match_rank()
+    grades_map: Dict[str, Dict[str, Any]] = {}
+    for m in tracker.player_moves:
+        grades_map[str(m.ply)] = {
+            "symbol": m.grade.symbol,
+            "label": m.grade.label,
+            "code": m.grade.code,
+            "best_san": m.best_san,
+            "cp_loss": m.cp_loss,
+            "eval_white_cp": m.eval_white_cp,
+        }
+    entry: Dict[str, Any] = {
+        "date": datetime.now().strftime("%Y-%m-%d %H:%M"),
+        "opponent": bot_name,
+        "opponent_elo": int(bot_elo),
+        "player_color": "white" if player_color == WHITE else "black",
+        "outcome": outcome,
+        "reason": reason,
+        "rank": rank_code,
+        "accuracy": tracker.accuracy_percent(),
+        "opening": (f"{tracker.opening_eco} · {tracker.opening_name}" if tracker.opening_eco else tracker.opening_name) if tracker.opening_name else "",
+        "start_fen": board.start_fen,
+        "uci_history": [move_to_uci(m) for m in board.move_history],
+        "san_history": list(board.san_history),
+        "eval_history": list(tracker.eval_history),
+        "grades_by_ply": grades_map,
+    }
+    hist = profile.setdefault("match_history", [])
+    hist.insert(0, entry)
+    if len(hist) > 20:
+        del hist[20:]
+    save_profile(profile)
+    return entry
+
+
+def record_daily_completion(profile: Dict[str, Any], today_str: Optional[str] = None) -> Tuple[int, bool]:
+    t_str = today_str or date.today().isoformat()
+    last = str(profile.get("daily_last_date", ""))
+    streak = int(profile.get("daily_streak", 0))
+    if last == t_str:
+        return streak, False
+    try:
+        t_dt = date.fromisoformat(t_str)
+        y_str = (t_dt - timedelta(days=1)).isoformat()
+    except ValueError:
+        y_str = ""
+    if last == y_str:
+        streak += 1
+    else:
+        streak = 1
+    profile["daily_streak"] = streak
+    profile["daily_last_date"] = t_str
+    unlocked = False
+    if streak >= 3:
+        unlocked = unlock_achievement(profile, "daily_3")
+    save_profile(profile)
+    return streak, unlocked
+
+
+def record_puzzle_rush_score(profile: Dict[str, Any], score: int) -> Tuple[int, bool]:
+    best = max(int(profile.get("puzzle_rush_best", 0)), int(score))
+    profile["puzzle_rush_best"] = best
+    unlocked = False
+    if score >= 10:
+        unlocked = unlock_achievement(profile, "rush_10")
+    save_profile(profile)
+    return best, unlocked

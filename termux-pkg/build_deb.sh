@@ -46,12 +46,12 @@ Section: games
 Priority: optional
 Installed-Size: ${INSTALLED_SIZE}
 Description: ChessPortable CLI chess for Termux by GenzPX
- ChessPortable v${PKG_VERSION} ("Klub Catur") by GenzPX is a pure-Python
- terminal chess game for Termux. Includes 20 unique bots (10 classic +
- 10 extra club & legend bots, Elo 150 to 4000), living board-aware
- dialogues, live move callouts (Brilliant/Blunder/Miss), post-game
- eval momentum graph & rank badge, Global & Per-Bot Adaptive ('A 0'..'A 19'),
- ARC auto-sequence, 135+ ECO openings, Coach, Tournament, 20 Puzzles & PGN.
+ ChessPortable v${PKG_VERSION} ("Meja Catur") by GenzPX is a pure-Python
+ terminal chess game for Termux. Includes 20 bots (Elo 150 to 4000),
+ living dialogues, interactive step-by-step match replay & history,
+ Bot vs Bot spectator duels, 10 opening/endgame practice scenarios +
+ custom FEN, opponent threat detector, 35 puzzles + 3-life survival +
+ daily challenge, eval momentum graph, Per-Bot Adaptive (A 0-19) & ARC.
 EOF
 chmod 0644 "$STAGE_DIR/DEBIAN/control"
 

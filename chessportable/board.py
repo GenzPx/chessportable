@@ -247,6 +247,7 @@ class Board:
         "hash_history",
         "move_history",
         "san_history",
+        "start_fen",
     )
 
     def __init__(self, fen: str = START_FEN) -> None:
@@ -262,6 +263,7 @@ class Board:
         self.hash_history: List[int] = []
         self.move_history: List[int] = []
         self.san_history: List[str] = []
+        self.start_fen: str = fen
         self.set_fen(fen)
 
     def copy(self) -> "Board":
@@ -278,9 +280,11 @@ class Board:
         b.hash_history = self.hash_history[:]
         b.move_history = self.move_history[:]
         b.san_history = self.san_history[:]
+        b.start_fen = self.start_fen
         return b
 
     def set_fen(self, fen: str) -> None:
+        self.start_fen = fen.strip()
         parts = fen.strip().split()
         if len(parts) < 4:
             raise ValueError(f"Invalid FEN: {fen}")
