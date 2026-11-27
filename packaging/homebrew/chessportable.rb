@@ -1,7 +1,7 @@
 class Chessportable < Formula
-  desc "Pure-Python CLI chess suite with 30 bots, 6 variants, LAN 2P & UCI engine"
+  desc "12-language pure-Python CLI chess suite with 30 bots, 6 variants, LAN 2P & UCI"
   homepage "https://github.com/GenzPx/chessportable"
-  url "https://github.com/GenzPx/chessportable/archive/refs/tags/v3.5.0.tar.gz"
+  url "https://github.com/GenzPx/chessportable/archive/refs/tags/v4.0.0.tar.gz"
   license "MIT"
 
   depends_on "python@3.12"
@@ -16,6 +16,6 @@ class Chessportable < Formula
   end
 
   test do
-    assert_match "chessportable 3.5.0", shell_output("#{bin}/chessportable --version")
+    assert_match "chessportable 4.0.0", shell_output("#{bin}/chessportable --version")
   end
 end

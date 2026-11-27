@@ -26,6 +26,10 @@ class BotProfile:
     dialogues: Dict[str, Tuple[str, ...]]
 
     def say(self, event: str) -> str:
+        from .i18n import intl_bot_line
+        intl = intl_bot_line(event)
+        if intl is not None:
+            return intl
         lines = self.dialogues.get(event) or self.dialogues.get("idle") or ("...",)
         return random.choice(lines)
 

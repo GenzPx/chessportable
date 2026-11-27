@@ -5,6 +5,7 @@ from typing import Dict, List, Optional
 
 from .board import BISHOP, KNIGHT, PAWN, QUEEN, ROOK
 from .bots import BotProfile
+from .i18n import get_language
 
 FIRST_MOVE_QUOTES: Dict[str, List[str]] = {
     "e4": [
@@ -254,6 +255,23 @@ def react_to_player_move(
     from_arc: bool,
     pieces_left: int,
 ) -> Optional[str]:
+    if get_language() != "id":
+        if grade_code == "brilliant":
+            return bot.say("good_player")
+        if grade_code == "blunder":
+            return bot.say("blunder_player")
+        if gave_check:
+            return bot.say("in_check")
+        if captured_piece and abs(captured_piece) >= KNIGHT:
+            return bot.say("captured")
+        if ply == 1:
+            return f"{san}! {bot.say('intro')}"
+        if opening_just_changed and opening_name and ply <= 10:
+            return f"{opening_name}! {bot.say('idle')}"
+        if grade_code == "great" and ply >= 8 and random.random() < 0.45:
+            return bot.say("good_player")
+        return None
+
     if ply == 1 and san in FIRST_MOVE_QUOTES:
         return random.choice(FIRST_MOVE_QUOTES[san])
 
@@ -395,6 +413,17 @@ def react_bot_vs_bot(
     opening_name: str,
     opening_just_changed: bool,
 ) -> Optional[str]:
+    if get_language() != "id":
+        if ply == 1:
+            return f"{san}! {mover.say('intro')}"
+        if gave_check:
+            return f"({san}) {mover.say('check')}"
+        if captured_piece and abs(captured_piece) >= KNIGHT:
+            return mover.say("capture")
+        if random.random() < 0.25:
+            return mover.say("idle")
+        return None
+
     if ply == 1:
         pool = BOT_VOICE_OPENING.get(mover.bot_id)
         if pool:
@@ -422,6 +451,15 @@ def react_to_bot_move(
     opening_just_changed: bool,
     pieces_left: int,
 ) -> Optional[str]:
+    if get_language() != "id":
+        if gave_check:
+            return bot.say("check")
+        if captured_piece and abs(captured_piece) >= KNIGHT:
+            return bot.say("capture")
+        if random.random() < 0.25:
+            return bot.say("idle")
+        return None
+
     if memory_note == "avoided":
         return "Aku masih ingat jebakanmu di posisi ini waktu itu — kali ini aku pilih jalur lain!"
     if memory_note == "trap":

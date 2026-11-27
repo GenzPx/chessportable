@@ -5,6 +5,7 @@ from dataclasses import dataclass, field
 from typing import Any, Dict, List, Optional, Tuple
 
 from .bots import BotProfile, make_adaptive_profile, nearest_bot_for_elo
+from .i18n import t
 
 @dataclass(frozen=True)
 class MoveGrade:
@@ -26,41 +27,41 @@ def classify_move(
     missed_win: bool = False,
 ) -> MoveGrade:
     if is_book and cp_loss <= 35:
-        return MoveGrade("📖", "Teori Buku", "\033[96m", cp_loss, 100.0, "book")
+        return MoveGrade("📖", t("grade_book"), "\033[96m", cp_loss, 100.0, "book")
     acc = move_accuracy_from_cp(cp_loss)
     if cp_loss <= 8 and is_tactical_best:
-        return MoveGrade("!!", "Brilian", "\033[1;96m", cp_loss, 100.0, "brilliant")
+        return MoveGrade("!!", t("grade_brilliant"), "\033[1;96m", cp_loss, 100.0, "brilliant")
     if cp_loss <= 18:
-        return MoveGrade("!", "Hebat", "\033[92m", cp_loss, acc, "great")
+        return MoveGrade("!", t("grade_great"), "\033[92m", cp_loss, acc, "great")
     if cp_loss <= 50:
-        return MoveGrade("✓", "Bagus", "\033[32m", cp_loss, acc, "good")
+        return MoveGrade("✓", t("grade_good"), "\033[32m", cp_loss, acc, "good")
     if missed_win and cp_loss >= 150:
-        return MoveGrade("✕", "Terlewat", "\033[1;95m", cp_loss, acc, "miss")
+        return MoveGrade("✕", t("grade_miss"), "\033[1;95m", cp_loss, acc, "miss")
     if cp_loss <= 115:
-        return MoveGrade("?!", "Kurang Pas", "\033[93m", cp_loss, acc, "inaccuracy")
+        return MoveGrade("?!", t("grade_inaccuracy"), "\033[93m", cp_loss, acc, "inaccuracy")
     if cp_loss <= 225:
-        return MoveGrade("?", "Kesalahan", "\033[38;5;208m", cp_loss, acc, "mistake")
-    return MoveGrade("??", "Blunder", "\033[1;91m", cp_loss, acc, "blunder")
+        return MoveGrade("?", t("grade_mistake"), "\033[38;5;208m", cp_loss, acc, "mistake")
+    return MoveGrade("??", t("grade_blunder"), "\033[1;91m", cp_loss, acc, "blunder")
 
 def format_move_callout(grade: MoveGrade, san: str, best_san: str = "") -> str:
     R = "\033[0m"
     D = "\033[2m"
-    alt = f" {D}(tadi lebih enak: {best_san}){R}" if best_san and best_san != san else ""
+    alt = f" {D}({best_san}){R}" if best_san and best_san != san else ""
     if grade.code == "brilliant":
-        return f"{grade.color}★★ BRILIAN!! ({san}) — Langkah luar biasa tajam!{R}"
+        return f"{grade.color}★★ {t('grade_brilliant')}!! ({san}){R}"
     if grade.code == "book":
-        return f"{grade.color}📖 Teori Pembukaan ({san}){R}"
+        return f"{grade.color}📖 {t('grade_book')} ({san}){R}"
     if grade.code == "great":
-        return f"{grade.color}★ Hebat! ({san}){R}"
+        return f"{grade.color}★ {t('grade_great')}! ({san}){R}"
     if grade.code == "good":
-        return f"{grade.color}✓ Bagus ({san}){R}"
+        return f"{grade.color}✓ {t('grade_good')} ({san}){R}"
     if grade.code == "inaccuracy":
-        return f"{grade.color}?! Kurang pas ({san}){R}{alt}"
+        return f"{grade.color}?! {t('grade_inaccuracy')} ({san}){R}{alt}"
     if grade.code == "mistake":
-        return f"{grade.color}⚠ Kesalahan! ({san}){R}{alt}"
+        return f"{grade.color}⚠ {t('grade_mistake')}! ({san}){R}{alt}"
     if grade.code == "miss":
-        return f"{grade.color}✕ PELUANG TERLEWAT! ({san}){R}{alt}"
-    return f"{grade.color}✖ BLUNDER!! ({san}) — Hati-hati, posisi langsung terancam!{R}{alt}"
+        return f"{grade.color}✕ {t('grade_miss')}! ({san}){R}{alt}"
+    return f"{grade.color}✖ {t('grade_blunder')}!! ({san}){R}{alt}"
 
 def game_phase_name(ply: int) -> str:
     if ply <= 16:

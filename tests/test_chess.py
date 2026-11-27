@@ -262,8 +262,12 @@ class TestAIAndEvolving(unittest.TestCase):
         self.assertEqual(miss_g.code, "miss")
         self.assertEqual(miss_g.symbol, "✕")
 
+        from chessportable.i18n import set_language
+        set_language("id")
         callout = strip_ansi(format_move_callout(classify_move(4, is_tactical_best=True), "Qxf7+", "Qxf7+"))
         self.assertIn("BRILIAN", callout)
+        set_language("en")
+        self.assertIn("BRILLIANT", strip_ansi(format_move_callout(classify_move(4, is_tactical_best=True), "Qxf7+", "Qxf7+")))
 
         g_lines = render_eval_graph([20, 40, 120, 310, 80, -90, -290])
         self.assertGreaterEqual(len(g_lines), 6)
@@ -437,6 +441,8 @@ class TestStorageThemesAndCLI(unittest.TestCase):
                 b = Board()
                 for m in ("e4", "e5", "Nf3", "Nc6", "Bc4"):
                     b.make_move(b.parse_move(m), record_san=True)
+                from chessportable.i18n import set_language
+                set_language("id")
                 entry = record_match_history(prof2, b, WHITE, "Mittens", 1300, "win", "Skakmat", tr)
                 hist_txt = strip_ansi(render_match_history(prof2))
                 self.assertIn("RIWAYAT PERTANDINGAN", hist_txt)
@@ -471,6 +477,7 @@ class TestStorageThemesAndCLI(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             env = dict(os.environ)
             env["CHESSPORTABLE_HOME"] = tmp
+            env["CHESSPORTABLE_LANG"] = "id"
             root = str(Path(__file__).resolve().parent.parent)
             env["PYTHONPATH"] = root
 
@@ -567,7 +574,7 @@ class TestStorageThemesAndCLI(unittest.TestCase):
             self.assertIn("ARC aktif (3 langkah otomatis)", out_arc)
             self.assertIn("(e4)", out_arc)
             self.assertIn("(Nh3)", out_arc)
-            self.assertIn("ARC berhenti!", out_arc)
+            self.assertIn("⚡ ARC", out_arc)
 
 
             puz_script = "\n".join([
@@ -695,6 +702,8 @@ class TestV32GrandmasterArena(unittest.TestCase):
             old_env = os.environ.get("CHESSPORTABLE_HOME")
             os.environ["CHESSPORTABLE_HOME"] = tmp
             try:
+                from chessportable.i18n import set_language
+                set_language("id")
                 prof = load_profile()
                 self.assertIn("AKADEMI PEMBUKAAN", strip_ansi(render_trainer_menu(prof)))
                 self.assertIn("ARENA VARIAN CATUR", strip_ansi(render_variants_menu(prof)))
@@ -724,6 +733,7 @@ class TestV32GrandmasterArena(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             env = dict(os.environ)
             env["CHESSPORTABLE_HOME"] = tmp
+            env["CHESSPORTABLE_LANG"] = "id"
             script = "\n".join([
                 "V",
                 "2",
@@ -878,6 +888,7 @@ class TestV35GrandmasterUniverse(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             env = dict(os.environ)
             env["CHESSPORTABLE_HOME"] = tmp
+            env["CHESSPORTABLE_LANG"] = "id"
             script = "\n".join([
                 "V",
                 "6",
@@ -915,6 +926,147 @@ class TestV35GrandmasterUniverse(unittest.TestCase):
             self.assertIn("SPEED COORDINATES", out)
             self.assertIn("ARSITEK BOT", out)
             self.assertIn("Garuda", out)
+
+
+class TestV40MultilingualWorldChampionship(unittest.TestCase):
+    def test_all_12_languages_render_and_box_width_exact(self) -> None:
+        from chessportable.i18n import (
+            SUPPORTED_LANGS,
+            TRANSLATIONS,
+            display_width,
+            intl_bot_line,
+            make_box_header,
+            set_language,
+            t,
+        )
+        import re as _re
+        pkg_dir = Path(__file__).resolve().parent.parent / "chessportable"
+        for pyf in pkg_dir.glob("*.py"):
+            if pyf.name == "i18n.py":
+                continue
+            src = pyf.read_text(encoding="utf-8")
+            for k in _re.findall(r"\bt\(\s*['\"]([a-z0-9_]+)['\"]", src):
+                self.assertIn(k, TRANSLATIONS["en"], f"Missing i18n key {k!r} used in {pyf.name}")
+        for lang_c in SUPPORTED_LANGS:
+            for core_k in ("choose_ai", "variants_hdr", "vision_hdr", "lan_hdr", "settings_hdr", "win_banner", "goodbye", "grade_brilliant"):
+                self.assertIn(core_k, TRANSLATIONS[lang_c], f"Missing core key {core_k!r} in lang={lang_c}")
+        from chessportable.storage import DEFAULT_PROFILE
+        from chessportable.ui import (
+            render_lan_menu,
+            render_language_menu,
+            render_main_menu,
+            render_settings_menu,
+            render_variants_menu,
+            render_vision_menu,
+        )
+
+        self.assertEqual(len(SUPPORTED_LANGS), 12)
+        for code in SUPPORTED_LANGS:
+            resolved = set_language(code)
+            self.assertEqual(resolved, code)
+            hdr = make_box_header(t("variants_hdr"), "\033[95m")
+            self.assertEqual(len(hdr), 3)
+            for ln in hdr:
+                self.assertEqual(
+                    display_width(strip_ansi(ln)),
+                    52,
+                    f"Box width mismatch for lang={code}: {strip_ansi(ln)!r}",
+                )
+            prof = dict(DEFAULT_PROFILE, language=code)
+            for rendered in (
+                render_main_menu(prof),
+                render_settings_menu(prof),
+                render_language_menu(prof),
+                render_variants_menu(prof),
+                render_vision_menu(prof),
+                render_lan_menu("192.168.1.5"),
+            ):
+                self.assertTrue(len(rendered) > 80)
+
+            bot_line = intl_bot_line("intro")
+            if code == "id":
+                self.assertIsNone(bot_line)
+            else:
+                self.assertIsInstance(bot_line, str)
+                self.assertTrue(len(bot_line) > 3)
+
+        set_language("auto")
+
+    def test_auto_detect_env_and_android_termux_getprop(self) -> None:
+        from unittest import mock
+        from chessportable.i18n import detect_system_language
+
+        with mock.patch.dict(os.environ, {"CHESSPORTABLE_LANG": "ja"}, clear=True):
+            self.assertEqual(detect_system_language(), "ja")
+
+        with mock.patch.dict(os.environ, {"LANG": "es_MX.UTF-8"}, clear=True):
+            with mock.patch("chessportable.i18n._detect_android_termux_locale", return_value=None):
+                self.assertEqual(detect_system_language(), "es")
+
+        with mock.patch.dict(os.environ, {"LC_ALL": "pt_BR.UTF-8"}, clear=True):
+            with mock.patch("chessportable.i18n._detect_android_termux_locale", return_value=None):
+                self.assertEqual(detect_system_language(), "pt")
+
+        with mock.patch.dict(os.environ, {}, clear=True):
+            with mock.patch("chessportable.i18n._detect_android_termux_locale", return_value="id"):
+                self.assertEqual(detect_system_language(), "id")
+
+        with mock.patch.dict(os.environ, {}, clear=True):
+            with mock.patch("chessportable.i18n._detect_android_termux_locale", return_value="ko"):
+                self.assertEqual(detect_system_language(), "ko")
+
+        with mock.patch.dict(os.environ, {"LANG": "C"}, clear=True):
+            with mock.patch("chessportable.i18n._detect_android_termux_locale", return_value=None):
+                with mock.patch("locale.getlocale", return_value=(None, None)):
+                    self.assertEqual(detect_system_language(), "en")
+
+    def test_cli_multilingual_flags_and_live_switching(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            env = dict(os.environ)
+            env["CHESSPORTABLE_HOME"] = tmp
+            env.pop("CHESSPORTABLE_LANG", None)
+            env["LANG"] = "en_US.UTF-8"
+
+            p_en = subprocess.run(
+                [sys.executable, "-m", "chessportable", "--lang", "en"],
+                input="T\nL\n8\n0\nQ\n",
+                text=True,
+                capture_output=True,
+                env=env,
+                timeout=20,
+            )
+            self.assertEqual(p_en.returncode, 0, f"stderr: {p_en.stderr}")
+            out_en = strip_ansi(p_en.stdout)
+            self.assertIn("BOARD THEMES, CLOCK, LANGUAGE & SETTINGS", out_en)
+            self.assertIn("SELECT LANGUAGE", out_en)
+            self.assertIn("日本語", out_en)
+
+            p_ja = subprocess.run(
+                [sys.executable, "-m", "chessportable"],
+                input="1\n1\ne4\nmenu\nQ\n",
+                text=True,
+                capture_output=True,
+                env=env,
+                timeout=25,
+            )
+            self.assertEqual(p_ja.returncode, 0, f"stderr: {p_ja.stderr}")
+            out_ja = strip_ansi(p_ja.stdout)
+            self.assertIn("こんにちは！対戦相手を選んでね！", out_ja)
+            self.assertIn("手番を選んでください:", out_ja)
+            self.assertIn("あなたの手番 (白番)", out_ja)
+            self.assertIn("思考中", out_ja)
+
+            p_es = subprocess.run(
+                [sys.executable, "-m", "chessportable", "--lang", "es"],
+                input="V\n\nQ\n",
+                text=True,
+                capture_output=True,
+                env=env,
+                timeout=20,
+            )
+            self.assertEqual(p_es.returncode, 0, f"stderr: {p_es.stderr}")
+            out_es = strip_ansi(p_es.stdout)
+            self.assertIn("ARENA DE VARIANTES", out_es)
 
 
 if __name__ == "__main__":

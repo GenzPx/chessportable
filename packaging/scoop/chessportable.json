@@ -1,10 +1,10 @@
 {
-  "version": "3.5.0",
-  "description": "ChessPortable by GenzPX - Pure-Python CLI chess suite (30 bots, 6 variants, LAN WiFi 2P, UCI engine, 60 puzzles)",
+  "version": "4.0.0",
+  "description": "ChessPortable by GenzPX - 12-language pure-Python CLI chess suite (30 bots, 6 variants, LAN WiFi 2P, UCI engine, 60 puzzles)",
   "homepage": "https://github.com/GenzPx/chessportable",
   "license": "MIT",
-  "url": "https://github.com/GenzPx/chessportable/archive/refs/tags/v3.5.0.zip",
-  "extract_dir": "chessportable-3.5.0",
+  "url": "https://github.com/GenzPx/chessportable/archive/refs/tags/v4.0.0.zip",
+  "extract_dir": "chessportable-4.0.0",
   "suggest": {
     "Python": "main/python"
   },

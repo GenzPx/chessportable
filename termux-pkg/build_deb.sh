@@ -46,8 +46,9 @@ Section: games
 Priority: optional
 Installed-Size: ${INSTALLED_SIZE}
 Description: ChessPortable CLI chess for Termux by GenzPX
- ChessPortable v${PKG_VERSION} ("Grandmaster Universe") by GenzPX is a pure-Python
- terminal chess suite for Termux. Includes 6 variants (Chess960, KOTH, Three-Check,
+ ChessPortable v${PKG_VERSION} ("World Championship") by GenzPX is a 12-language
+ pure-Python terminal chess suite for Termux with phone locale auto-detection.
+ Includes 6 variants (Chess960, KOTH, Three-Check,
  Odds, Atomic 3x3 Blast, Horde 36 Pawns), WiFi/Hotspot LAN 2P Multiplayer + Chat,
  full UCI engine mode (--uci), Mistake Retake (Retry Blunders), Vision & Endgame
  Gym, 30 bots + Custom Bot Builder, 16 Opening Drills, 60 puzzles + 3m Blitz,

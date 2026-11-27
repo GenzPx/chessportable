@@ -1,7 +1,7 @@
 pkgname=chessportable
-pkgver=3.5.0
+pkgver=4.0.0
 pkgrel=1
-pkgdesc="Pure-Python CLI chess suite by GenzPX (30 bots, 6 variants, LAN 2P, UCI, 60 puzzles)"
+pkgdesc="12-language pure-Python CLI chess suite by GenzPX (30 bots, 6 variants, LAN 2P, UCI, 60 puzzles)"
 arch=('any')
 url="https://github.com/GenzPx/chessportable"
 license=('MIT')

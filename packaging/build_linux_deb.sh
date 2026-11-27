@@ -40,10 +40,10 @@ Section: games
 Priority: optional
 Installed-Size: ${INSTALLED_SIZE}
 Description: ChessPortable CLI chess for Linux by GenzPX
- ChessPortable v${PKG_VERSION} ("Grandmaster Universe") by GenzPX is a
- pure-Python terminal chess suite with 30 bots, 6 variants (Chess960,
- KOTH, Three-Check, Odds, Atomic, Horde), 16 opening drills, 60 puzzles,
- LAN WiFi 2P multiplayer, UCI engine mode, Vision Gym, Heatmap & Blunder Guard.
+ ChessPortable v${PKG_VERSION} ("World Championship") by GenzPX is a
+ 12-language pure-Python terminal chess suite with OS/phone auto-detect,
+ 30 bots, 6 variants (Chess960, KOTH, Three-Check, Odds, Atomic, Horde),
+ 16 opening drills, 60 puzzles, LAN WiFi 2P, UCI engine & Vision Gym.
 EOF
 chmod 0644 "$STAGE_DIR/DEBIAN/control"
 

@@ -10,4 +10,7 @@ apt-repo/
 *.deb
 npm-pkg/python/
 npm-pkg/README.md
+videos/
+video_assets/
+*.egg-info/
 .DS_Store

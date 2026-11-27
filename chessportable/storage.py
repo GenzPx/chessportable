@@ -70,6 +70,7 @@ def profile_path() -> Path:
     return data_dir() / "profile.json"
 
 DEFAULT_PROFILE: Dict[str, Any] = {
+    "language": "auto",
     "board_style": "unicode",
     "theme": "sage",
     "show_eval": True,
@@ -399,7 +400,7 @@ def export_pgn_file(
     black_name: str,
     white_elo: str,
     black_elo: str,
-    event: str = "ChessPortable v3.5 Match",
+    event: str = "ChessPortable v4.0 Match",
     result: str = "*",
     eco: Optional[str] = None,
     opening: Optional[str] = None,

@@ -1,7 +1,7 @@
 {
   "name": "chessportable",
-  "version": "3.5.0",
-  "description": "ChessPortable v3.5 ('Grandmaster Universe') by GenzPX - CLI Chess for Termux, Linux, macOS & Windows (30 Bots, 6 Variants incl. Chess960/Atomic/Horde, 16 Opening Drills, 60 Puzzles, LAN WiFi 2P, UCI, Heatmap & Blunder Guard)",
+  "version": "4.0.0",
+  "description": "ChessPortable v4.0 ('World Championship') by GenzPX - 12-Language Auto-Detect CLI Chess for Termux, Linux, macOS & Windows (30 Bots, 6 Variants incl. Chess960/Atomic/Horde, 16 Opening Drills, 60 Puzzles, LAN WiFi 2P, UCI, Heatmap & Blunder Guard)",
   "keywords": [
     "chess",
     "cli",

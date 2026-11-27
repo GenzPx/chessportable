@@ -55,6 +55,14 @@ from .evolving import (
     PlayerDNA,
     format_move_callout,
 )
+from .i18n import (
+    LANG_INFO,
+    LANG_NATIVE_NAME,
+    SUPPORTED_LANGS,
+    get_language,
+    set_language,
+    t,
+)
 from .lan import get_local_ip, host_lan_game, join_lan_game
 from .openings import detect_opening
 from .puzzles import PUZZLES, Puzzle, daily_puzzle, puzzles_for_rush, puzzles_near_rating
@@ -133,6 +141,7 @@ from .ui import (
     render_help,
     render_knockout_bracket,
     render_lan_menu,
+    render_language_menu,
     render_main_menu,
     render_match_analysis,
     render_match_history,
@@ -221,6 +230,9 @@ def _parse_menu_selection(
         return ("lan", None)
     if low in ("w", "watch", "bvb", "spectate", "tonton"):
         return ("watch", None)
+    if low == "lang" or low in ("language", "bahasa") or low.startswith("lang "):
+        parts_l = low.split(None, 1)
+        return ("lang", parts_l[1].strip() if len(parts_l) > 1 else "")
     if low in ("style", "ascii", "unicode"):
         return ("style", low)
     if low in ("help", "?"):
@@ -255,11 +267,11 @@ def _parse_menu_selection(
     return ("invalid", f"Pilihan '{cleaned}' tidak dikenal. Ketik 0-29, B, A, A 0-29, V, O, K, M, G, P, 2P, D, T, L, atau R.")
 
 def _choose_player_color() -> Optional[int]:
-    print(f"\n{BOLD}Pilih sisi mainmu:{RESET}")
-    print(f"  ({BOLD}1{RESET}) {WHITE_FG}♔ Putih{RESET}  {DIM}— Jalan duluan{RESET}")
-    print(f"  ({BOLD}2{RESET}) {CYAN}♚ Hitam{RESET}  {DIM}— Baca langkah lawan dulu{RESET}")
-    print(f"  ({BOLD}3{RESET}) {YELLOW}Acak{RESET}     {DIM}— Biar takdir yang pilih{RESET}")
-    ans = _safe_input(f"{BOLD}Pilih [1/2/3 atau W/B/R]{RESET} {DIM}(Enter=Putih){RESET}: ")
+    print(f"\n{BOLD}{t('choose_side')}{RESET}")
+    print(f"  ({BOLD}1{RESET}) {WHITE_FG}♔ {t('side_white')}{RESET}")
+    print(f"  ({BOLD}2{RESET}) {CYAN}♚ {t('side_black')}{RESET}")
+    print(f"  ({BOLD}3{RESET}) {YELLOW}⚄ {t('side_random')}{RESET}")
+    ans = _safe_input(f"{BOLD}{t('side_prompt')}{RESET} {DIM}(Enter={t('white')}){RESET}: ")
     if ans is None:
         return None
     low = ans.strip().lower()
@@ -269,7 +281,7 @@ def _choose_player_color() -> Optional[int]:
         return BLACK
     if low in ("3", "r", "random", "acak", "a"):
         chosen = random.choice((WHITE, BLACK))
-        label = "Putih (♔)" if chosen == WHITE else "Hitam (♚)"
+        label = f"{t('white')} (♔)" if chosen == WHITE else f"{t('black')} (♚)"
         print(f"{CYAN}Pilihan acak: Kamu main {BOLD}{label}{RESET}{CYAN}!{RESET}")
         return chosen
     print(f"{YELLOW}Pilihan tidak dikenali, kamu main Putih duluan ya.{RESET}")
@@ -407,17 +419,77 @@ def _format_pgn_history(board: Board) -> str:
         lines.append(cur.rstrip())
     return f"{BOLD}{CYAN}Riwayat Langkah:{RESET}\n" + "\n".join(lines)
 
+def run_language_picker(profile: Dict[str, Any], direct_arg: str = "") -> None:
+    if direct_arg:
+        arg_l = direct_arg.strip().lower()
+        if arg_l == "auto":
+            profile["language"] = "auto"
+            resolved = set_language("auto")
+            save_profile(profile)
+            print(f"{GREEN}{t('lang_changed', name=t('auto_lang_lbl', native=LANG_NATIVE_NAME.get(resolved, resolved)))}{RESET}")
+            return
+        if arg_l in SUPPORTED_LANGS:
+            profile["language"] = arg_l
+            set_language(arg_l)
+            save_profile(profile)
+            print(f"{GREEN}{t('lang_changed', name=LANG_NATIVE_NAME.get(arg_l, arg_l))}{RESET}")
+            return
+        if arg_l.isdigit() and 1 <= int(arg_l) <= len(LANG_INFO):
+            code = LANG_INFO[int(arg_l) - 1][0]
+            profile["language"] = code
+            set_language(code)
+            save_profile(profile)
+            print(f"{GREEN}{t('lang_changed', name=LANG_NATIVE_NAME.get(code, code))}{RESET}")
+            return
+
+    while True:
+        clear_screen()
+        print(render_language_menu(profile))
+        print()
+        ans = _safe_input(f"{BOLD}{CYAN}{t('set_lang').strip()} > {RESET}")
+        if ans is None:
+            return
+        low = ans.strip().lower()
+        if low in ("", "q", "back", "menu"):
+            return
+        if low in ("0", "auto"):
+            profile["language"] = "auto"
+            resolved = set_language("auto")
+            save_profile(profile)
+            print(f"{GREEN}{t('lang_changed', name=t('auto_lang_lbl', native=LANG_NATIVE_NAME.get(resolved, resolved)))}{RESET}")
+            time.sleep(0.35)
+            return
+        if low.isdigit() and 1 <= int(low) <= len(LANG_INFO):
+            code = LANG_INFO[int(low) - 1][0]
+            profile["language"] = code
+            set_language(code)
+            save_profile(profile)
+            print(f"{GREEN}{t('lang_changed', name=LANG_NATIVE_NAME.get(code, code))}{RESET}")
+            time.sleep(0.35)
+            return
+        if low in SUPPORTED_LANGS:
+            profile["language"] = low
+            set_language(low)
+            save_profile(profile)
+            print(f"{GREEN}{t('lang_changed', name=LANG_NATIVE_NAME.get(low, low))}{RESET}")
+            time.sleep(0.35)
+            return
+
+
 def run_settings_loop(profile: Dict[str, Any]) -> None:
     while True:
         clear_screen()
         print(render_settings_menu(profile))
         print()
-        ans = _safe_input(f"{BOLD}{CYAN}Pengaturan > {RESET}")
+        ans = _safe_input(f"{BOLD}{CYAN}> {RESET}")
         if ans is None:
             return
         low = ans.strip().lower()
         if low in ("0", "", "q", "back", "menu"):
             return
+        if low in ("l", "lang", "language", "bahasa"):
+            run_language_picker(profile)
+            continue
         if low.isdigit() and 1 <= int(low) <= len(THEMES):
             chosen = THEMES[int(low) - 1]
             profile["theme"] = chosen.theme_id
@@ -1961,13 +2033,13 @@ def play_match(
     def _finish_game(outcome: str, reason: str, res_code: str) -> Tuple[str, str]:
         nonlocal bot_message
         if outcome == "win":
-            banner = f"{BOLD}{GREEN}🏆 KAMU MENANG! ({reason}){RESET}"
+            banner = f"{BOLD}{GREEN}{t('win_banner', reason=reason)}{RESET}"
             bot_message = active_bot.say("lose")
         elif outcome == "loss":
-            banner = f"{BOLD}{RED}💀 KAMU KALAH! ({reason}){RESET}"
+            banner = f"{BOLD}{RED}{t('lose_banner', reason=reason)}{RESET}"
             bot_message = active_bot.say("win")
         else:
-            banner = f"{BOLD}{YELLOW}🤝 REMIS! ({reason}){RESET}"
+            banner = f"{BOLD}{YELLOW}{t('draw_banner', reason=reason)}{RESET}"
             bot_message = active_bot.say("draw")
 
 
@@ -2209,7 +2281,7 @@ def play_match(
             needs_render = False
 
         if board.turn != player_color:
-            sys.stdout.write(f"{DIM}{active_bot.name} sedang berpikir...{RESET}")
+            sys.stdout.write(f"{DIM}{t('thinking', name=active_bot.name)}{RESET}")
             sys.stdout.flush()
 
             zhex_before = f"{board.zobrist:016x}"
@@ -2301,11 +2373,11 @@ def play_match(
                 extra_tag = f" {MAGENTA}· siap menguji kamu{RESET}"
             elif res.from_book:
                 extra_tag = f" {DIM}· langkah buku{RESET}"
-            status_note = f"{CYAN}➜ {active_bot.name} melangkah: {BOLD}{bot_san}{RESET}{extra_tag}{bot_blast_note}"
+            status_note = f"{CYAN}{t('bot_moved', name=active_bot.name, san=f'{BOLD}{bot_san}{RESET}')}{extra_tag}{bot_blast_note}"
             needs_render = True
             continue
 
-        turn_label = "Putih" if player_color == WHITE else "Hitam"
+        turn_label = t("white") if player_color == WHITE else t("black")
         from_arc = False
         pl_elapsed = 0.0
         mv = 0
@@ -2319,13 +2391,13 @@ def play_match(
                 mv = _parse_arc_move(board, arc_tok)
             except IllegalMoveError as exc:
                 arc_queue.clear()
-                status_note = f"{BOLD}{RED}⚡ ARC berhenti!{RESET} {RED}Langkah '{arc_tok}' Illegal ({exc}){RESET}"
+                status_note = f"{BOLD}{RED}⚡ ARC!{RESET} {RED}'{arc_tok}' ({exc}){RESET}"
                 needs_render = True
                 continue
 
         if not from_arc:
             t_pl0 = time.monotonic()
-            raw = _safe_input(f"{BOLD}Langkah ({turn_label}){RESET} {DIM}[contoh: e4 / ARC ... / help]{RESET}: ")
+            raw = _safe_input(f"{BOLD}{t('your_turn', side=turn_label)}{RESET} {DIM}[e4 / ARC ... / help]{RESET}: ")
             pl_elapsed = time.monotonic() - t_pl0
             if raw is None:
                 return ("quit", None)
@@ -2337,6 +2409,11 @@ def play_match(
             parts = cmd_raw.split()
             cmd = parts[0].lower()
             arg = " ".join(parts[1:]).strip()
+
+            if cmd in ("lang", "language", "bahasa"):
+                run_language_picker(profile, direct_arg=arg)
+                needs_render = True
+                continue
 
             if cmd == "arc":
                 toks = _tokenize_arc_args(arg)
@@ -3044,7 +3121,13 @@ def _build_arg_parser() -> argparse.ArgumentParser:
     p.add_argument("--vision", action="store_true", help="Langsung masuk Gym Visi Papan & Lab Endgame.")
     p.add_argument("--lan", action="store_true", help="Langsung masuk Multiplayer WiFi / Hotspot LAN.")
     p.add_argument("--uci", action="store_true", help="Jalankan engine dalam mode standar protokol UCI (untuk DroidFish/GUI).")
-    p.add_argument("--color", choices=("white", "black", "random"), default=None, help="Pilih warna langsung.")
+    p.add_argument(
+        "--lang",
+        choices=("auto",) + SUPPORTED_LANGS,
+        default=None,
+        help="Set display language (auto detects phone/OS language; 12 languages supported).",
+    )
+    p.add_argument("--color", choices=("white", "black", "random"), default=None, help="Choose piece color directly.")
     return p
 
 def _spawn_adaptive_bot(
@@ -3066,6 +3149,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         return run_uci_loop(default_bot_key=args.bot or "0")
 
     profile = load_profile()
+    set_language(args.lang if args.lang is not None else str(profile.get("language", "auto")))
     ai = ChessAI()
 
     if args.ascii:
@@ -3142,8 +3226,11 @@ def main(argv: Optional[List[str]] = None) -> int:
                     return 0
                 action, payload = _parse_menu_selection(raw, profile)
                 if action == "quit":
-                    print(f"{DIM}Sampai jumpa di papan catur!{RESET}")
+                    print(f"{DIM}{t('goodbye', ver=__version__)}{RESET}")
                     return 0
+                if action == "lang":
+                    run_language_picker(profile, direct_arg=str(payload or ""))
+                    break
                 if action == "extra_bots":
                     clear_screen()
                     print(render_extra_bots_menu(profile))
