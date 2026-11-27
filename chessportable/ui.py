@@ -27,6 +27,8 @@ from .bots import BOTS, CORE_BOTS, EXTRA_BOTS, BotProfile
 from .evolving import EvolvingBrain, MatchTracker, PlayerDNA
 from .puzzles import PUZZLES
 from .scenarios import SCENARIOS
+from .trainer import OPENING_DRILLS
+from .variants import HILL_SQUARES, ODDS_PRESETS
 from .storage import (
     ACHIEVEMENTS,
     TIME_CONTROLS,
@@ -178,11 +180,11 @@ def render_main_menu(profile: Dict[str, Any]) -> str:
 
     lines.append(f"{CYAN}Please Type A for adaptive version{RESET}")
     lines.append(
-        f"{DIM}Bot Lain : {RESET}{BOLD}{YELLOW}B{RESET}{DIM} (10 Bot Ekstra: Budi 300 .. Noctis 3600 · Total {len(BOTS)} Bot!){RESET}"
+        f"{DIM}Bot Lain : {RESET}{BOLD}{YELLOW}B{RESET}{DIM} (15 Bot Ekstra: Budi 300 .. Omega 3850 · Total {len(BOTS)} Bot!){RESET}"
     )
     lines.append(
         f"{DIM}Adaptif  : {RESET}{BOLD}{CYAN}A{RESET}{DIM} (Elo {adaptive_elo} · {stage})  |  "
-        f"{RESET}{BOLD}{CYAN}A 0-19{RESET}{DIM} (Adaptif tiap bot)  |  {RESET}{BOLD}A list{RESET}"
+        f"{RESET}{BOLD}{CYAN}A 0-24{RESET}{DIM} (Adaptif tiap bot)  |  {RESET}{BOLD}A list{RESET}"
     )
     lines.append(
         f"{DIM}Menu     : {RESET}{BOLD}{MAGENTA}G{RESET}{DIM}=Turnamen({gauntlet_stage}/10)  "
@@ -196,13 +198,17 @@ def render_main_menu(profile: Dict[str, Any]) -> str:
     )
     daily_st = int(profile.get("daily_streak", 0))
     hist_cnt = len(profile.get("match_history", []))
+    drills_cnt = len(profile.get("mastered_drills", []))
     d_tag = f"({daily_st}d)" if daily_st > 0 else ""
     h_tag = f"({hist_cnt})" if hist_cnt > 0 else ""
+    o_tag = f"({drills_cnt}/{len(OPENING_DRILLS)})" if drills_cnt > 0 else ""
     lines.append(
-        f"{DIM}Seru Lain: {RESET}{BOLD}{YELLOW}C{RESET}{DIM}=Harian{d_tag}  "
-        f"{RESET}{BOLD}{CYAN}H{RESET}{DIM}=Riwayat&Replay{h_tag}  "
-        f"{RESET}{BOLD}{GREEN}F{RESET}{DIM}=Latihan Pembukaan  "
-        f"{RESET}{BOLD}{MAGENTA}W{RESET}{DIM}=Tonton Bot vs Bot{RESET}"
+        f"{DIM}Arena    : {RESET}{BOLD}{MAGENTA}V{RESET}{DIM}=Varian(960/KOTH/3x)  "
+        f"{RESET}{BOLD}{GREEN}O{RESET}{DIM}=Akademi{o_tag}  "
+        f"{RESET}{BOLD}{YELLOW}C{RESET}{DIM}=Harian{d_tag}  "
+        f"{RESET}{BOLD}{CYAN}H{RESET}{DIM}=Replay&PGN{h_tag}  "
+        f"{RESET}{BOLD}F{RESET}{DIM}=FEN  "
+        f"{RESET}{BOLD}W{RESET}{DIM}=Bot vs Bot{RESET}"
     )
     return "\n".join(lines)
 
@@ -212,7 +218,7 @@ def render_extra_bots_menu(profile: Dict[str, Any]) -> str:
     bot_adaptive_map = profile.get("bot_adaptive", {})
     lines: List[str] = [
         f"{BOLD}{theme.accent}╔══════════════════════════════════════════════════╗{RESET}",
-        f"{BOLD}{theme.accent}║{RESET}      {BOLD}{WHITE_FG}♟  BOT KLUB & LEGENDA (10 BOT EKSTRA){RESET}       {BOLD}{theme.accent}║{RESET}",
+        f"{BOLD}{theme.accent}║{RESET}      {BOLD}{WHITE_FG}♟  BOT KLUB & LEGENDA (15 BOT EKSTRA){RESET}       {BOLD}{theme.accent}║{RESET}",
         f"{BOLD}{theme.accent}╚══════════════════════════════════════════════════╝{RESET}",
         "",
     ]
@@ -232,7 +238,7 @@ def render_extra_bots_menu(profile: Dict[str, Any]) -> str:
             f"({BOLD}{bot.key}{RESET}) {badge} {BOLD}{bot.name:<11}{RESET} - Elo {bot.elo:<4} {DIM}({bot.title}){RESET}{rec_part}{evo_part}"
         )
     lines.append("")
-    lines.append(f"{DIM}Ketik nomor 10-19 atau nama bot untuk tanding · 'A 10'..'A 19' untuk versi Adaptif · Enter kembali.{RESET}")
+    lines.append(f"{DIM}Ketik nomor 10-24 atau nama bot untuk tanding · 'A 10'..'A 24' untuk versi Adaptif · Enter kembali.{RESET}")
     return "\n".join(lines)
 
 
@@ -243,7 +249,7 @@ def render_adaptive_roster(profile: Dict[str, Any]) -> str:
     g_peak = int(profile.get("adaptive_peak", 1000))
 
     lines: List[str] = [
-        f"{BOLD}{CYAN}═══ DAFTAR LAWAN ADAPTIF (A & A 0-19) ═══{RESET}",
+        f"{BOLD}{CYAN}═══ DAFTAR LAWAN ADAPTIF (A & A 0-24) ═══{RESET}",
         f"  {BOLD}{CYAN}A{RESET}      Adaptif Utama · Elo {BOLD}{g_elo}{RESET} (Tertinggi {g_peak}) · {stage}",
         "",
     ]
@@ -261,7 +267,7 @@ def render_adaptive_roster(profile: Dict[str, Any]) -> str:
             f"Elo {BOLD}{elo_now:>4}{RESET} ({d_str}) · {b_stage:<12} {rec}"
         )
     lines.append("")
-    lines.append(f"{DIM}Ketik 'A <0-19>' untuk tanding (mis: A 4, A 13, A 0) atau 'A <no> fresh' untuk reset.{RESET}")
+    lines.append(f"{DIM}Ketik 'A <0-24>' untuk tanding (mis: A 4, A 21, A 0) atau 'A <no> fresh' untuk reset.{RESET}")
     return "\n".join(lines)
 
 
@@ -392,13 +398,21 @@ def render_records(profile: Dict[str, Any]) -> str:
     g_stage = profile.get("gauntlet_stage", 0)
     g_clears = profile.get("gauntlet_clears", 0)
 
-    lines.append(f"  Bot Dikalahkan : {BOLD}{GREEN}{defeated_count}/{len(BOTS)}{RESET}   ·   Turnamen: {MAGENTA}{g_stage}/10{RESET} (Juara: {g_clears}x)")
+    lines.append(f"  Bot Dikalahkan : {BOLD}{GREEN}{defeated_count}/{len(BOTS)}{RESET}   ·   Turnamen: {MAGENTA}{g_stage}/10{RESET} (Juara: {g_clears}x) · Eliminasi: {YELLOW}{profile.get('knockout_wins', 0)}x{RESET}")
     lines.append(
         f"  Rating Adaptif : {BOLD}{CYAN}{ad_elo}{RESET} (Tertinggi {YELLOW}{ad_peak}{RESET}) · "
         f"{ad_st.get('wins', 0)}M-{ad_st.get('draws', 0)}S-{ad_st.get('losses', 0)}K"
     )
-    lines.append(f"  Rating Puzzle  : {BOLD}{YELLOW}{puz_elo}{RESET} ({puz_cnt}/{len(PUZZLES)} selesai) · Bertahan Terbaik: {GREEN}{profile.get('puzzle_rush_best', 0)}{RESET}")
-    lines.append(f"  Streak Harian  : {BOLD}{CYAN}{profile.get('daily_streak', 0)} hari{RESET}   ·   Arsip Replay: {len(profile.get('match_history', []))} game")
+    lines.append(
+        f"  Rating Puzzle  : {BOLD}{YELLOW}{puz_elo}{RESET} ({puz_cnt}/{len(PUZZLES)} soal) · "
+        f"3 Nyawa: {GREEN}{profile.get('puzzle_rush_best', 0)}{RESET} · Blitz 3m: {CYAN}{profile.get('puzzle_blitz_best', 0)}{RESET}"
+    )
+    vw = profile.get("variant_wins", {})
+    v_tot = sum(int(v) for v in vw.values()) if isinstance(vw, dict) else 0
+    lines.append(
+        f"  Akademi & Lain : {BOLD}{GREEN}{len(profile.get('mastered_drills', []))}/{len(OPENING_DRILLS)}{RESET} pembukaan · "
+        f"Varian Menang: {MAGENTA}{v_tot}{RESET} · Harian: {CYAN}{profile.get('daily_streak', 0)}d{RESET} · Replay: {len(profile.get('match_history', []))}"
+    )
     lines.append("")
     for bot in BOTS:
         st = profile.get("bot_stats", {}).get(bot.bot_id, {})
@@ -517,6 +531,9 @@ def render_board(
     hot_streak: int = 0,
     white_label: Optional[str] = None,
     black_label: Optional[str] = None,
+    heatmap_map: Optional[Dict[int, int]] = None,
+    blindfold: bool = False,
+    hill_highlight: bool = False,
 ) -> str:
 
     theme = get_theme(theme_id)
@@ -608,19 +625,38 @@ def render_board(
             for f in files:
                 sq = (r << 3) | f
                 is_light = ((r + f) & 1) == 1
+                hm_val = heatmap_map.get(sq, 0) if heatmap_map is not None else 0
                 if sq == check_sq:
                     bg = theme.bg_check
+                elif heatmap_map is not None and hm_val != 0:
+                    if hm_val == 1:
+                        bg = "\033[48;5;28m" if is_light else "\033[48;5;22m"
+                    elif hm_val == -1:
+                        bg = "\033[48;5;124m" if is_light else "\033[48;5;88m"
+                    else:
+                        bg = "\033[48;5;178m" if is_light else "\033[48;5;136m"
                 elif sq in targets:
                     bg = theme.bg_target_light if is_light else theme.bg_target_dark
                 elif sq == last_from or sq == last_to or sq == highlight_origin:
                     bg = theme.bg_last_light if is_light else theme.bg_last_dark
+                elif hill_highlight and sq in HILL_SQUARES:
+                    bg = "\033[48;5;178m" if is_light else "\033[48;5;136m"
                 else:
                     bg = theme.bg_light if is_light else theme.bg_dark
 
                 p = board.squares[sq]
-                if p == EMPTY:
+                if blindfold:
                     if sq in targets:
                         cell = f"{bg}{theme.fg_black} · {RESET}"
+                    elif hill_highlight and sq in HILL_SQUARES:
+                        cell = f"{bg}{theme.fg_black} ▲ {RESET}"
+                    else:
+                        cell = f"{bg}   {RESET}"
+                elif p == EMPTY:
+                    if sq in targets:
+                        cell = f"{bg}{theme.fg_black} · {RESET}"
+                    elif hill_highlight and sq in HILL_SQUARES:
+                        cell = f"{bg}{theme.fg_black} ▲ {RESET}"
                     else:
                         cell = f"{bg}   {RESET}"
                 else:
@@ -695,6 +731,8 @@ def render_settings_menu(profile: Dict[str, Any]) -> str:
     lines.append(f"  ({BOLD}C{RESET}) Jam Catur      : {CYAN}{TIME_CONTROLS.get(cur_tc, TIME_CONTROLS['unlimited'])[0]}{RESET}")
     lines.append(f"  ({BOLD}E{RESET}) Bar Posisi     : {GREEN if show_eval else GRAY}{'NYALA' if show_eval else 'MATI'}{RESET}")
     lines.append(f"  ({BOLD}M{RESET}) Notif Langkah  : {GREEN if show_grades else GRAY}{'NYALA (!!/??)' if show_grades else 'MATI'}{RESET}")
+    bg_on = bool(profile.get("blunder_guard", False))
+    lines.append(f"  ({BOLD}G{RESET}) Pelindung Blunder: {GREEN if bg_on else GRAY}{'NYALA (peringatan blunder)' if bg_on else 'MATI'}{RESET}")
     lines.append(f"  ({BOLD}B{RESET}) Suara Bell     : {GREEN if sound_bell else GRAY}{'NYALA' if sound_bell else 'MATI'}{RESET}")
     lines.append(f"  ({BOLD}0{RESET}) Kembali ke Menu")
     return "\n".join(lines)
@@ -712,10 +750,13 @@ def render_help() -> str:
         f"    {YELLOW}hint{RESET} / {YELLOW}h{RESET}          Minta saran langkah terbaik",
         f"    {YELLOW}coach{RESET} / {YELLOW}saran{RESET}     Pelatih: cek bidak tak terjaga, peluang & rencana terbaik",
         f"    {YELLOW}ancaman{RESET} / {YELLOW}threat{RESET}  Intip ancaman paling berbahaya dari lawan saat ini",
+        f"    {YELLOW}heatmap{RESET} / {YELLOW}kendali{RESET} Peta kendali petak (Hijau=milikmu · Merah=lawan · Kuning=sengit)",
+        f"    {YELLOW}aman{RESET} / {YELLOW}guard{RESET}      Nyalakan/matikan Pelindung Blunder (peringatan sebelum salah)",
+        f"    {YELLOW}blind{RESET} / {YELLOW}peek{RESET}      Mode Mata Tertutup (Blindfold) & intip papan sesaat",
         f"    {YELLOW}moves{RESET} [kotak]     Lihat langkah sah + sorot kotak tujuan (mis: moves e2)",
         f"    {YELLOW}eval{RESET}              Cek keunggulan posisi saat ini / nyalakan bar posisi",
         f"    {YELLOW}style{RESET}             Ganti bidak Unicode ↔ ASCII ↔ Polos",
-        f"    {YELLOW}theme{RESET} [nama]      Ganti tema papan (sage/wood/ocean/neon/crimson/mono)",
+        f"    {YELLOW}theme{RESET} [nama]      Ganti tema (sage/wood/ocean/neon/crimson/mono/emerald/cyber)",
         f"    {YELLOW}flip{RESET}              Putar arah papan",
         f"    {YELLOW}save{RESET} [nama]       Simpan permainan",
         f"    {YELLOW}load{RESET} [nama]       Lanjutkan permainan tersimpan",
@@ -761,7 +802,9 @@ def render_match_history(profile: Dict[str, Any]) -> str:
             f"{DIM}{turns} langkah · {entry.get('date', '')}{RESET}{op_s}"
         )
     lines.append("")
-    lines.append(f"{DIM}Ketik nomor (mis: 1) untuk memutar ulang langkah demi langkah · Enter kembali.{RESET}")
+    lines.append(f"  ({BOLD}I{RESET}) {MAGENTA}Impor PGN dari teks/file{RESET} {DIM}(tempel PGN dari Chess.com/Lichess lalu Putar Ulang!){RESET}")
+    lines.append("")
+    lines.append(f"{DIM}Ketik nomor (mis: 1) untuk putar ulang · ketik I untuk Impor PGN · Enter kembali.{RESET}")
     return "\n".join(lines)
 
 
@@ -879,4 +922,79 @@ def render_scenarios_menu() -> str:
     lines.append(f"  ({BOLD}F{RESET})  {MAGENTA}Masukkan FEN Posisi Custom{RESET} {DIM}(tempel FEN dari mana saja!){RESET}")
     lines.append("")
     lines.append(f"{DIM}Pilih nomor 1-10, ketik F untuk FEN custom, atau Enter untuk kembali.{RESET}")
+    return "\n".join(lines)
+
+
+def render_variants_menu(profile: Dict[str, Any]) -> str:
+    vw = profile.get("variant_wins", {})
+    lines: List[str] = [
+        f"{BOLD}{MAGENTA}╔══════════════════════════════════════════════════╗{RESET}",
+        f"{BOLD}{MAGENTA}║{RESET}       {BOLD}{WHITE_FG}♟  ARENA VARIAN CATUR (4 MODE SERU){RESET}        {BOLD}{MAGENTA}║{RESET}",
+        f"{BOLD}{MAGENTA}╚══════════════════════════════════════════════════╝{RESET}",
+        "",
+        f"  ({BOLD}1{RESET}) {BOLD}{CYAN}Chess960 / Fischer Random{RESET}   {DIM}(Menang: {vw.get('chess960', 0)}x){RESET}",
+        f"      {DIM}960 posisi awal acak resmi FIDE — tak ada hafalan teori, murni kreativitas!{RESET}",
+        f"  ({BOLD}2{RESET}) {BOLD}{YELLOW}King of the Hill (KOTH){RESET}     {DIM}(Menang: {vw.get('koth', 0)}x){RESET}",
+        f"      {DIM}Bawa Rajamu ke puncak bukit tengah (d4, e4, d5, e5) untuk menang instan!{RESET}",
+        f"  ({BOLD}3{RESET}) {BOLD}{RED}Three-Check (3x Skak){RESET}       {DIM}(Menang: {vw.get('three_check', 0)}x){RESET}",
+        f"      {DIM}Berikan Skak 3 kali ke lawan untuk langsung mengunci kemenangan!{RESET}",
+        f"  ({BOLD}4{RESET}) {BOLD}{GREEN}Arena Timpang / Odds{RESET}        {DIM}(Menang: {vw.get('odds', 0)}x){RESET}",
+        f"      {DIM}Tantangan unik: Tanpa Menteri, Tanpa Benteng, atau Badai 12 Pion!{RESET}",
+        "",
+        f"{DIM}Pilih nomor 1-4 untuk memilih bot & mulai · Enter untuk kembali ke menu.{RESET}",
+    ]
+    return "\n".join(lines)
+
+
+def render_trainer_menu(profile: Dict[str, Any]) -> str:
+    mastered = set(profile.get("mastered_drills", []))
+    lines: List[str] = [
+        f"{BOLD}{GREEN}╔══════════════════════════════════════════════════╗{RESET}",
+        f"{BOLD}{GREEN}║{RESET}     {BOLD}{WHITE_FG}♟  AKADEMI PEMBUKAAN & LAB JEBAKAN ({len(mastered):>2}/{len(OPENING_DRILLS)}){RESET}   {BOLD}{GREEN}║{RESET}",
+        f"{BOLD}{GREEN}╚══════════════════════════════════════════════════╝{RESET}",
+        "",
+    ]
+    for d in OPENING_DRILLS:
+        done = f"{BOLD}{GREEN}[✔]{RESET}" if d.drill_id in mastered else f"{DIM}[ ]{RESET}"
+        side = f"{WHITE_FG}Putih{RESET}" if d.player_color == WHITE else f"{CYAN}Hitam{RESET}"
+        diff_col = GREEN if d.difficulty == "Pemula" else (YELLOW if d.difficulty == "Menengah" else RED)
+        lines.append(
+            f"  ({BOLD}{d.key:>2}{RESET}) {done} {BOLD}{d.title}{RESET} {DIM}[{d.eco} · {side}{DIM} · {diff_col}{d.difficulty}{DIM}]{RESET}"
+        )
+        lines.append(f"         {DIM}{d.summary}{RESET}")
+    lines.append("")
+    lines.append(f"{DIM}Pilih nomor 1-{len(OPENING_DRILLS)} untuk latihan dipandu langkah demi langkah · Enter kembali.{RESET}")
+    return "\n".join(lines)
+
+
+def render_knockout_bracket(
+    qf_pairs: List[tuple],
+    qf_winners: List[Optional[str]],
+    sf_winners: List[Optional[str]],
+    champion: Optional[str] = None,
+) -> str:
+    def _nm(val: Optional[str]) -> str:
+        return val if val else "???"
+
+    lines: List[str] = [
+        f"{BOLD}{YELLOW}╔══════════════════════════════════════════════════╗{RESET}",
+        f"{BOLD}{YELLOW}║{RESET}       {BOLD}{WHITE_FG}♟  PIALA ELIMINASI 8 PESERTA (KO){RESET}          {BOLD}{YELLOW}║{RESET}",
+        f"{BOLD}{YELLOW}╚══════════════════════════════════════════════════╝{RESET}",
+        "",
+        f"  {BOLD}PEREMPAT FINAL        SEMIFINAL            FINAL{RESET}",
+        f"  {CYAN}{qf_pairs[0][0]:<16}{RESET} ─┐",
+        f"                    ├─ {BOLD}{_nm(qf_winners[0]):<16}{RESET} ─┐",
+        f"  {qf_pairs[0][1]:<16} ─┘                     │",
+        f"                                          ├─ {BOLD}{YELLOW}{_nm(sf_winners[0]):<15}{RESET} ─┐",
+        f"  {qf_pairs[1][0]:<16} ─┐                     │                     │",
+        f"                    ├─ {BOLD}{_nm(qf_winners[1]):<16}{RESET} ─┘                     │",
+        f"  {qf_pairs[1][1]:<16} ─┘                                           ├─ {BOLD}{GREEN}★ {_nm(champion)}{RESET}",
+        f"  {qf_pairs[2][0]:<16} ─┐                                           │",
+        f"                    ├─ {BOLD}{_nm(qf_winners[2]):<16}{RESET} ─┐                     │",
+        f"  {qf_pairs[2][1]:<16} ─┘                     │                     │",
+        f"                                          ├─ {BOLD}{YELLOW}{_nm(sf_winners[1]):<15}{RESET} ─┘",
+        f"  {qf_pairs[3][0]:<16} ─┐                     │",
+        f"                    ├─ {BOLD}{_nm(qf_winners[3]):<16}{RESET} ─┘",
+        f"  {qf_pairs[3][1]:<16} ─┘",
+    ]
     return "\n".join(lines)

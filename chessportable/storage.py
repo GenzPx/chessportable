@@ -23,10 +23,15 @@ ACHIEVEMENTS: Dict[str, Tuple[str, str, str]] = {
     "castle_king": ("🏰", "Benteng Kokoh", "Lakukan rokade dan menangkan pertandingan."),
     "puzzle_10": ("🧩", "Ahli Taktik", "Selesaikan 10 puzzle taktik berbeda."),
     "gauntlet_clear": ("🏆", "Juara Turnamen", "Tamatkan Tantangan Beruntun 10 Bot (Starrys -> Jim)."),
-    "collector_all": ("★", "Kolektor Lengkap", "Kalahkan seluruh 20 bot di ChessPortable!"),
+    "collector_all": ("★", "Kolektor Lengkap", "Kalahkan seluruh 25 bot di ChessPortable!"),
     "daily_3": ("☀", "Rajin Latihan", "Selesaikan Tantangan Harian 3 hari berturut-turut."),
     "rush_10": ("⚡", "Taktik Tanpa Henti", "Capai skor 10+ di Mode Puzzle Bertahan 3 Nyawa."),
     "spectator": ("♟", "Penonton Setia", "Tonton pertandingan seru Bot vs Bot sampai selesai."),
+    "variant_hero": ("🎲", "Penjelajah Varian", "Menangkan 1 pertandingan Varian (Chess960 / KOTH / 3-Check)."),
+    "gambit_master": ("🎓", "Master Pembukaan", "Kuasai minimal 3 jalur di Akademi Pembukaan & Jebakan."),
+    "alien_slayer": ("👽", "Penakluk Alien", "Kalahkan bot Alien sang Pemburu Gambit (Elo 1700)."),
+    "blindfold_ace": ("🕶", "Mata Elang", "Mainkan langkah sah di Mode Mata Tertutup (Blindfold)."),
+    "blitz_puzzler": ("⏱", "Kilat Taktik", "Cetak skor 5+ di Mode Puzzle Balapan Waktu 3 Menit."),
 }
 
 TIME_CONTROLS: Dict[str, Tuple[str, int, int]] = {
@@ -77,10 +82,15 @@ DEFAULT_PROFILE: Dict[str, Any] = {
     "puzzle_rating": 1000,
     "solved_puzzles": [],
     "puzzle_rush_best": 0,
+    "puzzle_blitz_best": 0,
     "daily_streak": 0,
     "daily_last_date": "",
     "gauntlet_stage": 0,
     "gauntlet_clears": 0,
+    "knockout_wins": 0,
+    "mastered_drills": [],
+    "variant_wins": {"chess960": 0, "koth": 0, "three_check": 0, "odds": 0},
+    "blunder_guard": False,
     "achievements": [],
     "match_history": [],
 }
@@ -95,10 +105,10 @@ def load_profile() -> Dict[str, Any]:
                 data.update(loaded)
         except (OSError, json.JSONDecodeError):
             pass
-    for key in ("bot_stats", "bot_adaptive", "adaptive_stats", "player_dna", "evolving_brain"):
+    for key in ("bot_stats", "bot_adaptive", "adaptive_stats", "player_dna", "evolving_brain", "variant_wins"):
         if not isinstance(data.get(key), dict):
             data[key] = json.loads(json.dumps(DEFAULT_PROFILE[key]))
-    for key in ("solved_puzzles", "achievements", "match_history"):
+    for key in ("solved_puzzles", "achievements", "match_history", "mastered_drills"):
         if not isinstance(data.get(key), list):
             data[key] = []
     return data
@@ -222,6 +232,9 @@ def check_match_achievements(
         if "mittens" in bot_id:
             if unlock_achievement(profile, "cat_tamer"):
                 newly.append("cat_tamer")
+        if "alien" in bot_id:
+            if unlock_achievement(profile, "alien_slayer"):
+                newly.append("alien_slayer")
         if bot_elo >= 2400:
             if unlock_achievement(profile, "giant_slayer"):
                 newly.append("giant_slayer")
@@ -379,7 +392,7 @@ def export_pgn_file(
     black_name: str,
     white_elo: str,
     black_elo: str,
-    event: str = "ChessPortable v3.1 Match",
+    event: str = "ChessPortable v3.2 Match",
     result: str = "*",
     eco: Optional[str] = None,
     opening: Optional[str] = None,
@@ -478,3 +491,72 @@ def record_puzzle_rush_score(profile: Dict[str, Any], score: int) -> Tuple[int, 
         unlocked = unlock_achievement(profile, "rush_10")
     save_profile(profile)
     return best, unlocked
+
+
+def record_puzzle_blitz_score(profile: Dict[str, Any], score: int) -> Tuple[int, bool]:
+    best = max(int(profile.get("puzzle_blitz_best", 0)), int(score))
+    profile["puzzle_blitz_best"] = best
+    unlocked = False
+    if score >= 5:
+        unlocked = unlock_achievement(profile, "blitz_puzzler")
+    save_profile(profile)
+    return best, unlocked
+
+
+def record_drill_mastered(profile: Dict[str, Any], drill_id: str) -> Tuple[int, bool]:
+    mastered = list(profile.get("mastered_drills", []))
+    if drill_id not in mastered:
+        mastered.append(drill_id)
+        profile["mastered_drills"] = mastered
+    unlocked = False
+    if len(mastered) >= 3:
+        unlocked = unlock_achievement(profile, "gambit_master")
+    save_profile(profile)
+    return len(mastered), unlocked
+
+
+def record_variant_win(profile: Dict[str, Any], variant: str) -> Tuple[int, bool]:
+    vw = profile.setdefault("variant_wins", {"chess960": 0, "koth": 0, "three_check": 0, "odds": 0})
+    vw[variant] = int(vw.get(variant, 0)) + 1
+    unlocked = unlock_achievement(profile, "variant_hero")
+    save_profile(profile)
+    return sum(int(v) for v in vw.values()), unlocked
+
+
+def record_knockout_win(profile: Dict[str, Any]) -> int:
+    profile["knockout_wins"] = int(profile.get("knockout_wins", 0)) + 1
+    save_profile(profile)
+    return int(profile["knockout_wins"])
+
+
+def record_imported_pgn(
+    profile: Dict[str, Any],
+    board: Board,
+    headers: Dict[str, str],
+) -> Dict[str, Any]:
+    w_name = headers.get("White", "Putih")
+    b_name = headers.get("Black", "Hitam")
+    res = headers.get("Result", "*")
+    outcome = "win" if res == "1-0" else ("loss" if res == "0-1" else "draw")
+    entry: Dict[str, Any] = {
+        "date": headers.get("Date", datetime.now().strftime("%Y-%m-%d %H:%M")),
+        "opponent": f"PGN: {w_name} vs {b_name}",
+        "opponent_elo": 0,
+        "player_color": "white",
+        "outcome": outcome,
+        "reason": f"Impor PGN ({res})",
+        "rank": "PGN",
+        "accuracy": 0.0,
+        "opening": headers.get("Opening", headers.get("Event", "Impor PGN")),
+        "start_fen": board.start_fen,
+        "uci_history": [move_to_uci(m) for m in board.move_history],
+        "san_history": list(board.san_history),
+        "eval_history": [],
+        "grades_by_ply": {},
+    }
+    hist = profile.setdefault("match_history", [])
+    hist.insert(0, entry)
+    if len(hist) > 30:
+        del hist[30:]
+    save_profile(profile)
+    return entry

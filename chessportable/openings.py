@@ -171,6 +171,18 @@ _OPENING_DEFS: List[Tuple[str, str, str]] = [
     ("A00", "Grob's Attack", "g2g4"),
     ("A00", "Polish Opening (Orangutan)", "b2b4"),
     ("A00", "Dunst Opening", "b1c3"),
+    ("B15", "Caro-Kann — Tartakower Variation", "e2e4 c7c6 d2d4 d7d5 b1c3 d5e4 c3e4 g8f6"),
+    ("B15", "Caro-Kann — Alien Gambit Setup", "e2e4 c7c6 d2d4 d7d5 b1c3 d5e4 c3e4 g8f6 e4g5 h7h6"),
+    ("B15", "Caro-Kann — Alien Gambit!!", "e2e4 c7c6 d2d4 d7d5 b1c3 d5e4 c3e4 g8f6 e4g5 h7h6 g5f7"),
+    ("C57", "Two Knights — Fried Liver Attack!!", "e2e4 e7e5 g1f3 b8c6 f1c4 g8f6 f3g5 d7d5 e4d5 f6d5 g5f7"),
+    ("C42", "Petrov — Stafford Gambit", "e2e4 e7e5 g1f3 g8f6 f3e5 b8c6"),
+    ("C41", "Philidor — Legal's Trap", "e2e4 e7e5 g1f3 d7d6 f1c4 c8g4 b1c3 g7g6 f3e5"),
+    ("C51", "Italian — Evans Gambit", "e2e4 e7e5 g1f3 b8c6 f1c4 f8c5 b2b4"),
+    ("C50", "Italian — Blackburne Shilling Gambit", "e2e4 e7e5 g1f3 b8c6 f1c4 c6d4"),
+    ("A40", "Englund Gambit", "d2d4 e7e5"),
+    ("A40", "Englund Gambit — Queen Trap", "d2d4 e7e5 d4e5 b8c6 g1f3 d8e7 c1f4 e7b4"),
+    ("D51", "QGD — Elephant Trap", "d2d4 d7d5 c2c4 e7e6 b1c3 g8f6 c1g5 b8d7 c4d5 e6d5 c3d5 f6d5"),
+    ("C20", "Wayward Queen — Scholar's Attack", "e2e4 e7e5 d1h5 b8c6 f1c4"),
 ]
 
 def _build_opening_index() -> Dict[int, Tuple[str, str]]:

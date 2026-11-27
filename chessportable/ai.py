@@ -355,6 +355,7 @@ class ChessAI:
         self.use_pruning: bool = True
         self.aggression: float = 1.0
         self.positional: float = 1.0
+        self.variant: str = "standard"
 
     def clear_tables(self) -> None:
         if len(self.tt) > 140000:
@@ -624,6 +625,19 @@ class ChessAI:
                 score += int(CENTER_DIST[bk] * 15) + (14 - king_dist) * 6
             else:
                 score -= int(CENTER_DIST[wk] * 15) + (14 - king_dist) * 6
+
+        if self.variant == "koth":
+            hill = (27, 28, 35, 36)
+            if wk in hill:
+                score += 9000
+            if bk in hill:
+                score -= 9000
+            wd = min(abs(wkr - (h >> 3)) + abs(wkf - (h & 7)) for h in hill)
+            bd = min(abs(bkr - (h >> 3)) + abs(bkf - (h & 7)) for h in hill)
+            score += (bd - wd) * 42
+        elif self.variant == "three_check":
+            if board.in_check():
+                score += -260 if board.turn == WHITE else 260
 
         score += 10 if board.turn == WHITE else -10
         return score if board.turn == WHITE else -score
@@ -1040,6 +1054,7 @@ class ChessAI:
         profile: BotProfile,
         time_override: Optional[float] = None,
         brain: Optional["EvolvingBrain"] = None,
+        variant: str = "standard",
     ) -> SearchResult:
 
         t0 = time.perf_counter()
@@ -1051,13 +1066,16 @@ class ChessAI:
         self.use_pruning = profile.use_pruning
         self.aggression = profile.aggression
         self.positional = profile.positional
+        self.variant = variant
+
+        if variant != "standard":
+            self.tt.clear()
 
         zhex = f"{board.zobrist:016x}"
         avoid_ucis = brain.avoided_moves(zhex) if brain is not None else set()
         uci_biases = brain.move_bias_map(zhex) if brain is not None else {}
 
-
-        if profile.book_prob > 0 and random.random() < profile.book_prob:
+        if variant == "standard" and profile.book_prob > 0 and random.random() < profile.book_prob:
             bm = lookup_book_move(board, profile.book_style, avoid_ucis=avoid_ucis)
             if bm is not None:
                 mem_note = "avoided" if avoid_ucis else None
@@ -1285,3 +1303,26 @@ class ChessAI:
             "score_cp": res.score_cp,
             "note": note,
         }
+
+    def blunder_guard_check(
+        self, board: Board, player_move: int, think_time: float = 0.22
+    ) -> Tuple[bool, str, int]:
+        self.use_quiescence = True
+        self.use_pruning = True
+        self.aggression = 1.0
+        self.positional = 1.0
+        self.variant = "standard"
+        best_res = self._search_root(board, max_depth=3, think_time=think_time, noise_cp=0)
+        if not best_res.move or best_res.move == player_move:
+            return False, "", 0
+        wb = board.copy()
+        wb.make_move(player_move, record_san=False)
+        if wb.is_checkmate():
+            return False, "", 0
+        reply = self._search_root(wb, max_depth=2, think_time=max(0.10, think_time * 0.65), noise_cp=0)
+        after_score = -reply.score_cp
+        cp_loss = best_res.score_cp - after_score
+        best_san = board.move_to_san(best_res.move)
+        if cp_loss >= 220 or (after_score <= -MATE_THRESHOLD and best_res.score_cp > -MATE_THRESHOLD):
+            return True, best_san, int(cp_loss)
+        return False, best_san, max(0, int(cp_loss))

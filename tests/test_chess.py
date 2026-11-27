@@ -210,11 +210,11 @@ class TestOpeningsCoachAndPV(unittest.TestCase):
         self.assertIsInstance(ai.evaluate(b_blocked), int)
 
 class TestAIAndEvolving(unittest.TestCase):
-    def test_all_20_bots_and_tactics(self) -> None:
+    def test_all_25_bots_and_tactics(self) -> None:
         self.assertEqual(len(CORE_BOTS), 10)
-        self.assertEqual(len(EXTRA_BOTS), 10)
-        self.assertEqual(len(BOTS), 20)
-        self.assertEqual(len(BOT_BY_KEY), 20)
+        self.assertEqual(len(EXTRA_BOTS), 15)
+        self.assertEqual(len(BOTS), 25)
+        self.assertEqual(len(BOT_BY_KEY), 25)
         ai = ChessAI()
 
         m1 = Board("r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4")
@@ -336,13 +336,13 @@ class TestAIAndEvolving(unittest.TestCase):
         self.assertIn("Peringkat", anl)
         self.assertIn("Grafik Momentum", anl)
 
-    def test_move_grading_and_all_35_puzzles_and_scenarios(self) -> None:
+    def test_move_grading_and_all_50_puzzles_and_scenarios(self) -> None:
         self.assertEqual(classify_move(0, is_book=True).symbol, "📖")
         self.assertEqual(classify_move(4, is_tactical_best=True).symbol, "!!")
         self.assertEqual(classify_move(10).symbol, "!")
         self.assertEqual(classify_move(300).symbol, "??")
 
-        self.assertEqual(len(PUZZLES), 35)
+        self.assertEqual(len(PUZZLES), 50)
         for p in PUZZLES:
             b = Board(p.fen)
             for uci in p.solution:
@@ -354,7 +354,7 @@ class TestAIAndEvolving(unittest.TestCase):
 
         dp = daily_puzzle("2026-11-26")
         self.assertIn(dp, PUZZLES)
-        self.assertEqual(len(puzzles_for_rush()), 35)
+        self.assertEqual(len(puzzles_for_rush()), 50)
 
         self.assertEqual(len(SCENARIOS), 10)
         for sc in SCENARIOS:
@@ -373,8 +373,10 @@ class TestAIAndEvolving(unittest.TestCase):
 
 class TestStorageThemesAndCLI(unittest.TestCase):
     def test_themes_storage_per_bot_adaptive_and_pgn(self) -> None:
-        self.assertEqual(len(THEMES), 6)
+        self.assertEqual(len(THEMES), 8)
         self.assertEqual(get_theme("neon").theme_id, "neon")
+        self.assertEqual(get_theme("emerald").theme_id, "emerald")
+        self.assertEqual(get_theme("cyber").theme_id, "cyber")
 
         with tempfile.TemporaryDirectory() as tmp:
             old_env = os.environ.get("CHESSPORTABLE_HOME")
@@ -395,14 +397,14 @@ class TestStorageThemesAndCLI(unittest.TestCase):
                 self.assertEqual(get_bot_brain(prof2, "jim", 4000).generation, 1)
 
                 menu_txt = strip_ansi(render_main_menu(prof2))
-                self.assertIn("A 0-19", menu_txt)
+                self.assertIn("A 0-24", menu_txt)
                 self.assertIn("Adaptif 1420", menu_txt)
                 extra_txt = strip_ansi(render_extra_bots_menu(prof2))
                 self.assertIn("Budi", extra_txt)
-                self.assertIn("Noctis", extra_txt)
+                self.assertIn("Omega", extra_txt)
                 roster_txt = strip_ansi(render_adaptive_roster(prof2))
                 self.assertIn("A 0", roster_txt)
-                self.assertIn("A 19", roster_txt)
+                self.assertIn("A 24", roster_txt)
 
 
                 reset_bot_adaptive(prof2, "mittens", 1300)
@@ -419,7 +421,7 @@ class TestStorageThemesAndCLI(unittest.TestCase):
                 )
                 self.assertIn("first_blood", new_achs)
                 self.assertIn("cat_tamer", new_achs)
-                self.assertEqual(len(ACHIEVEMENTS), 15)
+                self.assertEqual(len(ACHIEVEMENTS), 20)
 
                 st1, u1 = record_daily_completion(prof2, "2026-11-24")
                 st2, u2 = record_daily_completion(prof2, "2026-11-25")
@@ -586,6 +588,186 @@ class TestStorageThemesAndCLI(unittest.TestCase):
             out_p = strip_ansi(proc_p.stdout)
             self.assertIn("PUZZLE #P07", out_p)
             self.assertIn("PUZZLE SELESAI", out_p)
+
+
+class TestV32GrandmasterArena(unittest.TestCase):
+    def test_variants_960_koth_threecheck_odds_and_heatmap(self) -> None:
+        from chessportable.variants import (
+            ODDS_PRESETS,
+            check_variant_outcome,
+            chess960_backrank,
+            chess960_fen,
+            compute_control_map,
+            parse_pgn_import,
+        )
+        from chessportable.board import BLACK, WHITE
+
+        self.assertEqual(chess960_backrank(518), "RNBQKBNR")
+        ranks = {chess960_backrank(sp) for sp in range(960)}
+        self.assertEqual(len(ranks), 960)
+        b960 = Board(chess960_fen(42))
+        self.assertGreater(len(b960.legal_moves()), 15)
+
+        b_koth = Board("4k3/8/8/8/4K3/8/8/8 b - - 0 1")
+        self.assertEqual(check_variant_outcome(b_koth, "koth", 0, 0)[0], "1-0")
+
+        b_3c = Board()
+        self.assertEqual(check_variant_outcome(b_3c, "three_check", 3, 1)[0], "1-0")
+        self.assertEqual(check_variant_outcome(b_3c, "three_check", 0, 3)[0], "0-1")
+
+        self.assertEqual(len(ODDS_PRESETS), 4)
+        for op in ODDS_PRESETS:
+            bo = Board(op.fen)
+            self.assertGreater(len(bo.legal_moves()), 0)
+
+        ai = ChessAI()
+        for var_name in ("chess960", "koth", "three_check"):
+            res = ai.choose_move(Board(chess960_fen(100)) if var_name == "chess960" else Board(), BOT_BY_KEY["4"], time_override=0.12, variant=var_name)
+            self.assertNotEqual(res.move, 0)
+
+        cm, counts = compute_control_map(Board(), WHITE)
+        self.assertEqual(len(cm), 64)
+        self.assertEqual(cm[16], 1)
+        self.assertGreater(counts[0], 0)
+
+        pgn = '[White "GenzPX"]\n[Black "Jim"]\n\n1. e4 c6 2. d4 d5 3. Nc3 dxe4 4. Nxe4 Nf6 5. Ng5 h6 6. Nxf7 Kxf7 *'
+        imp_b, imp_h, imp_e = parse_pgn_import(pgn)
+        self.assertIsNone(imp_e)
+        self.assertIsNotNone(imp_b)
+        self.assertEqual(len(imp_b.move_history), 12)
+        self.assertEqual(imp_h["White"], "GenzPX")
+
+    def test_trainer_alien_gambit_blunder_guard_and_ui_v32(self) -> None:
+        from chessportable.trainer import OPENING_DRILLS
+        from chessportable.storage import (
+            DEFAULT_PROFILE,
+            record_drill_mastered,
+            record_imported_pgn,
+            record_knockout_win,
+            record_puzzle_blitz_score,
+            record_variant_win,
+        )
+        from chessportable.ui import (
+            render_board,
+            render_knockout_bracket,
+            render_trainer_menu,
+            render_variants_menu,
+        )
+        from chessportable.variants import compute_control_map, parse_pgn_import
+        from chessportable.board import WHITE
+
+        self.assertEqual(len(OPENING_DRILLS), 12)
+        for d in OPENING_DRILLS:
+            b = Board()
+            for step in d.steps:
+                mv = b.parse_move(step.san)
+                self.assertIn(mv, b.legal_moves(), f"Drill {d.drill_id} illegal {step.san}")
+                b.make_move(mv, record_san=True)
+
+        b_alien = Board()
+        for m in ("e4", "c6", "d4", "d5", "Nc3", "dxe4", "Nxe4", "Nf6", "Ng5", "h6", "Nxf7"):
+            b_alien.make_move(b_alien.parse_move(m), record_san=True)
+        op_hit = detect_opening(b_alien)
+        self.assertIsNotNone(op_hit)
+        self.assertIn("Alien Gambit", op_hit[1])
+
+        ai = ChessAI()
+        b_bg = Board("rnbqkbnr/ppp1pppp/8/3p4/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2")
+        bl_mv = b_bg.parse_move("Qh5")
+        safe_mv = b_bg.parse_move("exd5")
+        b_hang = Board("4k3/8/8/3p4/8/8/4Q3/4K3 w - - 0 1")
+        is_bl, safe_hint, loss_cp = ai.blunder_guard_check(b_hang, b_hang.parse_move("Qe6"), think_time=0.18)
+        self.assertTrue(is_bl)
+        self.assertTrue(bool(safe_hint))
+        self.assertGreaterEqual(loss_cp, 220)
+        is_safe, _, _ = ai.blunder_guard_check(b_bg, safe_mv, think_time=0.12)
+        self.assertFalse(is_safe)
+
+        hm_map, _ = compute_control_map(b_alien, WHITE)
+        hm = render_board(b_alien, BOT_BY_KEY["21"], WHITE, heatmap_map=hm_map, hill_highlight=True)
+        self.assertIn("Alien", strip_ansi(hm))
+        bl = render_board(b_alien, BOT_BY_KEY["21"], WHITE, blindfold=True)
+        self.assertNotIn("♛", strip_ansi(bl))
+
+        with tempfile.TemporaryDirectory() as tmp:
+            old_env = os.environ.get("CHESSPORTABLE_HOME")
+            os.environ["CHESSPORTABLE_HOME"] = tmp
+            try:
+                prof = load_profile()
+                self.assertIn("AKADEMI PEMBUKAAN", strip_ansi(render_trainer_menu(prof)))
+                self.assertIn("ARENA VARIAN CATUR", strip_ansi(render_variants_menu(prof)))
+                self.assertIn("PIALA ELIMINASI", strip_ansi(render_knockout_bracket([("Kamu","Budi"),("Raka","Mittens"),("Surya","Nabila"),("Kyoko","Jim")], ["Kamu",None,None,None], [None,None])))
+                vw_tot, vw_unl = record_variant_win(prof, "chess960")
+                self.assertEqual(vw_tot, 1)
+                self.assertTrue(vw_unl)
+                for d in OPENING_DRILLS[:3]:
+                    tot, unl = record_drill_mastered(prof, d.drill_id)
+                self.assertEqual(tot, 3)
+                self.assertTrue(unl)
+                nb, bu = record_puzzle_blitz_score(prof, 10)
+                self.assertEqual(nb, 10)
+                self.assertTrue(bu)
+                self.assertEqual(record_knockout_win(prof), 1)
+                ib, ih, ie = parse_pgn_import("1. e4 e5 2. Nf3 Nc6")
+                self.assertIsNone(ie)
+                imp = record_imported_pgn(prof, ib, ih)
+                self.assertEqual(len(imp["uci_history"]), 4)
+            finally:
+                if old_env is None:
+                    os.environ.pop("CHESSPORTABLE_HOME", None)
+                else:
+                    os.environ["CHESSPORTABLE_HOME"] = old_env
+
+    def test_e2e_cli_v32_variants_trainer_pgn_and_tools(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            env = dict(os.environ)
+            env["CHESSPORTABLE_HOME"] = tmp
+            script = "\n".join([
+                "V",
+                "2",
+                "1",
+                "1",
+                "heatmap",
+                "aman",
+                "blind",
+                "peek",
+                "blind",
+                "menu",
+                "O",
+                "1",
+                "hint",
+                "e4",
+                "menu",
+                "",
+                "H",
+                "I",
+                "1. e4 c6 2. d4 d5 3. Nc3 dxe4 4. Nxe4 Nf6 5. Ng5 h6 6. Nxf7 Kxf7",
+                "d",
+                "q",
+                "",
+                "Q",
+            ]) + "\n"
+            proc = subprocess.run(
+                [sys.executable, "-m", "chessportable"],
+                input=script,
+                text=True,
+                capture_output=True,
+                env=env,
+                timeout=45,
+            )
+            self.assertEqual(proc.returncode, 0, f"stderr: {proc.stderr}")
+            out = strip_ansi(proc.stdout)
+            self.assertIn("ARENA VARIAN CATUR", out)
+            self.assertIn("VARIAN: King of the Hill", out)
+            self.assertIn("Peta Kendali Petak NYALA", out)
+            self.assertIn("Pelindung Blunder NYALA", out)
+            self.assertIn("Mode Mata Tertutup NYALA", out)
+            self.assertIn("Intip sesaat!", out)
+            self.assertIn("AKADEMI PEMBUKAAN", out)
+            self.assertIn("Alien Gambit", out)
+            self.assertIn("PGN berhasil diimpor!", out)
+            self.assertIn("PUTAR ULANG", out)
+
 
 if __name__ == "__main__":
     unittest.main()

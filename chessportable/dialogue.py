@@ -339,6 +339,26 @@ BOT_VOICE_OPENING: Dict[str, List[str]] = {
         "Tunjukkan yang terbaik yang kamu punya. Aku tidak akan menahan diri.",
         "Menarik. Mari kita lihat sejauh mana rencanamu bertahan.",
     ],
+    "pak_rt": [
+        "Wah rame nih! Pak RT izin buka papan dulu ya warga!",
+        "Pelan-pelan aja, masih ada gorengan sama teh hangat di samping!",
+    ],
+    "alien": [
+        "Bip-bop! Siap lihat pengorbanan kuda dari galaksi lain?!",
+        "Hati-hati petak f7-mu ya, Alien lagi kelaparan nih!",
+    ],
+    "dimas": [
+        "Langkah pembukaan rapi... tapi nanti kita lihat siapa penguasa endgame.",
+        "Mari kita main bersih sampai pion terakhir.",
+    ],
+    "kaspar": [
+        "Ayo bertarung terbuka! Inisiatif adalah nyawa papan catur!",
+        "Jangan main terlalu pasif — serang dan tunjukkan nyalimu!",
+    ],
+    "omega": [
+        "Analisis dimulai. Gerbang terakhir sebelum Jim 4000.",
+        "Setiap langkahmu sedang dihitung hingga kedalaman akhir.",
+    ],
 }
 
 def react_bot_vs_bot(

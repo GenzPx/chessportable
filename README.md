@@ -1,36 +1,36 @@
-# ♟ ChessPortable v3.1.0 ("Meja Catur")
+# ♟ ChessPortable v3.2.0 ("Grandmaster Arena")
 
-**Catur CLI 100% Pure-Python untuk Termux** oleh **GenzPX** — ringan, tanpa dependency eksternal, tanpa Stockfish, penuh karakter, dan lengkap dari latihan pembukaan sampai meja tonton duel antar bot.
+**Catur CLI 100% Pure-Python untuk Termux** oleh **GenzPX** — ringan, tanpa dependency eksternal, tanpa Stockfish, penuh fitur kelas arena mulai dari **Chess960**, **King of the Hill**, **Three-Check**, **Akademi Pembukaan (termasuk Alien Gambit!)**, **25 Bot (Elo 150–4000)**, **50 Puzzle + Blitz 3 Menit**, **Heatmap Kendali Petak**, **Pelindung Blunder**, **Mode Blindfold**, **Piala Eliminasi 8 Peserta**, hingga **Impor PGN ke Replay Interaktif**!
 
-![ChessPortable v3.1.0 Showcase](screenshots/all_screens_showcase.png)
+![ChessPortable v3.2.0 Showcase](screenshots/all_screens_showcase.png)
 
 ---
 
-## ✨ Apa yang Baru di v3.1.0 ("Meja Catur")
+## ✨ Apa yang Baru di v3.2.0 ("Grandmaster Arena")
 
-- **🎬 Putar Ulang Pertandingan Interaktif (`H` & `[P]` setelah game)**:
-  - Setiap pertandingan otomatis masuk ke **Arsip Riwayat** (hingga 30 game terakhir, lengkap dengan rating, peringkat, pembukaan, dan catatan tiap langkah).
-  - Putar ulang langkah demi langkah dengan tombol `Enter/D` (maju), `A` (mundur), `0` (awal), `9` (akhir), `F` (putar papan), lengkap dengan **Bar Evaluasi Posisi** & badge penilaian langkah (`!! Brilian`, `?? Blunder`, `✕ Terlewat`).
-- **🍿 Meja Penonton: Bot vs Bot (`W`)**:
-  - Adu 2 bot mana saja dari 20 bot (misal **Mittens 1300 vs Kakek Hasan 1550** atau **Noctis 3600 vs Jim 4000**) lengkap dengan komentar saling sahut di papan dan 3 pilihan kecepatan (Enter / Cepat / Santai)!
-- **⚠️ Deteksi Ancaman Lawan (`ancaman` / `threat`)**:
-  - Ketik `ancaman` saat giliranmu untuk langsung melihat apa yang bakal dilakukan lawan jika kamu lengah — lengkap dengan **sorotan merah di papan** untuk jalur ancaman lawan (skakmat paksa, serbuan ke bidak penting, dll.).
-- **📚 Latihan Pembukaan, Akhir Permainan & Custom FEN (`F`)**:
-  - 10 posisi latihan terkurasi (**Italian Game**, **Sicilian Najdorf**, **Queen's Gambit**, **Ruy Lopez**, **Fried Liver**, **King's Indian**, **French Advance**, plus 3 Endgame wajib: **Raja+Benteng vs Raja**, **Balapan Pion**, **Menteri vs Benteng**) — atau tempel **FEN Custom** dari mana saja untuk langsung berlatih melawan bot pilihanmu!
-- **🧩 35 Puzzle Taktik + Mode Bertahan 3 Nyawa (`♥ ♥ ♥`) + Tantangan Harian (`C`)**:
-  - Bank puzzle naik dari 20 jadi **35 soal taktik** (Skakmat Kait, Pengorbanan Yunani, Jebakan Garis Belakang, Garpuan Raja-Menteri, dll.).
-  - **Mode Bertahan (3 Nyawa)**: Soal mengalir terus dengan rekor skor terbaik.
-  - **Tantangan Harian (`C`)**: 1 puzzle segar per hari dengan penghitung **Streak Harian**!
-- **💬 Dialog Pembukaan Khas Tiap Bot + Smart Typo Hint**:
-  - 9 bot punya reaksi unik dengan karakter suara masing-masing terhadap langkah pembukaanmu (termasuk suara khas Budi, Tante Sari, Kakek Hasan, Mittens, Jim, dll.).
-  - Salah ketik notasi? ChessPortable otomatis menyarankan langkah legal terdekat!
-- **🏅 15 Medali Total**: 3 medali baru (*Rajin Harian*, *Ahli Taktik 10+*, *Penonton Setia*).
-
-### Fitur Andalan Lainnya
-- **20 Bot Unik (Elo 150 – 4000)**: 10 Bot Klasik (`Starrys` s/d `Jim`) + 10 Bot Ekstra (`Budi` s/d `Noctis`).
-- **Mode Adaptif untuk Semua 20 Bot (`A` & `A 0`–`A 19`)** dengan memori & gaya main adaptif per bot.
-- **Evaluasi Akhir Lengkap**: Peringkat `S+`–`D`, nilai per fase, **Grafik Momentum**, dan Catatan Langkah (`[V]`).
-- **135+ Detektor Pembukaan ECO**, **ARC Auto-Sequence** (`ARC e4 kh3 Bc4`), **Turnamen 10 Bot (`G`)**, **2-Player (`2P`)**, **6 Tema Warna + Unicode/ASCII (`T`)**, Jam Catur, Save/Load, dan Ekspor `.PGN`.
+- **✦ Arena Varian Catur (`V`) — 4 Mode Unik**:
+  - **Chess960 / Fischer Random**: Mendukung seluruh **960 posisi awal resmi FIDE** (`0–959`, atau acak) — tak ada hafalan teori, murni kreativitas!
+  - **King of the Hill (KOTH)**: Sorotan bukit tengah (`d4, e4, d5, e5`) — bawa Rajamu ke puncak bukit untuk menang instan!
+  - **Three-Check (3x Skak)**: Penghitung skak real-time — beri 3 kali Skak untuk mengunci kemenangan!
+  - **Arena Timpang / Odds**: 4 tantangan seru (*Bot Tanpa Menteri*, *Kamu Tanpa Menteri*, *Bot Tanpa Benteng*, dan *Badai 12 Pion Menyerbu!*).
+- **🎓 Akademi Pembukaan & Lab Jebakan (`O`) — 12 Drill Dipandu**:
+  - Pelajari **12 pembukaan & gambit ikonik** langkah demi langkah bersama pelatih (termasuk **Alien Gambit `6. Nxf7!!`**, **Fried Liver Attack**, **Stafford Gambit**, **Legal's Mate**, **Evans Gambit**, **Sicilian Najdorf**, **Elephant Trap**, **Englund Gambit**, **London System**, **Ruy Lopez**, **Blackburne Shilling**, & **Anti-Scholar's Mate**).
+  - Selesai latihan? Langsung tekan **`[L]`** untuk meneruskan posisi tajam itu melawan bot pilihanmu!
+- **🗺 Peta Kendali Petak (`heatmap`), 🛡 Pelindung Blunder (`aman`) & 🕶 Mode Mata Tertutup (`blind` / `peek`)**:
+  - **`heatmap` / `kendali`**: Mewarnai papan secara langsung — **Hijau** (dikuasai kamu), **Merah** (dikuasai lawan), **Kuning** (perebutan sengit) + hitungan petak!
+  - **`aman` / `guard`**: Peringatan otomatis sebelum kamu menjalankan langkah yang berisiko blunder berat (`>= 2.2 pion`), lengkap dengan saran langkah lebih aman!
+  - **`blind` / `peek`**: Bermain catur tanpa melihat bidak (Blindfold Chess) dengan tombol **`peek`** untuk mengintip 1x!
+- **🏆 Piala Eliminasi 8 Peserta (`G` → `2`)**:
+  - Turnamen bergaya **Knockout Bracket** (Perempat Final → Semifinal → Grand Final) dengan bagan ASCII hidup & 3 divisi (*Piala Klub*, *Piala Master*, *Piala Grandmaster*)!
+- **👥 25 Bot Unik (+5 Bot Baru!)**:
+  - Kini total **25 Bot** (`10 Klasik + 15 Ekstra`, Elo **150 – 4000**) — kehadiran 5 jagoan baru: **Pak RT (750)**, **Alien (1700 — Raja Alien Gambit!)**, **Dimas (2250)**, **Kaspar (3400)**, dan **Omega (3850)**, semuanya punya dialog unik & versi **Adaptif (`A 0`–`A 24`)**!
+- **🧩 50 Puzzle Taktik + Balapan Waktu 3 Menit (`P` → `4`)**:
+  - Bank soal naik ke **50 puzzle terverifikasi** (Smothered Mate, Boden's Mate, Epaulette Mate, Opera Mate, Skewer, Deflection, Promotion Trap, dll.) + mode baru **Puzzle Blitz 3 Menit (180 detik)**!
+- **📥 Impor PGN (`H` → `I`) + 164 Pembukaan ECO**:
+  - Tempel teks PGN atau path file `.pgn` dari Chess.com / Lichess untuk langsung memutar ulang langkah demi langkah di **Replay Viewer**!
+  - Detektor pembukaan kini mengenali **164 lini ECO**, termasuk **B15 Caro-Kann — Alien Gambit!!**.
+- **🎨 8 Tema Papan (`T`) & 🏅 20 Medali Total**:
+  - 2 tema baru: **Emerald Forest** & **Cyber Matrix**, plus 5 medali baru (*Penjelajah Varian*, *Sarjana Pembukaan*, *Penakluk Alien*, *Master Mata Tertutup*, *Kilat Taktik*).
 
 ---
 
@@ -54,8 +54,8 @@ chessportable
 ### Cara 2 — Install File `.deb` dari GitHub Releases
 
 ```bash
-curl -LO https://github.com/GenzPx/chessportable/releases/download/v3.1.0/chessportable_3.1.0_all.deb
-pkg install ./chessportable_3.1.0_all.deb
+curl -LO https://github.com/GenzPx/chessportable/releases/download/v3.2.0/chessportable_3.2.0_all.deb
+pkg install ./chessportable_3.2.0_all.deb
 chessportable
 ```
 
@@ -70,27 +70,27 @@ chessportable
 
 ---
 
-## 🖼️ Galeri Tampilan
+## 🖼️ Galeri Tampilan v3.2.0
 
-| Menu Utama v3.1.0 | 10 Bot Ekstra (`B`) & Pilih Warna |
+| Menu Utama v3.2.0 | 15 Bot Ekstra (`B` · Total 25 Bot) |
 | :---: | :---: |
 | ![Menu Utama](screenshots/01_main_menu.png) | ![Bot Ekstra](screenshots/02_extra_bots.png) |
 
-| Cek Ancaman Lawan (`ancaman`) & Dialog Hidup | Evaluasi Akhir, Grafik Momentum & Review |
+| Arena Varian (`V`: Chess960 / KOTH / 3x / Odds) | Akademi Pembukaan (`O` · 12 Drill + Alien Gambit) |
 | :---: | :---: |
-| ![Ancaman & Dialog](screenshots/03_gameplay_dialogue.png) | ![Evaluasi & Grafik](screenshots/04_eval_graph_review.png) |
+| ![Arena Varian](screenshots/03_variants_arena.png) | ![Akademi Pembukaan](screenshots/04_opening_trainer.png) |
 
-| Putar Ulang Interaktif & Riwayat (`H`) | Meja Penonton: Bot vs Bot (`W`) |
+| Peta Kendali Petak (`heatmap`) & Alien Gambit | Piala Eliminasi 8 Peserta (`G` · Bagan KO) |
 | :---: | :---: |
-| ![Putar Ulang](screenshots/05_interactive_replay.png) | ![Bot vs Bot](screenshots/06_bot_vs_bot.png) |
+| ![Heatmap Alien Gambit](screenshots/05_heatmap_gameplay.png) | ![Piala Eliminasi](screenshots/06_knockout_bracket.png) |
 
-| Puzzle Bertahan 3 Nyawa & Tantangan Harian | Latihan Pembukaan, Endgame & Custom FEN (`F`) |
+| Evaluasi Akhir & Grafik Momentum | Putar Ulang Interaktif & Impor PGN (`H`) |
 | :---: | :---: |
-| ![Puzzle Rush](screenshots/07_puzzles_rush.png) | ![Latihan Pembukaan](screenshots/08_scenarios_fen.png) |
+| ![Evaluasi & Grafik](screenshots/07_eval_graph_review.png) | ![Putar Ulang & PGN](screenshots/08_interactive_replay.png) |
 
 ---
 
-## ♟️ Daftar 20 Bot
+## ♟️ Daftar 25 Bot
 
 ### 10 Bot Klasik (Menu Utama)
 | Tombol | Nama | Elo | Karakter |
@@ -106,30 +106,38 @@ chessportable
 | `9` | **Lucas** | 3245 | Pemburu Puncak |
 | `0` | **Jim** | 4000 | Penantang Puncak |
 
-### 10 Bot Ekstra (Ketik `B` atau langsung ketik `10`–`19`)
+### 15 Bot Ekstra (Ketik `B` atau langsung ketik `10`–`24`)
 | Tombol | Nama | Elo | Julukan |
 | :---: | :--- | :---: | :--- |
 | `10` | **Budi** | 300 | Penjaga Warkop |
 | `11` | **Tante Sari** | 620 | Jagoan Komplek |
+| `20` | **Pak RT** | 750 | Master Catur Pos Kamling |
 | `12` | **Raka** | 1050 | Anak Ekskul Catur |
 | `13` | **Kakek Hasan** | 1550 | Legenda Pos Ronda |
+| `21` | **Alien** | 1700 | Pengorban Kuda Galaksi |
 | `14` | **Nabila** | 1950 | Kapten Klub Kampus |
 | `15` | **Surya** | 2150 | Pemburu Gambit |
+| `22` | **Dimas** | 2250 | Master Nasional |
 | `16` | **Kyoko** | 2500 | Ahli Taktik Tokyo |
 | `17` | **Viktor** | 2700 | Veteran Papan Tua |
 | `18` | **Aria** | 3000 | Grandmaster Kilat |
+| `23` | **Kaspar** | 3400 | Grandmaster Legenda |
 | `19` | **Noctis** | 3600 | Bayangan Papan |
+| `24` | **Omega** | 3850 | Mesin Puncak |
 
 ---
 
 ## 🎮 Perintah Penting di Dalam Permainan
 
 - **Notasi / Koordinat**: `e4`, `E4`, `Nf3`, `Bxc6`, `O-O`, `e2e4`, `e8=Q`
-- **`ARC <langkah...>`**: Jalan otomatis beruntun tanpa input (contoh: `ARC e4 kh3 Bc4 O-O`, otomatis berhenti jika ada langkah tidak sah)
-- **`ancaman`** / **`threat`**: Intip ancaman paling berbahaya dari lawan & sorot di papan
-- **`coach`** / **`saran`**: Saran pelatih + deteksi bidak yang tidak terjaga
-- **`hint`** / **`moves e2`**: Saran langkah terbaik & sorot kotak sah di papan
-- **`undo`** / **`flip`** / **`style`** / **`theme neon`**: Undo, putar papan, ganti Unicode ↔ ASCII, ganti tema
+- **`ARC <langkah...>`**: Jalan otomatis beruntun tanpa input (`ARC e4 kh3 Bc4 O-O`)
+- **`heatmap`** / **`kendali`**: Peta kendali petak (Hijau=milikmu, Merah=lawan, Kuning=sengit)
+- **`aman`** / **`guard`**: Pelindung Blunder — peringatan otomatis sebelum salah langkah besar
+- **`blind`** / **`peek`**: Mode Mata Tertutup (Blindfold) + intip 1x
+- **`ancaman`** / **`threat`**: Intip ancaman paling berbahaya lawan & sorot di papan
+- **`coach`** / **`saran`**: Saran pelatih + deteksi bidak tak terjaga
+- **`hint`** / **`moves e2`**: Saran langkah terbaik & sorot kotak sah
+- **`undo`** / **`flip`** / **`style`** / **`theme emerald`**: Undo, putar papan, ganti Unicode ↔ ASCII, ganti 8 tema warna
 - **`save`** / **`load`** / **`export`**: Simpan permainan & ekspor `.PGN`
 - **`gaya`** / **`history`** / **`draw`** / **`resign`**
 
