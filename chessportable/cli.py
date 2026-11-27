@@ -36,7 +36,15 @@ from .board import (
     move_to_uci,
     name_to_sq,
 )
-from .bots import BOT_BY_KEY, BOTS, CORE_BOTS, EXTRA_BOTS, BotProfile, nearest_bot_for_elo
+from .bots import (
+    BOT_BY_KEY,
+    BOTS,
+    CORE_BOTS,
+    EXTRA_BOTS,
+    BotProfile,
+    build_custom_bot,
+    nearest_bot_for_elo,
+)
 from .dialogue import react_bot_vs_bot, react_to_bot_move, react_to_player_move
 from .evolving import (
     DEFAULT_BRAIN,
@@ -47,6 +55,7 @@ from .evolving import (
     PlayerDNA,
     format_move_callout,
 )
+from .lan import get_local_ip, host_lan_game, join_lan_game
 from .openings import detect_opening
 from .puzzles import PUZZLES, Puzzle, daily_puzzle, puzzles_for_rush, puzzles_near_rating
 from .scenarios import SCENARIO_BY_KEY, SCENARIOS
@@ -73,7 +82,9 @@ from .storage import (
     record_puzzle_blitz_score,
     record_puzzle_rush_score,
     record_variant_win,
+    record_vision_score,
     reset_bot_adaptive,
+    save_custom_bot,
     save_game,
     save_profile,
     set_bot_brain,
@@ -83,13 +94,24 @@ from .storage import (
 )
 from .themes import THEMES, THEME_BY_ID
 from .trainer import DRILL_BY_KEY, OPENING_DRILLS
+from .uci import run_uci_loop
 from .variants import (
+    HORDE_FEN,
     ODDS_BY_KEY,
     ODDS_PRESETS,
+    apply_atomic_blast,
+    atomic_is_capture,
+    atomic_legal_moves,
     check_variant_outcome,
     chess960_fen,
     compute_control_map,
     parse_pgn_import,
+)
+from .vision import (
+    ENDGAME_BY_KEY,
+    ENDGAME_DRILLS,
+    EVAL_QUIZZES,
+    random_coord_question,
 )
 from .ui import (
     BOLD,
@@ -110,6 +132,7 @@ from .ui import (
     render_extra_bots_menu,
     render_help,
     render_knockout_bracket,
+    render_lan_menu,
     render_main_menu,
     render_match_analysis,
     render_match_history,
@@ -120,6 +143,7 @@ from .ui import (
     render_settings_menu,
     render_trainer_menu,
     render_variants_menu,
+    render_vision_menu,
     ring_bell,
 )
 
@@ -160,7 +184,7 @@ def _parse_menu_selection(
 ) -> Tuple[str, Optional[Any]]:
     cleaned = raw.strip().strip("'\"")
     if not cleaned:
-        return ("invalid", "Pilih 0-24, B (Bot Ekstra), A (Adaptif), V (Varian), O (Akademi), G (Turnamen), P (Puzzle), 2P, D, T, L, R, atau Q.")
+        return ("invalid", "Pilih 0-29, B (Bot Ekstra), A (Adaptif), V (Varian), O (Akademi), K (Gym Visi), M (WiFi LAN), G (Turnamen), P (Puzzle), 2P, D, T, L, R, atau Q.")
 
     low = cleaned.lower()
     if low in ("q", "quit", "exit"):
@@ -187,10 +211,14 @@ def _parse_menu_selection(
         return ("history", None)
     if low in ("f", "fen", "skenario"):
         return ("scenarios", None)
-    if low in ("v", "varian", "variant", "variants", "960", "chess960", "koth"):
+    if low in ("v", "varian", "variant", "variants", "960", "chess960", "koth", "atomic", "horde"):
         return ("variants", None)
     if low in ("o", "akademi", "academy", "trainer", "opening", "latihan", "gambit", "drill"):
         return ("trainer", None)
+    if low in ("k", "gym", "visi", "vision", "coord", "endgame"):
+        return ("vision", None)
+    if low in ("m", "lan", "wifi", "multiplayer", "hotspot"):
+        return ("lan", None)
     if low in ("w", "watch", "bvb", "spectate", "tonton"):
         return ("watch", None)
     if low in ("style", "ascii", "unicode"):
@@ -204,7 +232,7 @@ def _parse_menu_selection(
     if re.fullmatch(r"(?:a|adaptive|adaptif)\s+(?:list|roster|all|bots|daftar)", low):
         return ("adaptive_roster", None)
 
-    ad_bot_m = re.fullmatch(r"(?:a|adaptive|adaptif)\s*(2[0-4]|1[0-9]|[0-9])(?:\s+(fresh|reset))?", low)
+    ad_bot_m = re.fullmatch(r"(?:a|adaptive|adaptif)\s*(2[0-9]|1[0-9]|[0-9])(?:\s+(fresh|reset))?", low)
     if ad_bot_m:
         key = ad_bot_m.group(1)
         fresh = ad_bot_m.group(2) is not None
@@ -218,13 +246,13 @@ def _parse_menu_selection(
         elo_num = int(arg)
         if 100 <= elo_num <= 4000:
             return ("adaptive_global", elo_num)
-        return ("invalid", f"Elo '{arg}' di luar jangkauan. Gunakan A, A 0-24, A list, atau Elo 100-4000.")
+        return ("invalid", f"Elo '{arg}' di luar jangkauan. Gunakan A, A 0-29, A list, atau Elo 100-4000.")
 
     for bot in BOTS:
         if low == bot.bot_id or low == bot.name.lower():
             return ("bot", bot)
 
-    return ("invalid", f"Pilihan '{cleaned}' tidak dikenal. Ketik 0-24, B, A, A 0-24, V, O, G, P, 2P, D, T, L, atau R.")
+    return ("invalid", f"Pilihan '{cleaned}' tidak dikenal. Ketik 0-29, B, A, A 0-29, V, O, K, M, G, P, 2P, D, T, L, atau R.")
 
 def _choose_player_color() -> Optional[int]:
     print(f"\n{BOLD}Pilih sisi mainmu:{RESET}")
@@ -432,7 +460,7 @@ def run_dna_lab(profile: Dict[str, Any]) -> None:
         print(render_dna_lab(profile))
         print()
         ans = _safe_input(
-            f"{DIM}[Enter] Kembali  |  'daftar' Adaptif 0-24  |  'reset-memori'  |  'reset-gaya':{RESET} "
+            f"{DIM}[Enter] Kembali  |  'daftar' Adaptif 0-29  |  'reset-memori'  |  'reset-gaya':{RESET} "
         )
         if ans is None:
             return
@@ -697,7 +725,116 @@ def run_puzzle_blitz(profile: Dict[str, Any], duration_sec: float = 180.0) -> No
     _safe_input(f"{DIM}Tekan Enter untuk kembali ke menu...{RESET}")
 
 
-def run_replay_viewer(entry: Dict[str, Any], profile: Dict[str, Any]) -> None:
+def run_mistake_retake(
+    ai: ChessAI, entry: Dict[str, Any], profile: Dict[str, Any]
+) -> None:
+    uci_hist = list(entry.get("uci_history", []))
+    if not uci_hist:
+        print(f"{YELLOW}Pertandingan ini belum punya catatan langkah untuk dianalisis.{RESET}")
+        _safe_input(f"{DIM}Tekan Enter...{RESET}")
+        return
+    start_fen = entry.get("start_fen") or None
+    p_color = WHITE if entry.get("player_color", "white") == "white" else BLACK
+    print(f"\n{CYAN}🔍 Memindai langkah demi langkah untuk mencari kesalahan/blunder...{RESET}")
+    findings = ai.analyze_full_game(start_fen, uci_hist, target_color=p_color, think_per_move=0.07)
+    if not findings:
+        print(f"{GREEN}★ Luar biasa! Tidak ditemukan blunder besar di pertandingan ini!{RESET}")
+        _safe_input(f"{DIM}Tekan Enter untuk kembali...{RESET}")
+        return
+
+    style = profile.get("board_style", "unicode")
+    theme_id = profile.get("theme", "sage")
+    fixed = 0
+    for idx, f in enumerate(findings, 1):
+        b = Board(f["fen"])
+        best_uci = f["best_uci"]
+        best_san = f["best_san"]
+        status_note: Optional[str] = (
+            f"{RED}✖ Di langkah #{f['turn_num']} kamu main {BOLD}{f['played_san']}{RESET}{RED} "
+            f"({f['severity']} · -{f['cp_loss'] / 100.0:.1f} pion). Cari langkah lebih tajam!{RESET}"
+        )
+        highlight_targets: Set[int] = set()
+        highlight_origin = -1
+        while True:
+            clear_screen()
+            banner = (
+                f"{BOLD}{YELLOW}🔄 LATIHAN ULANG BLUNDER ({idx}/{len(findings)}) · "
+                f"Langkah #{f['turn_num']}{RESET}"
+            )
+            print(
+                render_board(
+                    b,
+                    bot=None,
+                    player_color=f["color"],
+                    style=style,
+                    theme_id=theme_id,
+                    show_eval=False,
+                    status_note=status_note,
+                    highlight_targets=highlight_targets,
+                    highlight_origin=highlight_origin,
+                    banner_title=banner,
+                )
+            )
+            print()
+            highlight_targets = set()
+            highlight_origin = -1
+            ans = _safe_input(
+                f"{BOLD}{GREEN}Langkah perbaikanmu{RESET} {DIM}(hint / skip / quit){RESET}: "
+            )
+            if ans is None:
+                return
+            low = ans.strip().lower()
+            if low in ("q", "quit", "m", "menu"):
+                return
+            if low in ("s", "skip", "lewati"):
+                print(f"{CYAN}Saran engine di posisi ini: {BOLD}{best_san}{RESET}")
+                break
+            if low in ("h", "hint", "saran"):
+                leg = {move_to_uci(m): m for m in b.legal_moves()}
+                if best_uci in leg:
+                    bm = leg[best_uci]
+                    highlight_origin = move_from(bm)
+                    highlight_targets = {move_to(bm)}
+                status_note = f"{YELLOW}💡 Petunjuk: Pertimbangkan {BOLD}{best_san}{RESET}!"
+                continue
+            try:
+                mv = b.parse_move(ans.strip())
+            except PromotionRequiredError as prom:
+                mv = prom.moves[0]
+            except IllegalMoveError as exc:
+                status_note = f"{RED}✖ {exc}{RESET}"
+                continue
+
+            if move_to_uci(mv) == best_uci:
+                fixed += 1
+                print(f"\n{BOLD}{GREEN}✔ TEBUSAN SEMPURNA! {best_san} jauh lebih tajam dari {f['played_san']}!{RESET}")
+                if unlock_achievement(profile, "blunder_redeemed"):
+                    save_profile(profile)
+                    print(f"{BOLD}{YELLOW}🏆 MEDALI BARU: 🔄 Belajar dari Blunder!{RESET}")
+                _safe_input(f"{DIM}Tekan Enter untuk lanjut...{RESET}")
+                break
+            cp_loss, _, _, _ = ai.evaluate_player_move(b, mv, think_time=0.08)
+            if cp_loss <= 65:
+                fixed += 1
+                san_ok = b.move_to_san(mv)
+                print(f"\n{BOLD}{GREEN}✔ Jauh lebih solid! {san_ok} (top engine: {best_san})!{RESET}")
+                if unlock_achievement(profile, "blunder_redeemed"):
+                    save_profile(profile)
+                    print(f"{BOLD}{YELLOW}🏆 MEDALI BARU: 🔄 Belajar dari Blunder!{RESET}")
+                _safe_input(f"{DIM}Tekan Enter untuk lanjut...{RESET}")
+                break
+            status_note = (
+                f"{RED}✖ {b.move_to_san(mv)} masih belum optimal (-{cp_loss / 100.0:.1f} pion). "
+                f"Coba lagi atau ketik 'hint'!{RESET}"
+            )
+
+    print(f"\n{BOLD}{GREEN}★ Latihan Ulang selesai: {fixed}/{len(findings)} kesalahan berhasil kamu perbaiki!{RESET}")
+    _safe_input(f"{DIM}Tekan Enter untuk kembali...{RESET}")
+
+
+def run_replay_viewer(
+    entry: Dict[str, Any], profile: Dict[str, Any], ai: Optional[ChessAI] = None
+) -> None:
     start_fen = entry.get("start_fen") or None
     uci_hist = list(entry.get("uci_history", []))
     style = profile.get("board_style", "unicode")
@@ -729,12 +866,16 @@ def run_replay_viewer(entry: Dict[str, Any], profile: Dict[str, Any]) -> None:
             )
         )
         print()
+        print(f"  {DIM}Kontrol: Enter/D=Maju · A=Mundur · 0=Awal · 9=Akhir · F=Putar · U=Ulangi Blunder · Q=Keluar{RESET}")
         raw = _safe_input(f"{BOLD}{CYAN}Replay [{step}/{total}] > {RESET}")
         if raw is None:
             return
         low = raw.strip().lower()
         if low in ("q", "quit", "exit", "m", "menu"):
             return
+        if low in ("u", "analisis", "blunder", "retry"):
+            run_mistake_retake(ai or ChessAI(), entry, profile)
+            continue
         if low in ("", "d", "n", "next", ">", "+"):
             step = min(total, step + 1)
         elif low in ("a", "p", "prev", "back", "<", "-"):
@@ -803,7 +944,7 @@ def run_history_mode(profile: Dict[str, Any]) -> None:
 def _pick_bot_prompt(label: str, default_key: str) -> Optional[BotProfile]:
     default_bot = BOT_BY_KEY[default_key]
     raw = _safe_input(
-        f"{BOLD}{label}{RESET} [0-24 atau nama, Enter={default_bot.name} ({default_bot.elo})]: "
+        f"{BOLD}{label}{RESET} [0-29 atau nama, Enter={default_bot.name} ({default_bot.elo})]: "
     )
     if raw is None:
         return None
@@ -826,7 +967,7 @@ def run_watch_bvb_mode(ai: ChessAI, profile: Dict[str, Any]) -> None:
     print(f"{BOLD}{MAGENTA}║{RESET}         {BOLD}{WHITE_FG}♟  MEJA PENONTON: BOT VS BOT{RESET}             {BOLD}{MAGENTA}║{RESET}")
     print(f"{BOLD}{MAGENTA}╚══════════════════════════════════════════════════╝{RESET}")
     print()
-    print(f"{DIM}Pilih 2 bot mana saja dari 25 bot (0-24 atau nama, mis: 4, 21, 24, alien, omega).{RESET}")
+    print(f"{DIM}Pilih 2 bot mana saja dari 30 bot (0-29 atau nama, mis: 4, 21, 27, 29, alien, chronos).{RESET}")
     w_bot = _pick_bot_prompt("Bot Putih (♔)", "4")
     if w_bot is None:
         return
@@ -1055,6 +1196,14 @@ def run_variants_mode(ai: ChessAI, profile: Dict[str, Any]) -> str:
             start_board = Board(preset.fen)
             variant = "odds"
             variant_label = f"Odds · {preset.title}"
+        elif pick in ("5", "atomic", "atom", "bom"):
+            start_board = Board()
+            variant = "atomic"
+            variant_label = "Atomic Chess (Ledakan 3x3!)"
+        elif pick in ("6", "horde", "gerombolan", "36"):
+            start_board = Board(HORDE_FEN)
+            variant = "horde"
+            variant_label = "Horde Chess (36 Pion vs Pasukan)"
         else:
             continue
 
@@ -1081,6 +1230,292 @@ def run_variants_mode(ai: ChessAI, profile: Dict[str, Any]) -> str:
         if nav == "quit":
             return "quit"
         return "menu"
+
+
+def run_vision_mode(ai: ChessAI, profile: Dict[str, Any]) -> str:
+    style = profile.get("board_style", "unicode")
+    theme_id = profile.get("theme", "sage")
+    while True:
+        clear_screen()
+        print(render_vision_menu(profile))
+        print()
+        raw = _safe_input(f"{BOLD}{YELLOW}Pilih Latihan [1-3] atau Enter=Kembali: {RESET}")
+        if raw is None or not raw.strip():
+            return "menu"
+        p = raw.strip().lower()
+        if p in ("0", "m", "menu", "q"):
+            return "menu"
+
+        if p in ("1", "coord", "koordinat"):
+            score = 0
+            wrong = 0
+            deadline = time.monotonic() + 60.0
+            clear_screen()
+            print(f"{BOLD}{CYAN}═══ SPEED COORDINATES (60 DETIK) ═══{RESET}")
+            print(f"{DIM}Ketik T (Terang/Putih) atau G (Gelap/Hitam) secepat mungkin! Ketik Q untuk berhenti.{RESET}\n")
+            while True:
+                rem = deadline - time.monotonic()
+                if rem <= 0:
+                    break
+                sq_name, ans_key = random_coord_question()
+                resp = _safe_input(
+                    f"  [{int(rem):>2}d] Petak {BOLD}{YELLOW}{sq_name.upper()}{RESET} warna apa? [T=Terang / G=Gelap]: "
+                )
+                if resp is None or resp.strip().lower() in ("q", "quit", "m", "menu"):
+                    break
+                r_low = resp.strip().lower()
+                picked = "T" if r_low in ("t", "terang", "l", "light", "w", "putih") else ("G" if r_low in ("g", "gelap", "d", "dark", "b", "hitam") else "")
+                if picked == ans_key:
+                    score += 1
+                    print(f"    {GREEN}✔ Benar! (Skor: {score}){RESET}")
+                else:
+                    wrong += 1
+                    lbl = "Terang" if ans_key == "T" else "Gelap"
+                    print(f"    {RED}✖ Salah! {sq_name.upper()} adalah petak {lbl}.{RESET}")
+            best = record_vision_score(profile, score)
+            print(f"\n{BOLD}{CYAN}★ Selesai! Skor: {GREEN}{score}{RESET} {DIM}(Salah: {wrong} · Rekor Terbaik: {best}){RESET}")
+            _safe_input(f"{DIM}Tekan Enter...{RESET}")
+            continue
+
+        if p in ("2", "eval", "tebak"):
+            correct = 0
+            for idx, q in enumerate(EVAL_QUIZZES, 1):
+                clear_screen()
+                b = Board(q.fen)
+                print(
+                    render_board(
+                        b,
+                        bot=None,
+                        player_color=WHITE,
+                        style=style,
+                        theme_id=theme_id,
+                        show_eval=False,
+                        banner_title=f"{BOLD}{GREEN}🎯 TEBAK EVALUASI ({idx}/{len(EVAL_QUIZZES)}): {q.title}{RESET}",
+                    )
+                )
+                print()
+                ans = _safe_input(f"Siapa yang unggul? [{BOLD}W{RESET}=Putih / {BOLD}E{RESET}=Seimbang / {BOLD}B{RESET}=Hitam / Q=Keluar]: ")
+                if ans is None or ans.strip().lower() in ("q", "quit", "m", "menu"):
+                    break
+                al = ans.strip().lower()
+                code = "W" if al in ("w", "p", "putih", "white", "1") else ("E" if al in ("e", "s", "imbang", "seimbang", "draw", "=") else ("B" if al in ("b", "h", "hitam", "black", "2") else ""))
+                if code == q.answer:
+                    correct += 1
+                    print(f"{BOLD}{GREEN}✔ TEPAT!{RESET} {q.explanation}")
+                else:
+                    lbl = {"W": "Putih Unggul", "E": "Seimbang", "B": "Hitam Unggul"}[q.answer]
+                    print(f"{RED}✖ Jawaban tepat: {BOLD}{lbl}{RESET}. {q.explanation}")
+                _safe_input(f"{DIM}Tekan Enter...{RESET}")
+            print(f"\n{BOLD}{GREEN}★ Skor Tebak Evaluasi: {correct}/{len(EVAL_QUIZZES)}!{RESET}")
+            _safe_input(f"{DIM}Tekan Enter...{RESET}")
+            continue
+
+        if p in ("3", "endgame", "lab"):
+            clear_screen()
+            print(f"{BOLD}{MAGENTA}═══ LAB ENDGAME WAJIB KUASAI (6 LATIHAN) ═══{RESET}\n")
+            for ed in ENDGAME_DRILLS:
+                print(f"  ({BOLD}{ed.key}{RESET}) {BOLD}{ed.title}{RESET} {DIM}[{ed.difficulty}]{RESET}")
+                print(f"      {DIM}{ed.goal}{RESET}")
+            print()
+            ep = _safe_input(f"{BOLD}Pilih Endgame [1-{len(ENDGAME_DRILLS)}]{RESET} {DIM}(Enter=batal){RESET}: ")
+            if not ep or not ep.strip():
+                continue
+            drill = ENDGAME_BY_KEY.get(ep.strip())
+            if drill is None:
+                continue
+            nav, _ = play_match(
+                ai=ai,
+                profile=profile,
+                player_color=drill.player_color,
+                bot=BOT_BY_KEY["22"],
+                is_adaptive=False,
+                board=Board(drill.fen),
+                custom_banner=f"{BOLD}{MAGENTA}🎓 ENDGAME LAB: {drill.title}{RESET}",
+            )
+            if nav == "quit":
+                return "quit"
+    return "menu"
+
+
+def run_custom_bot_builder(profile: Dict[str, Any]) -> Optional[BotProfile]:
+    clear_screen()
+    print(f"{BOLD}{GREEN}═══ ARSITEK BOT — BUAT BOT CUSTOM SENDIRI ═══{RESET}\n")
+    name = _safe_input(f"  Nama Bot {DIM}(mis: Garuda / Bro Andi){RESET}: ")
+    if not name or not name.strip():
+        return None
+    elo_raw = _safe_input(f"  Rating Elo [150-4000] {DIM}(Enter=1500){RESET}: ")
+    elo = 1500
+    if elo_raw and elo_raw.strip().isdigit():
+        elo = max(150, min(4000, int(elo_raw.strip())))
+    style_raw = _safe_input(
+        f"  Gaya Main [{BOLD}1{RESET}=Agresif / {BOLD}2{RESET}=Seimbang / {BOLD}3{RESET}=Posisional] {DIM}(Enter=2){RESET}: "
+    )
+    sl = (style_raw or "").strip()
+    if sl == "1":
+        agg, pos, title = 1.45, 0.90, "Penyerang Buatanmu"
+    elif sl == "3":
+        agg, pos, title = 0.90, 1.45, "Ahli Posisi Buatanmu"
+    else:
+        agg, pos, title = 1.12, 1.12, "Bot Custom Buatanmu"
+    phrase = _safe_input(f"  Slogan Pembuka Bot {DIM}(Enter=default){RESET}: ") or f"Halo! {name.strip()} siap duel!"
+    spec = {
+        "name": name.strip(),
+        "elo": elo,
+        "aggression": agg,
+        "positional": pos,
+        "title": title,
+        "catchphrase": phrase.strip(),
+    }
+    _, unlocked = save_custom_bot(profile, spec)
+    bot = build_custom_bot(spec)
+    print(f"\n{GREEN}✔ Bot '{bot.name}' (Elo {bot.elo}) berhasil disimpan!{RESET}")
+    if unlocked:
+        print(f"{BOLD}{YELLOW}🏆 MEDALI BARU: 🛠 Arsitek Bot!{RESET}")
+    return bot
+
+
+def run_lan_mode(profile: Dict[str, Any]) -> None:
+    local_ip = get_local_ip()
+    clear_screen()
+    print(render_lan_menu(local_ip))
+    print()
+    pick = _safe_input(f"{BOLD}{CYAN}Pilih [1=Host / 2=Gabung / Enter=Kembali]: {RESET}")
+    if not pick or not pick.strip():
+        return
+    pl = pick.strip().lower()
+    if pl not in ("1", "2", "host", "join"):
+        return
+
+    my_name = (_safe_input(f"Nama pemainmu {DIM}(Enter=Kamu){RESET}: ") or "Kamu").strip() or "Kamu"
+    port_raw = _safe_input(f"Port TCP {DIM}(Enter=5050){RESET}: ") or "5050"
+    port = int(port_raw.strip()) if port_raw.strip().isdigit() else 5050
+    pin = (_safe_input(f"PIN Ruangan opsional {DIM}(Enter=tanpa PIN){RESET}: ") or "").strip()
+
+    sess = None
+    opp_name = "Lawan"
+    my_color = WHITE
+    try:
+        if pl in ("1", "host"):
+            print(f"\n{CYAN}📡 Menunggu lawan bergabung ke {BOLD}{local_ip}:{port}{RESET}" + (f" (PIN: {pin})" if pin else "") + "...")
+            sess, opp_name = host_lan_game(port=port, host_name=my_name, pin=pin)
+            my_color = WHITE
+            print(f"{GREEN}✔ {opp_name} berhasil bergabung! Kamu bermain PUTIH.{RESET}")
+        else:
+            host_ip = (_safe_input(f"Masukkan IP Host {DIM}(mis: 192.168.43.1){RESET}: ") or "").strip()
+            if not host_ip:
+                return
+            print(f"{CYAN}🔗 Menyambung ke {host_ip}:{port}...{RESET}")
+            sess, opp_name = join_lan_game(host_ip=host_ip, port=port, guest_name=my_name, pin=pin)
+            my_color = BLACK
+            print(f"{GREEN}✔ Tersambung ke meja {opp_name}! Kamu bermain HITAM.{RESET}")
+    except Exception as exc:
+        print(f"{RED}✖ Koneksi LAN gagal: {exc}{RESET}")
+        _safe_input(f"{DIM}Tekan Enter untuk kembali...{RESET}")
+        return
+
+    unlock_achievement(profile, "lan_duel")
+    save_profile(profile)
+
+    board = Board()
+    style = profile.get("board_style", "unicode")
+    theme_id = profile.get("theme", "sage")
+    status_note: Optional[str] = f"{GREEN}🌐 Duel WiFi LAN aktif melawan {opp_name}! Ketik 'chat <pesan>' untuk ngobrol.{RESET}"
+    w_lbl = f"{my_name} (Putih)" if my_color == WHITE else f"{opp_name} (Putih)"
+    b_lbl = f"{opp_name} (Hitam)" if my_color == WHITE else f"{my_name} (Hitam)"
+
+    try:
+        while True:
+            res = board.game_result()
+            if res is not None:
+                res_code, reason = res
+                clear_screen()
+                print(
+                    render_board(
+                        board, None, my_color, style=style, theme_id=theme_id,
+                        pvp_mode=True, show_eval=False,
+                        white_label=w_lbl, black_label=b_lbl,
+                        status_note=f"{BOLD}{YELLOW}🏆 HASIL LAN: {res_code} — {reason}{RESET}",
+                        banner_title=f"{BOLD}{CYAN}🌐 DUEL WIFI LAN — {my_name} vs {opp_name}{RESET}",
+                    )
+                )
+                _safe_input(f"\n{DIM}Tekan Enter untuk kembali ke menu...{RESET}")
+                return
+
+            clear_screen()
+            print(
+                render_board(
+                    board, None, my_color, style=style, theme_id=theme_id,
+                    pvp_mode=True, show_eval=False,
+                    white_label=w_lbl, black_label=b_lbl,
+                    status_note=status_note,
+                    banner_title=f"{BOLD}{CYAN}🌐 DUEL WIFI LAN — {my_name} vs {opp_name}{RESET}",
+                )
+            )
+            print()
+
+            if board.turn == my_color:
+                raw = _safe_input(f"{BOLD}{GREEN}Langkahmu{RESET} {DIM}(atau chat <teks> / resign / quit){RESET}: ")
+                if raw is None:
+                    sess.send({"type": "resign"})
+                    return
+                txt = raw.strip()
+                if not txt:
+                    continue
+                low = txt.lower()
+                if low.startswith("chat "):
+                    msg_txt = txt[5:].strip()
+                    if msg_txt:
+                        sess.send({"type": "chat", "text": msg_txt})
+                        status_note = f"{CYAN}💬 Kamu: {msg_txt}{RESET}"
+                    continue
+                if low in ("resign", "quit", "q", "menu"):
+                    sess.send({"type": "resign"})
+                    print(f"{YELLOW}Kamu keluar / menyerah dari duel LAN.{RESET}")
+                    _safe_input(f"{DIM}Tekan Enter...{RESET}")
+                    return
+                try:
+                    mv = board.parse_move(txt)
+                except PromotionRequiredError as prom:
+                    picked = _prompt_promotion(board, prom.moves)
+                    if picked is None:
+                        continue
+                    mv = picked
+                except IllegalMoveError as exc:
+                    status_note = f"{RED}✖ {exc}{RESET}"
+                    continue
+                san = board.move_to_san(mv)
+                uci = move_to_uci(mv)
+                board.make_move(mv, record_san=True)
+                sess.send({"type": "move", "uci": uci, "san": san})
+                status_note = f"{GREEN}✔ Langkahmu terkirim: {BOLD}{san}{RESET}"
+            else:
+                print(f"{DIM}⏳ Menunggu langkah {opp_name}...{RESET}")
+                while True:
+                    pkt = sess.recv(timeout=300.0)
+                    if not pkt or pkt.get("type") == "disconnect":
+                        print(f"{RED}✖ Koneksi terputus dari {opp_name}.{RESET}")
+                        _safe_input(f"{DIM}Tekan Enter...{RESET}")
+                        return
+                    ptype = pkt.get("type")
+                    if ptype == "chat":
+                        status_note = f"{YELLOW}💬 {opp_name}: {pkt.get('text', '')}{RESET}"
+                        print(status_note)
+                        continue
+                    if ptype == "resign":
+                        print(f"{BOLD}{GREEN}🏆 {opp_name} menyerah! Kamu MENANG duel LAN!{RESET}")
+                        _safe_input(f"{DIM}Tekan Enter...{RESET}")
+                        return
+                    if ptype == "move":
+                        uci = str(pkt.get("uci", ""))
+                        leg = {move_to_uci(m): m for m in board.legal_moves()}
+                        if uci in leg:
+                            mv = leg[uci]
+                            san = board.move_to_san(mv)
+                            board.make_move(mv, record_san=True)
+                            status_note = f"{CYAN}➜ {opp_name} melangkah: {BOLD}{san}{RESET}"
+                        break
+    finally:
+        sess.close()
 
 
 def run_opening_trainer_mode(ai: ChessAI, profile: Dict[str, Any]) -> str:
@@ -1659,13 +2094,16 @@ def play_match(
 
         while True:
             ans = _safe_input(
-                f"[{BOLD}1{RESET}] Rematch  [{BOLD}2{RESET}] Menu  [{BOLD}P{RESET}] Putar Ulang  [{BOLD}V{RESET}] Catatan  [{BOLD}E{RESET}] Ekspor PGN  [{BOLD}3{RESET}] Keluar: "
+                f"[{BOLD}1{RESET}] Rematch  [{BOLD}2{RESET}] Menu  [{BOLD}P{RESET}] Replay  [{BOLD}U{RESET}] Ulangi Blunder  [{BOLD}V{RESET}] Catatan  [{BOLD}E{RESET}] PGN  [{BOLD}3{RESET}] Keluar: "
             )
             if ans is None:
                 return ("quit", outcome)
             low = ans.strip().lower()
             if low in ("p", "replay", "putar"):
-                run_replay_viewer(saved_entry, profile)
+                run_replay_viewer(saved_entry, profile, ai=ai)
+                continue
+            if low in ("u", "retry", "ulangi", "blunder"):
+                run_mistake_retake(ai, saved_entry, profile)
                 continue
             if low in ("v", "review", "rvw"):
                 print()
@@ -1819,7 +2257,13 @@ def play_match(
             prev_op_name = opening_name
 
             tracker.record_ai_decision(zhex_before, bot_uci, len(board.move_history) + 1, res.score_cp)
+            bot_was_cap = (variant == "atomic") and atomic_is_capture(board, res.move)
             board.make_move(res.move, record_san=True)
+            bot_blast_note = ""
+            if bot_was_cap:
+                blasted = apply_atomic_blast(board, to_sq)
+                if blasted:
+                    bot_blast_note = f" {RED}💥 LEDAKAN ATOM! Musnah: {', '.join(blasted)}{RESET}"
             _update_opening()
             if board.in_check():
                 checks_given[ai_side] = checks_given.get(ai_side, 0) + 1
@@ -1857,7 +2301,7 @@ def play_match(
                 extra_tag = f" {MAGENTA}· siap menguji kamu{RESET}"
             elif res.from_book:
                 extra_tag = f" {DIM}· langkah buku{RESET}"
-            status_note = f"{CYAN}➜ {active_bot.name} melangkah: {BOLD}{bot_san}{RESET}{extra_tag}"
+            status_note = f"{CYAN}➜ {active_bot.name} melangkah: {BOLD}{bot_san}{RESET}{extra_tag}{bot_blast_note}"
             needs_render = True
             continue
 
@@ -2249,7 +2693,13 @@ def play_match(
                 print(f"{BOLD}{RED}Illegal!{RESET} {RED}{exc}{RESET}{sugg_txt}")
                 continue
 
-            if blunder_guard_on:
+            if variant == "atomic":
+                a_leg = atomic_legal_moves(board)
+                if mv not in a_leg:
+                    print(f"{BOLD}{RED}Illegal (Atomic)!{RESET} {RED}Raja tidak boleh menangkap atau meledakkan dirinya sendiri!{RESET}")
+                    continue
+
+            if blunder_guard_on and variant == "standard":
                 is_bl, safe_san, loss_cp = ai.blunder_guard_check(board, mv)
                 if is_bl:
                     cand_san = board.move_to_san(mv)
@@ -2287,7 +2737,13 @@ def play_match(
         prev_op_name = opening_name
 
         player_san = board.move_to_san(mv)
+        pl_was_cap = (variant == "atomic") and atomic_is_capture(board, mv)
         board.make_move(mv, record_san=True)
+        pl_blast_note = ""
+        if pl_was_cap:
+            blasted_p = apply_atomic_blast(board, move_to(mv))
+            if blasted_p:
+                pl_blast_note = f" {RED}💥 LEDAKAN ATOM! Musnah: {', '.join(blasted_p)}{RESET}"
         _update_opening()
         gave_check = board.in_check()
         if gave_check:
@@ -2355,9 +2811,9 @@ def play_match(
 
         if show_grades:
             callout = format_move_callout(grade, player_san, best_san)
-            status_note = f"{arc_tag}{callout}{tier_notice}"
+            status_note = f"{arc_tag}{callout}{tier_notice}{pl_blast_note}"
         else:
-            status_note = f"{arc_tag}{GREEN}✔ Langkahmu: {BOLD}{player_san}{RESET}{tier_notice}"
+            status_note = f"{arc_tag}{GREEN}✔ Langkahmu: {BOLD}{player_san}{RESET}{tier_notice}{pl_blast_note}"
         needs_render = True
 
 
@@ -2579,12 +3035,15 @@ def _build_arg_parser() -> argparse.ArgumentParser:
     p.add_argument("--ascii", action="store_true", help="Gunakan tampilan papan ASCII berwarna.")
     p.add_argument("--plain", action="store_true", help="Gunakan tampilan papan ASCII klasik.")
     p.add_argument("--theme", choices=tuple(THEME_BY_ID.keys()), default=None, help="Pilih tema warna papan.")
-    p.add_argument("--bot", type=str, default=None, help="Langsung lawan bot nomor 0-24 (misal: --bot 4 atau --bot 21).")
-    p.add_argument("--adaptive", nargs="?", const="default", default=None, help="Langsung main Adaptif (utama atau per-bot 0-24, mis: --adaptive 4).")
+    p.add_argument("--bot", type=str, default=None, help="Langsung lawan bot nomor 0-29 (misal: --bot 4 atau --bot 27).")
+    p.add_argument("--adaptive", nargs="?", const="default", default=None, help="Langsung main Adaptif (utama atau per-bot 0-29, mis: --adaptive 4).")
     p.add_argument("--puzzles", action="store_true", help="Langsung masuk mode Tactical Puzzles.")
     p.add_argument("--gauntlet", action="store_true", help="Langsung masuk mode Turnamen / Piala Eliminasi.")
-    p.add_argument("--variants", action="store_true", help="Langsung masuk Arena Varian (Chess960/KOTH/3x/Odds).")
+    p.add_argument("--variants", action="store_true", help="Langsung masuk Arena Varian (Chess960/KOTH/3x/Odds/Atomic/Horde).")
     p.add_argument("--trainer", action="store_true", help="Langsung masuk Akademi Pembukaan & Lab Jebakan.")
+    p.add_argument("--vision", action="store_true", help="Langsung masuk Gym Visi Papan & Lab Endgame.")
+    p.add_argument("--lan", action="store_true", help="Langsung masuk Multiplayer WiFi / Hotspot LAN.")
+    p.add_argument("--uci", action="store_true", help="Jalankan engine dalam mode standar protokol UCI (untuk DroidFish/GUI).")
     p.add_argument("--color", choices=("white", "black", "random"), default=None, help="Pilih warna langsung.")
     return p
 
@@ -2603,6 +3062,9 @@ def _spawn_adaptive_bot(
 
 def main(argv: Optional[List[str]] = None) -> int:
     args = _build_arg_parser().parse_args(argv)
+    if args.uci:
+        return run_uci_loop(default_bot_key=args.bot or "0")
+
     profile = load_profile()
     ai = ChessAI()
 
@@ -2624,6 +3086,12 @@ def main(argv: Optional[List[str]] = None) -> int:
         return 0
     if args.trainer:
         run_opening_trainer_mode(ai, profile)
+        return 0
+    if args.vision:
+        run_vision_mode(ai, profile)
+        return 0
+    if args.lan:
+        run_lan_mode(profile)
         return 0
 
     pending_selection: Optional[Tuple[str, Any]] = None
@@ -2680,13 +3148,28 @@ def main(argv: Optional[List[str]] = None) -> int:
                     clear_screen()
                     print(render_extra_bots_menu(profile))
                     print()
-                    sub_raw = _safe_input(f"{BOLD}{YELLOW}Pilih Bot Ekstra (10-24 / A 10-24 / Enter=Kembali): {RESET}")
+                    sub_raw = _safe_input(f"{BOLD}{YELLOW}Pilih Bot Ekstra (10-29 / C1.. / '+' Buat Custom / A 10-29 / Enter=Kembali): {RESET}")
                     if sub_raw is None:
                         print(f"{DIM}Sampai jumpa di papan catur!{RESET}")
                         return 0
                     sub_clean = sub_raw.strip()
                     if not sub_clean:
                         break
+                    if sub_clean in ("+", "buat", "new", "custom"):
+                        cb = run_custom_bot_builder(profile)
+                        if cb is not None:
+                            selected_bot = cb
+                        break
+                    if sub_clean.lower().startswith("c") and sub_clean[1:].isdigit():
+                        cidx = int(sub_clean[1:]) - 1
+                        cbots = profile.get("custom_bots", [])
+                        if 0 <= cidx < len(cbots):
+                            selected_bot = build_custom_bot(cbots[cidx], key=sub_clean.upper())
+                            print(
+                                f"\n{selected_bot.color_code}[★]{RESET} Kamu memilih Bot Custom {BOLD}{selected_bot.name}{RESET} "
+                                f"(Elo {selected_bot.elo} · {selected_bot.title})"
+                            )
+                            break
                     sub_act, sub_pay = _parse_menu_selection(sub_clean, profile)
                     if sub_act == "bot":
                         selected_bot = sub_pay
@@ -2759,6 +3242,14 @@ def main(argv: Optional[List[str]] = None) -> int:
                     nav = run_opening_trainer_mode(ai, profile)
                     if nav == "quit":
                         return 0
+                    break
+                if action == "vision":
+                    nav = run_vision_mode(ai, profile)
+                    if nav == "quit":
+                        return 0
+                    break
+                if action == "lan":
+                    run_lan_mode(profile)
                     break
                 if action == "watch":
                     run_watch_bvb_mode(ai, profile)

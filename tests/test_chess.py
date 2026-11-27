@@ -210,11 +210,11 @@ class TestOpeningsCoachAndPV(unittest.TestCase):
         self.assertIsInstance(ai.evaluate(b_blocked), int)
 
 class TestAIAndEvolving(unittest.TestCase):
-    def test_all_25_bots_and_tactics(self) -> None:
+    def test_all_30_bots_and_tactics(self) -> None:
         self.assertEqual(len(CORE_BOTS), 10)
-        self.assertEqual(len(EXTRA_BOTS), 15)
-        self.assertEqual(len(BOTS), 25)
-        self.assertEqual(len(BOT_BY_KEY), 25)
+        self.assertEqual(len(EXTRA_BOTS), 20)
+        self.assertEqual(len(BOTS), 30)
+        self.assertEqual(len(BOT_BY_KEY), 30)
         ai = ChessAI()
 
         m1 = Board("r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4")
@@ -336,13 +336,13 @@ class TestAIAndEvolving(unittest.TestCase):
         self.assertIn("Peringkat", anl)
         self.assertIn("Grafik Momentum", anl)
 
-    def test_move_grading_and_all_50_puzzles_and_scenarios(self) -> None:
+    def test_move_grading_and_all_60_puzzles_and_scenarios(self) -> None:
         self.assertEqual(classify_move(0, is_book=True).symbol, "📖")
         self.assertEqual(classify_move(4, is_tactical_best=True).symbol, "!!")
         self.assertEqual(classify_move(10).symbol, "!")
         self.assertEqual(classify_move(300).symbol, "??")
 
-        self.assertEqual(len(PUZZLES), 50)
+        self.assertEqual(len(PUZZLES), 60)
         for p in PUZZLES:
             b = Board(p.fen)
             for uci in p.solution:
@@ -354,7 +354,7 @@ class TestAIAndEvolving(unittest.TestCase):
 
         dp = daily_puzzle("2026-11-26")
         self.assertIn(dp, PUZZLES)
-        self.assertEqual(len(puzzles_for_rush()), 50)
+        self.assertEqual(len(puzzles_for_rush()), 60)
 
         self.assertEqual(len(SCENARIOS), 10)
         for sc in SCENARIOS:
@@ -373,10 +373,12 @@ class TestAIAndEvolving(unittest.TestCase):
 
 class TestStorageThemesAndCLI(unittest.TestCase):
     def test_themes_storage_per_bot_adaptive_and_pgn(self) -> None:
-        self.assertEqual(len(THEMES), 8)
+        self.assertEqual(len(THEMES), 10)
         self.assertEqual(get_theme("neon").theme_id, "neon")
         self.assertEqual(get_theme("emerald").theme_id, "emerald")
         self.assertEqual(get_theme("cyber").theme_id, "cyber")
+        self.assertEqual(get_theme("sakura").theme_id, "sakura")
+        self.assertEqual(get_theme("gold").theme_id, "gold")
 
         with tempfile.TemporaryDirectory() as tmp:
             old_env = os.environ.get("CHESSPORTABLE_HOME")
@@ -397,14 +399,14 @@ class TestStorageThemesAndCLI(unittest.TestCase):
                 self.assertEqual(get_bot_brain(prof2, "jim", 4000).generation, 1)
 
                 menu_txt = strip_ansi(render_main_menu(prof2))
-                self.assertIn("A 0-24", menu_txt)
+                self.assertIn("A 0-29", menu_txt)
                 self.assertIn("Adaptif 1420", menu_txt)
                 extra_txt = strip_ansi(render_extra_bots_menu(prof2))
                 self.assertIn("Budi", extra_txt)
-                self.assertIn("Omega", extra_txt)
+                self.assertIn("Chronos", extra_txt)
                 roster_txt = strip_ansi(render_adaptive_roster(prof2))
                 self.assertIn("A 0", roster_txt)
-                self.assertIn("A 24", roster_txt)
+                self.assertIn("A 29", roster_txt)
 
 
                 reset_bot_adaptive(prof2, "mittens", 1300)
@@ -421,7 +423,7 @@ class TestStorageThemesAndCLI(unittest.TestCase):
                 )
                 self.assertIn("first_blood", new_achs)
                 self.assertIn("cat_tamer", new_achs)
-                self.assertEqual(len(ACHIEVEMENTS), 20)
+                self.assertEqual(len(ACHIEVEMENTS), 25)
 
                 st1, u1 = record_daily_completion(prof2, "2026-11-24")
                 st2, u2 = record_daily_completion(prof2, "2026-11-25")
@@ -656,7 +658,7 @@ class TestV32GrandmasterArena(unittest.TestCase):
         from chessportable.variants import compute_control_map, parse_pgn_import
         from chessportable.board import WHITE
 
-        self.assertEqual(len(OPENING_DRILLS), 12)
+        self.assertEqual(len(OPENING_DRILLS), 16)
         for d in OPENING_DRILLS:
             b = Board()
             for step in d.steps:
@@ -767,6 +769,152 @@ class TestV32GrandmasterArena(unittest.TestCase):
             self.assertIn("Alien Gambit", out)
             self.assertIn("PGN berhasil diimpor!", out)
             self.assertIn("PUTAR ULANG", out)
+
+
+class TestV35GrandmasterUniverse(unittest.TestCase):
+    def test_atomic_horde_deep_analyzer_custom_bot_and_vision(self) -> None:
+        from chessportable.bots import build_custom_bot
+        from chessportable.storage import record_vision_score, save_custom_bot
+        from chessportable.variants import (
+            HORDE_FEN,
+            apply_atomic_blast,
+            atomic_legal_moves,
+            check_variant_outcome,
+        )
+        from chessportable.vision import ENDGAME_DRILLS, EVAL_QUIZZES, square_color_label
+
+        ai = ChessAI()
+        ba = Board("4k3/3p1p2/8/6N1/8/8/8/4K3 w - - 0 1")
+        ra = ai.choose_move(ba, BOT_BY_KEY["4"], variant="atomic")
+        self.assertEqual(ba.move_to_san(ra.move), "Nxf7")
+        ba.make_move(ra.move, record_san=True)
+        apply_atomic_blast(ba, (ra.move >> 6) & 63)
+        self.assertEqual(check_variant_outcome(ba, "atomic")[0], "1-0")
+
+        bh = Board(HORDE_FEN)
+        self.assertEqual(sum(1 for p in bh.squares if p == 1), 36)
+        rh = ai.choose_move(bh, BOT_BY_KEY["4"], time_override=0.12, variant="horde")
+        self.assertIn(rh.move, bh.legal_moves())
+
+        findings = ai.analyze_full_game(
+            None,
+            ["e2e4", "e7e5", "d1h5", "b8c6", "f1c4", "a7a6", "h5f7"],
+            target_color=None,
+            think_per_move=0.06,
+        )
+        self.assertTrue(any(f["played_uci"] == "a7a6" for f in findings))
+
+        self.assertEqual(square_color_label("a1"), "G")
+        self.assertEqual(square_color_label("h1"), "T")
+        self.assertEqual(len(EVAL_QUIZZES), 8)
+        self.assertEqual(len(ENDGAME_DRILLS), 6)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            old_env = os.environ.get("CHESSPORTABLE_HOME")
+            os.environ["CHESSPORTABLE_HOME"] = tmp
+            try:
+                prof = load_profile()
+                self.assertEqual(record_vision_score(prof, 18), 18)
+                bots_l, unl = save_custom_bot(
+                    prof,
+                    {"name": "Garuda", "elo": 2100, "aggression": 1.4, "positional": 1.1, "catchphrase": "Terbang!"},
+                )
+                self.assertEqual(len(bots_l), 1)
+                self.assertTrue(unl)
+                cb = build_custom_bot(bots_l[0])
+                self.assertEqual(cb.name, "Garuda")
+                self.assertEqual(cb.elo, 2100)
+            finally:
+                if old_env is None:
+                    os.environ.pop("CHESSPORTABLE_HOME", None)
+                else:
+                    os.environ["CHESSPORTABLE_HOME"] = old_env
+
+    def test_uci_protocol_and_lan_socket_loopback(self) -> None:
+        import threading
+        import time
+        from chessportable.lan import host_lan_game, join_lan_game
+
+        uci_in = "\n".join([
+            "uci",
+            "isready",
+            "setoption name Bot value Talha",
+            "ucinewgame",
+            "position startpos moves e2e4 e7e5 g1f3 b8c6",
+            "go movetime 120",
+            "quit",
+        ]) + "\n"
+        proc = subprocess.run(
+            [sys.executable, "-m", "chessportable", "--uci"],
+            input=uci_in,
+            text=True,
+            capture_output=True,
+            timeout=20,
+        )
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        self.assertIn("uciok", proc.stdout)
+        self.assertIn("readyok", proc.stdout)
+        self.assertIn("bestmove ", proc.stdout)
+
+        box = {}
+        def _host() -> None:
+            box["h"] = host_lan_game(port=15593, host_name="HostA", pin="7777", accept_timeout=5.0)
+        t = threading.Thread(target=_host, daemon=True)
+        t.start()
+        time.sleep(0.12)
+        gs, hname = join_lan_game("127.0.0.1", port=15593, guest_name="GuestB", pin="7777", connect_timeout=5.0)
+        t.join(timeout=3.0)
+        hs, gname = box["h"]
+        self.assertEqual(hname, "HostA")
+        self.assertEqual(gname, "GuestB")
+        hs.send({"type": "move", "uci": "e2e4"})
+        self.assertEqual(gs.recv(timeout=2.0)["uci"], "e2e4")
+        gs.send({"type": "chat", "text": "GG!"})
+        self.assertEqual(hs.recv(timeout=2.0)["text"], "GG!")
+        hs.close()
+        gs.close()
+
+    def test_e2e_cli_v35_horde_vision_and_custom_bot(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            env = dict(os.environ)
+            env["CHESSPORTABLE_HOME"] = tmp
+            script = "\n".join([
+                "V",
+                "6",
+                "1",
+                "1",
+                "e5",
+                "menu",
+                "K",
+                "1",
+                "q",
+                "",
+                "",
+                "B",
+                "+",
+                "Garuda",
+                "1800",
+                "1",
+                "Serang!",
+                "1",
+                "menu",
+                "Q",
+            ]) + "\n"
+            proc = subprocess.run(
+                [sys.executable, "-m", "chessportable"],
+                input=script,
+                text=True,
+                capture_output=True,
+                env=env,
+                timeout=45,
+            )
+            self.assertEqual(proc.returncode, 0, f"stderr: {proc.stderr}")
+            out = strip_ansi(proc.stdout)
+            self.assertIn("Horde Chess", out)
+            self.assertIn("GYM VISI PAPAN", out)
+            self.assertIn("SPEED COORDINATES", out)
+            self.assertIn("ARSITEK BOT", out)
+            self.assertIn("Garuda", out)
 
 
 if __name__ == "__main__":

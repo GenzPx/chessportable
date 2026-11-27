@@ -394,8 +394,8 @@ class ChessAI:
 
         wk = board.king_sq[WHITE]
         bk = board.king_sq[BLACK]
-        wkr, wkf = wk >> 3, wk & 7
-        bkr, bkf = bk >> 3, bk & 7
+        wkr, wkf = (wk >> 3, wk & 7) if wk >= 0 else (0, 4)
+        bkr, bkf = (bk >> 3, bk & 7) if bk >= 0 else (7, 4)
         king_pressure = 0
 
         for sq in range(64):
@@ -594,7 +594,7 @@ class ChessAI:
 
 
         if phase > 6:
-            if wkr <= 1 and (wkf >= 5 or wkf <= 2):
+            if wk >= 0 and wkr <= 1 and (wkf >= 5 or wkf <= 2):
                 shield = 0
                 for df in (-1, 0, 1):
                     nf = wkf + df
@@ -604,7 +604,7 @@ class ChessAI:
                         elif wkr + 2 < 8 and squares[((wkr + 2) << 3) | nf] == PAWN:
                             shield += 7
                 mg += int(shield * pos_mult)
-            if bkr >= 6 and (bkf >= 5 or bkf <= 2):
+            if bk >= 0 and bkr >= 6 and (bkf >= 5 or bkf <= 2):
                 shield = 0
                 for df in (-1, 0, 1):
                     nf = bkf + df
@@ -619,7 +619,7 @@ class ChessAI:
         eg_phase = 24 - mg_phase
         score = (mg * mg_phase + eg * eg_phase) // 24
 
-        if phase <= 6 and abs(score) >= 220:
+        if phase <= 6 and abs(score) >= 220 and wk >= 0 and bk >= 0:
             king_dist = abs(wkr - bkr) + abs(wkf - bkf)
             if score > 0:
                 score += int(CENTER_DIST[bk] * 15) + (14 - king_dist) * 6
@@ -638,6 +638,17 @@ class ChessAI:
         elif self.variant == "three_check":
             if board.in_check():
                 score += -260 if board.turn == WHITE else 260
+        elif self.variant == "horde":
+            score += len(w_pawns_sq) * 35
+            for sq in w_pawns_sq:
+                r = sq >> 3
+                if r >= 4:
+                    score += (r - 3) * 28
+        elif self.variant == "atomic":
+            if bk < 0:
+                score += 20000
+            if wk < 0:
+                score -= 20000
 
         score += 10 if board.turn == WHITE else -10
         return score if board.turn == WHITE else -score
@@ -1058,6 +1069,40 @@ class ChessAI:
     ) -> SearchResult:
 
         t0 = time.perf_counter()
+        if variant == "atomic":
+            from .variants import apply_atomic_blast, atomic_is_capture, atomic_legal_moves
+            a_legal = atomic_legal_moves(board)
+            if not a_legal:
+                return SearchResult(0, 0, 0, 0, 0.0)
+            self.variant = "atomic"
+            self.aggression = profile.aggression
+            self.positional = profile.positional
+            side = board.turn
+            best_mv = a_legal[0]
+            best_sc = -999_999
+            for mv in a_legal:
+                wb = board.copy()
+                is_cap = atomic_is_capture(wb, mv)
+                to_sq = (mv >> 6) & 63
+                if is_cap:
+                    fr = mv & 63
+                    moved = wb.squares[fr]
+                    wb.squares[fr] = EMPTY
+                    wb.squares[to_sq] = moved
+                    wb.turn = -side
+                    apply_atomic_blast(wb, to_sq)
+                    if wb.king_sq[-side] < 0 and wb.king_sq[side] >= 0:
+                        return SearchResult(mv, MATE_SCORE, 1, len(a_legal), time.perf_counter() - t0)
+                    sc = -self.evaluate(wb)
+                else:
+                    wb.make_move(mv, record_san=False)
+                    sc = -self.evaluate(wb)
+                sc += random.randint(-max(1, profile.noise_cp), max(1, profile.noise_cp))
+                if sc > best_sc:
+                    best_sc = sc
+                    best_mv = mv
+            return SearchResult(best_mv, best_sc, 1, len(a_legal), time.perf_counter() - t0)
+
         legal = board.legal_moves()
         if not legal:
             return SearchResult(0, 0, 0, 0, 0.0)
@@ -1326,3 +1371,56 @@ class ChessAI:
         if cp_loss >= 220 or (after_score <= -MATE_THRESHOLD and best_res.score_cp > -MATE_THRESHOLD):
             return True, best_san, int(cp_loss)
         return False, best_san, max(0, int(cp_loss))
+
+    def analyze_full_game(
+        self,
+        start_fen: Optional[str],
+        uci_history: List[str],
+        target_color: Optional[int] = None,
+        think_per_move: float = 0.08,
+    ) -> List[Dict[str, Any]]:
+        b = Board(start_fen) if start_fen else Board()
+        findings: List[Dict[str, Any]] = []
+        self.use_quiescence = True
+        self.use_pruning = True
+        self.aggression = 1.0
+        self.positional = 1.0
+        self.variant = "standard"
+
+        for ply_idx, uci in enumerate(uci_history, 1):
+            leg = {move_to_uci(m): m for m in b.legal_moves()}
+            if uci not in leg:
+                break
+            mv = leg[uci]
+            mover = b.turn
+            san = b.move_to_san(mv)
+            fen_before = b.fen()
+            if target_color is None or mover == target_color:
+                best_res = self._search_root(b, max_depth=3, think_time=think_per_move, noise_cp=0)
+                best_mv = best_res.move or mv
+                best_san = b.move_to_san(best_mv)
+                wb = b.copy()
+                wb.make_move(mv, record_san=False)
+                if wb.is_checkmate():
+                    after_sc = MATE_SCORE
+                else:
+                    rep = self._search_root(wb, max_depth=2, think_time=max(0.04, think_per_move * 0.6), noise_cp=0)
+                    after_sc = -rep.score_cp
+                loss = max(0, best_res.score_cp - after_sc)
+                if best_mv == mv:
+                    loss = 0
+                if loss >= 140:
+                    findings.append({
+                        "ply": ply_idx,
+                        "turn_num": (ply_idx + 1) // 2,
+                        "color": mover,
+                        "fen": fen_before,
+                        "played_uci": uci,
+                        "played_san": san,
+                        "best_uci": move_to_uci(best_mv),
+                        "best_san": best_san,
+                        "cp_loss": int(loss),
+                        "severity": "BLUNDER (??)" if loss >= 240 else "KESALAHAN (?)",
+                    })
+            b.make_move(mv, record_san=True)
+        return findings

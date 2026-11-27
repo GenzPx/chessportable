@@ -180,17 +180,18 @@ def render_main_menu(profile: Dict[str, Any]) -> str:
 
     lines.append(f"{CYAN}Please Type A for adaptive version{RESET}")
     lines.append(
-        f"{DIM}Bot Lain : {RESET}{BOLD}{YELLOW}B{RESET}{DIM} (15 Bot Ekstra: Budi 300 .. Omega 3850 · Total {len(BOTS)} Bot!){RESET}"
+        f"{DIM}Bot Lain : {RESET}{BOLD}{YELLOW}B{RESET}{DIM} (20 Bot Ekstra: Budi 300 .. Chronos 3950 · Total {len(BOTS)} Bot + Custom!){RESET}"
     )
     lines.append(
         f"{DIM}Adaptif  : {RESET}{BOLD}{CYAN}A{RESET}{DIM} (Elo {adaptive_elo} · {stage})  |  "
-        f"{RESET}{BOLD}{CYAN}A 0-24{RESET}{DIM} (Adaptif tiap bot)  |  {RESET}{BOLD}A list{RESET}"
+        f"{RESET}{BOLD}{CYAN}A 0-29{RESET}{DIM} (Adaptif tiap bot)  |  {RESET}{BOLD}A list{RESET}"
     )
     lines.append(
         f"{DIM}Menu     : {RESET}{BOLD}{MAGENTA}G{RESET}{DIM}=Turnamen({gauntlet_stage}/10)  "
         f"{RESET}{BOLD}{YELLOW}P{RESET}{DIM}=Puzzle({puzzle_elo})  "
         f"{RESET}{BOLD}{GREEN}2P{RESET}{DIM}=Berdua  "
-        f"{RESET}{BOLD}D{RESET}{DIM}=Gaya Main  "
+        f"{RESET}{BOLD}{CYAN}M{RESET}{DIM}=WiFi LAN  "
+        f"{RESET}{BOLD}D{RESET}{DIM}=Gaya  "
         f"{RESET}{BOLD}T{RESET}{DIM}=Tema({tc_label.split()[0]})  "
         f"{RESET}{BOLD}L{RESET}{DIM}=Lanjut  "
         f"{RESET}{BOLD}R{RESET}{DIM}=Rekor  "
@@ -203,8 +204,9 @@ def render_main_menu(profile: Dict[str, Any]) -> str:
     h_tag = f"({hist_cnt})" if hist_cnt > 0 else ""
     o_tag = f"({drills_cnt}/{len(OPENING_DRILLS)})" if drills_cnt > 0 else ""
     lines.append(
-        f"{DIM}Arena    : {RESET}{BOLD}{MAGENTA}V{RESET}{DIM}=Varian(960/KOTH/3x)  "
+        f"{DIM}Arena    : {RESET}{BOLD}{MAGENTA}V{RESET}{DIM}=Varian(6)  "
         f"{RESET}{BOLD}{GREEN}O{RESET}{DIM}=Akademi{o_tag}  "
+        f"{RESET}{BOLD}{YELLOW}K{RESET}{DIM}=Gym Visi  "
         f"{RESET}{BOLD}{YELLOW}C{RESET}{DIM}=Harian{d_tag}  "
         f"{RESET}{BOLD}{CYAN}H{RESET}{DIM}=Replay&PGN{h_tag}  "
         f"{RESET}{BOLD}F{RESET}{DIM}=FEN  "
@@ -218,7 +220,7 @@ def render_extra_bots_menu(profile: Dict[str, Any]) -> str:
     bot_adaptive_map = profile.get("bot_adaptive", {})
     lines: List[str] = [
         f"{BOLD}{theme.accent}╔══════════════════════════════════════════════════╗{RESET}",
-        f"{BOLD}{theme.accent}║{RESET}      {BOLD}{WHITE_FG}♟  BOT KLUB & LEGENDA (15 BOT EKSTRA){RESET}       {BOLD}{theme.accent}║{RESET}",
+        f"{BOLD}{theme.accent}║{RESET}      {BOLD}{WHITE_FG}♟  BOT KLUB & LEGENDA (20 BOT EKSTRA){RESET}       {BOLD}{theme.accent}║{RESET}",
         f"{BOLD}{theme.accent}╚══════════════════════════════════════════════════╝{RESET}",
         "",
     ]
@@ -237,8 +239,18 @@ def render_extra_bots_menu(profile: Dict[str, Any]) -> str:
         lines.append(
             f"({BOLD}{bot.key}{RESET}) {badge} {BOLD}{bot.name:<11}{RESET} - Elo {bot.elo:<4} {DIM}({bot.title}){RESET}{rec_part}{evo_part}"
         )
+    custom_bots = profile.get("custom_bots", [])
+    if custom_bots:
+        lines.append("")
+        lines.append(f"{BOLD}{YELLOW}Bot Custom Buatanmu:{RESET}")
+        for idx, cb in enumerate(custom_bots, 1):
+            lines.append(
+                f"  ({BOLD}C{idx}{RESET}) {YELLOW}[★]{RESET} {BOLD}{cb.get('name', 'Custom'):<12}{RESET} - Elo {cb.get('elo', 1500):>4}  {DIM}({cb.get('title', 'Bot Buatanmu')}){RESET}"
+            )
     lines.append("")
-    lines.append(f"{DIM}Ketik nomor 10-24 atau nama bot untuk tanding · 'A 10'..'A 24' untuk versi Adaptif · Enter kembali.{RESET}")
+    lines.append(f"  ({BOLD}+{RESET})  {GREEN}Buat Bot Custom Sendiri!{RESET} {DIM}(atur Nama, Elo 150-4000, Agresivitas & Dialog){RESET}")
+    lines.append("")
+    lines.append(f"{DIM}Ketik nomor 10-29, C1.., '+' buat bot baru, 'A 10'..'A 29' Adaptif · Enter kembali.{RESET}")
     return "\n".join(lines)
 
 
@@ -249,7 +261,7 @@ def render_adaptive_roster(profile: Dict[str, Any]) -> str:
     g_peak = int(profile.get("adaptive_peak", 1000))
 
     lines: List[str] = [
-        f"{BOLD}{CYAN}═══ DAFTAR LAWAN ADAPTIF (A & A 0-24) ═══{RESET}",
+        f"{BOLD}{CYAN}═══ DAFTAR LAWAN ADAPTIF (A & A 0-29) ═══{RESET}",
         f"  {BOLD}{CYAN}A{RESET}      Adaptif Utama · Elo {BOLD}{g_elo}{RESET} (Tertinggi {g_peak}) · {stage}",
         "",
     ]
@@ -267,7 +279,7 @@ def render_adaptive_roster(profile: Dict[str, Any]) -> str:
             f"Elo {BOLD}{elo_now:>4}{RESET} ({d_str}) · {b_stage:<12} {rec}"
         )
     lines.append("")
-    lines.append(f"{DIM}Ketik 'A <0-24>' untuk tanding (mis: A 4, A 21, A 0) atau 'A <no> fresh' untuk reset.{RESET}")
+    lines.append(f"{DIM}Ketik 'A <0-29>' untuk tanding (mis: A 4, A 27, A 0) atau 'A <no> fresh' untuk reset.{RESET}")
     return "\n".join(lines)
 
 
@@ -411,7 +423,7 @@ def render_records(profile: Dict[str, Any]) -> str:
     v_tot = sum(int(v) for v in vw.values()) if isinstance(vw, dict) else 0
     lines.append(
         f"  Akademi & Lain : {BOLD}{GREEN}{len(profile.get('mastered_drills', []))}/{len(OPENING_DRILLS)}{RESET} pembukaan · "
-        f"Varian Menang: {MAGENTA}{v_tot}{RESET} · Harian: {CYAN}{profile.get('daily_streak', 0)}d{RESET} · Replay: {len(profile.get('match_history', []))}"
+        f"Varian Menang: {MAGENTA}{v_tot}{RESET} · Gym Visi: {YELLOW}{profile.get('vision_best_score', 0)}{RESET} · Harian: {CYAN}{profile.get('daily_streak', 0)}d{RESET}"
     )
     lines.append("")
     for bot in BOTS:
@@ -756,7 +768,7 @@ def render_help() -> str:
         f"    {YELLOW}moves{RESET} [kotak]     Lihat langkah sah + sorot kotak tujuan (mis: moves e2)",
         f"    {YELLOW}eval{RESET}              Cek keunggulan posisi saat ini / nyalakan bar posisi",
         f"    {YELLOW}style{RESET}             Ganti bidak Unicode ↔ ASCII ↔ Polos",
-        f"    {YELLOW}theme{RESET} [nama]      Ganti tema (sage/wood/ocean/neon/crimson/mono/emerald/cyber)",
+        f"    {YELLOW}theme{RESET} [nama]      Ganti tema (sage/wood/ocean/neon/crimson/mono/emerald/cyber/sakura/gold)",
         f"    {YELLOW}flip{RESET}              Putar arah papan",
         f"    {YELLOW}save{RESET} [nama]       Simpan permainan",
         f"    {YELLOW}load{RESET} [nama]       Lanjutkan permainan tersimpan",
@@ -929,7 +941,7 @@ def render_variants_menu(profile: Dict[str, Any]) -> str:
     vw = profile.get("variant_wins", {})
     lines: List[str] = [
         f"{BOLD}{MAGENTA}╔══════════════════════════════════════════════════╗{RESET}",
-        f"{BOLD}{MAGENTA}║{RESET}       {BOLD}{WHITE_FG}♟  ARENA VARIAN CATUR (4 MODE SERU){RESET}        {BOLD}{MAGENTA}║{RESET}",
+        f"{BOLD}{MAGENTA}║{RESET}       {BOLD}{WHITE_FG}♟  ARENA VARIAN CATUR (6 MODE SERU){RESET}        {BOLD}{MAGENTA}║{RESET}",
         f"{BOLD}{MAGENTA}╚══════════════════════════════════════════════════╝{RESET}",
         "",
         f"  ({BOLD}1{RESET}) {BOLD}{CYAN}Chess960 / Fischer Random{RESET}   {DIM}(Menang: {vw.get('chess960', 0)}x){RESET}",
@@ -940,8 +952,12 @@ def render_variants_menu(profile: Dict[str, Any]) -> str:
         f"      {DIM}Berikan Skak 3 kali ke lawan untuk langsung mengunci kemenangan!{RESET}",
         f"  ({BOLD}4{RESET}) {BOLD}{GREEN}Arena Timpang / Odds{RESET}        {DIM}(Menang: {vw.get('odds', 0)}x){RESET}",
         f"      {DIM}Tantangan unik: Tanpa Menteri, Tanpa Benteng, atau Badai 12 Pion!{RESET}",
+        f"  ({BOLD}5{RESET}) {BOLD}{RED}Atomic Chess (Ledakan 3x3!){RESET} {DIM}(Menang: {vw.get('atomic', 0)}x){RESET}",
+        f"      {DIM}Setiap tangkapan memicu ledakan 3x3! Ledakkan Raja lawan untuk menang instan!{RESET}",
+        f"  ({BOLD}6{RESET}) {BOLD}{MAGENTA}Horde Chess (36 Pion!){RESET}      {DIM}(Menang: {vw.get('horde', 0)}x){RESET}",
+        f"      {DIM}Gelombang 36 Pion Putih menyerbu pasukan lengkap Hitam — perang asimetris!{RESET}",
         "",
-        f"{DIM}Pilih nomor 1-4 untuk memilih bot & mulai · Enter untuk kembali ke menu.{RESET}",
+        f"{DIM}Pilih nomor 1-6 untuk memilih bot & mulai · Enter untuk kembali ke menu.{RESET}",
     ]
     return "\n".join(lines)
 
@@ -996,5 +1012,43 @@ def render_knockout_bracket(
         f"  {qf_pairs[3][0]:<16} ─┐                     │",
         f"                    ├─ {BOLD}{_nm(qf_winners[3]):<16}{RESET} ─┘",
         f"  {qf_pairs[3][1]:<16} ─┘",
+    ]
+    return "\n".join(lines)
+
+
+def render_vision_menu(profile: Dict[str, Any]) -> str:
+    best_v = int(profile.get("vision_best_score", 0))
+    lines: List[str] = [
+        f"{BOLD}{YELLOW}╔══════════════════════════════════════════════════╗{RESET}",
+        f"{BOLD}{YELLOW}║{RESET}       {BOLD}{WHITE_FG}♟  GYM VISI PAPAN & LAB ENDGAME{RESET}            {BOLD}{YELLOW}║{RESET}",
+        f"{BOLD}{YELLOW}╚══════════════════════════════════════════════════╝{RESET}",
+        "",
+        f"  ({BOLD}1{RESET}) {BOLD}{CYAN}Speed Coordinates (60 Detik){RESET}  {DIM}(Skor Terbaik: {best_v}){RESET}",
+        f"      {DIM}Tebak cepat warna petak (Terang/Gelap) untuk mengasah visi Blindfold!{RESET}",
+        f"  ({BOLD}2{RESET}) {BOLD}{GREEN}Tebak Evaluasi Posisi{RESET}          {DIM}(8 Posisi Tajam){RESET}",
+        f"      {DIM}Uji insting grandmaster: Putih Unggul, Seimbang, atau Hitam Unggul?{RESET}",
+        f"  ({BOLD}3{RESET}) {BOLD}{MAGENTA}Lab Endgame Wajib Kuasai{RESET}       {DIM}(6 Latihan Klasik){RESET}",
+        f"      {DIM}Latihan langsung vs Bot: K+Q, K+R, Lucena, Oposisi, 2 Gajah & Philidor!{RESET}",
+        "",
+        f"{DIM}Pilih nomor 1-3 untuk mulai berlatih · Enter untuk kembali ke menu.{RESET}",
+    ]
+    return "\n".join(lines)
+
+
+def render_lan_menu(local_ip: str) -> str:
+    lines: List[str] = [
+        f"{BOLD}{CYAN}╔══════════════════════════════════════════════════╗{RESET}",
+        f"{BOLD}{CYAN}║{RESET}       {BOLD}{WHITE_FG}♟  MULTIPLAYER WIFI / HOTSPOT LAN{RESET}          {BOLD}{CYAN}║{RESET}",
+        f"{BOLD}{CYAN}╚══════════════════════════════════════════════════╝{RESET}",
+        "",
+        f"  {DIM}IP Lokal Perangkatmu saat ini:{RESET} {BOLD}{GREEN}{local_ip}{RESET}",
+        "",
+        f"  ({BOLD}1{RESET}) {BOLD}{GREEN}Host Meja (Buat Room){RESET}",
+        f"      {DIM}Buka server TCP ringan di WiFi/Hotspot (default port 5050 + PIN opsional).{RESET}",
+        f"  ({BOLD}2{RESET}) {BOLD}{CYAN}Gabung Meja (Join IP Host){RESET}",
+        f"      {DIM}Sambungkan ke HP/PC teman yang sudah membuka room di jaringan sama!{RESET}",
+        "",
+        f"  {DIM}Fitur LAN: Sinkronisasi langkah real-time + Live Chat ('chat halo!') + Draw/Resign.{RESET}",
+        f"{DIM}Pilih [1/2] atau Enter untuk kembali ke menu.{RESET}",
     ]
     return "\n".join(lines)

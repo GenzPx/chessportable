@@ -8,4 +8,6 @@ build/
 .pytest_cache/
 apt-repo/
 *.deb
+npm-pkg/python/
+npm-pkg/README.md
 .DS_Store

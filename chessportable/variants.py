@@ -10,16 +10,23 @@ from .board import (
     BISHOP,
     Board,
     EMPTY,
+    FLAG_EN_PASSANT,
     IllegalMoveError,
     KING,
     KNIGHT,
     PAWN,
+    PIECE_TO_CHAR,
     QUEEN,
     ROOK,
     START_FEN,
     WHITE,
+    move_flag,
+    move_from,
+    move_to,
     name_to_sq,
 )
+
+HORDE_FEN = "rnbqkbnr/pppppppp/8/1PP2PP1/PPPPPPPP/PPPPPPPP/PPPPPPPP/PPPPPPPP w kq - 0 1"
 
 HILL_SQUARES: Set[int] = {
     name_to_sq("d4"),
@@ -118,6 +125,83 @@ def chess960_fen(sp_id: Optional[int] = None) -> str:
     return fen
 
 
+def atomic_blast_squares(to_sq: int) -> List[int]:
+    r0, f0 = to_sq >> 3, to_sq & 7
+    out: List[int] = []
+    for dr in (-1, 0, 1):
+        for df in (-1, 0, 1):
+            rr, ff = r0 + dr, f0 + df
+            if 0 <= rr < 8 and 0 <= ff < 8:
+                out.append((rr << 3) | ff)
+    return out
+
+
+def atomic_is_capture(board: Board, move: int) -> bool:
+    if move_flag(move) == FLAG_EN_PASSANT:
+        return True
+    return board.squares[move_to(move)] != EMPTY
+
+
+def apply_atomic_blast(board: Board, to_sq: int) -> List[str]:
+    destroyed: List[str] = []
+    for sq in atomic_blast_squares(to_sq):
+        p = board.squares[sq]
+        if p == EMPTY:
+            continue
+        if sq == to_sq or abs(p) != PAWN:
+            destroyed.append(PIECE_TO_CHAR[p])
+            board.squares[sq] = EMPTY
+            if p == KING:
+                board.king_sq[WHITE] = -1
+            elif p == -KING:
+                board.king_sq[BLACK] = -1
+    board.zobrist = board._compute_zobrist()
+    return destroyed
+
+
+def atomic_legal_moves(board: Board) -> List[int]:
+    side = board.turn
+    my_king = board.king_sq[side]
+    enemy_king = board.king_sq[-side]
+    out: List[int] = []
+    for mv in board.generate_pseudo_legal_moves(captures_only=False):
+        from_sq = move_from(mv)
+        to_sq = move_to(mv)
+        moved = board.squares[from_sq]
+        is_cap = atomic_is_capture(board, mv)
+        if is_cap:
+            if abs(moved) == KING:
+                continue
+            blast = set(atomic_blast_squares(to_sq))
+            if my_king in blast:
+                continue
+            if enemy_king in blast:
+                out.append(mv)
+                continue
+            wb = board.copy()
+            wb.squares[from_sq] = EMPTY
+            if move_flag(mv) == FLAG_EN_PASSANT:
+                cap_sq = to_sq - 8 if side == WHITE else to_sq + 8
+                wb.squares[cap_sq] = EMPTY
+            wb.squares[to_sq] = moved
+            apply_atomic_blast(wb, to_sq)
+            if wb.king_sq[side] >= 0 and not wb.is_square_attacked(wb.king_sq[side], -side):
+                out.append(mv)
+        else:
+            if board.make_move(mv, record_san=False):
+                if enemy_king >= 0:
+                    mk = board.king_sq[side]
+                    if mk >= 0:
+                        dr = abs((mk >> 3) - (enemy_king >> 3))
+                        df = abs((mk & 7) - (enemy_king & 7))
+                        if dr <= 1 and df <= 1:
+                            board.unmake_move(pop_history=True)
+                            continue
+                out.append(mv)
+                board.unmake_move(pop_history=True)
+    return out
+
+
 def check_variant_outcome(
     board: Board,
     variant: str,
@@ -136,6 +220,17 @@ def check_variant_outcome(
             return ("1-0", "Three-Check! Putih mencapai 3 kali skak!")
         if black_checks >= 3:
             return ("0-1", "Three-Check! Hitam mencapai 3 kali skak!")
+    elif variant == "atomic":
+        if board.king_sq[BLACK] < 0:
+            return ("1-0", "Atomic Blast! Raja Hitam hancur terkena ledakan atom!")
+        if board.king_sq[WHITE] < 0:
+            return ("0-1", "Atomic Blast! Raja Putih hancur terkena ledakan atom!")
+    elif variant == "horde":
+        has_white = any(p > 0 for p in board.squares)
+        if not has_white:
+            return ("0-1", "Horde Tumbang! Seluruh pasukan pion Putih berhasil dimusnahkan!")
+        if board.turn == BLACK and board.is_checkmate():
+            return ("1-0", "Horde Menang! Raja Hitam terkurung Skakmat oleh gerombolan pion!")
     return None
 
 

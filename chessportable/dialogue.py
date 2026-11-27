@@ -58,6 +58,10 @@ OPENING_REACTION_BY_KEYWORD: List[tuple] = [
         "Haha, mau coba Scholar's Mate ya? Gak bakal semudah itu!",
         "Menteri udah keluar duluan ke h5... hati-hati malah jadi target lho!",
     ]),
+    ("Alien Gambit", [
+        "ALIEN GAMBIT 6. Nxf7!! Pengorbanan Kuda paling brutal dari luar angkasa!!",
+        "Nxf7!! Gila, beneran dikorbankan Kudanya buat menghancurkan benteng Raja!",
+    ]),
     ("Fried Liver", [
         "Waduh, mau masak Fried Liver di f7 ya?! Awas kena balik!",
         "Ng5! Kuda langsung ngincar f7, panas nih suasananya!",
@@ -358,6 +362,26 @@ BOT_VOICE_OPENING: Dict[str, List[str]] = {
     "omega": [
         "Analisis dimulai. Gerbang terakhir sebelum Jim 4000.",
         "Setiap langkahmu sedang dihitung hingga kedalaman akhir.",
+    ],
+    "mbah_dukun": [
+        "Kemenyan sudah menyala... Mbah sudah tau ke mana pionmu bakal melangkah!",
+        "Hati-hati ya nak, jebakan Mbah sering datang tanpa permisi!",
+    ],
+    "siska": [
+        "Ayo speedrun! Jangan kebanyakan mikir, langsung tempur di tengah!",
+        "Kopi es udah di tangan, siap main blitz kencang!",
+    ],
+    "talha": [
+        "Mari kita lihat apakah rajamu bisa bertahan dari badai pengorbanan!",
+        "Materi itu sementara — inisiatif adalah keabadian!",
+    ],
+    "magnus": [
+        "Main tenang, rapi, dan biarkan keunggulan kecil menumpuk di endgame.",
+        "Kita lihat siapa yang lebih sabar menjaga struktur papan.",
+    ],
+    "chronos": [
+        "Chronos aktif — Elo 3950. Seluruh cabang waktu telah terpetakan.",
+        "Satu gerbang terakhir sebelum sang legenda Jim 4000.",
     ],
 }
 

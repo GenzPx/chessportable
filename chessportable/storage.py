@@ -23,15 +23,20 @@ ACHIEVEMENTS: Dict[str, Tuple[str, str, str]] = {
     "castle_king": ("🏰", "Benteng Kokoh", "Lakukan rokade dan menangkan pertandingan."),
     "puzzle_10": ("🧩", "Ahli Taktik", "Selesaikan 10 puzzle taktik berbeda."),
     "gauntlet_clear": ("🏆", "Juara Turnamen", "Tamatkan Tantangan Beruntun 10 Bot (Starrys -> Jim)."),
-    "collector_all": ("★", "Kolektor Lengkap", "Kalahkan seluruh 25 bot di ChessPortable!"),
+    "collector_all": ("★", "Kolektor Lengkap", "Kalahkan seluruh 30 bot di ChessPortable!"),
     "daily_3": ("☀", "Rajin Latihan", "Selesaikan Tantangan Harian 3 hari berturut-turut."),
     "rush_10": ("⚡", "Taktik Tanpa Henti", "Capai skor 10+ di Mode Puzzle Bertahan 3 Nyawa."),
     "spectator": ("♟", "Penonton Setia", "Tonton pertandingan seru Bot vs Bot sampai selesai."),
-    "variant_hero": ("🎲", "Penjelajah Varian", "Menangkan 1 pertandingan Varian (Chess960 / KOTH / 3-Check)."),
+    "variant_hero": ("🎲", "Penjelajah Varian", "Menangkan 1 pertandingan Varian (Chess960 / KOTH / 3-Check / Atomic / Horde)."),
     "gambit_master": ("🎓", "Master Pembukaan", "Kuasai minimal 3 jalur di Akademi Pembukaan & Jebakan."),
     "alien_slayer": ("👽", "Penakluk Alien", "Kalahkan bot Alien sang Pemburu Gambit (Elo 1700)."),
     "blindfold_ace": ("🕶", "Mata Elang", "Mainkan langkah sah di Mode Mata Tertutup (Blindfold)."),
     "blitz_puzzler": ("⏱", "Kilat Taktik", "Cetak skor 5+ di Mode Puzzle Balapan Waktu 3 Menit."),
+    "atomic_boom": ("💥", "Ahli Bom Atom", "Menangkan 1 pertandingan Atomic Chess dengan ledakan dahsyat!"),
+    "horde_conqueror": ("⚔", "Penakluk Gerombolan", "Menangkan 1 pertandingan Horde Chess (36 Pion vs Pasukan)!"),
+    "lan_duel": ("🌐", "Duel WiFi LAN", "Mainkan pertandingan 2-HP melalui jaringan LAN/Hotspot!"),
+    "blunder_redeemed": ("🔄", "Belajar dari Blunder", "Perbaiki kesalahanmu di fitur Latihan Ulang Blunder!"),
+    "bot_architect": ("🛠", "Arsitek Bot", "Rancang dan simpan bot custom buatanmu sendiri!"),
 }
 
 TIME_CONTROLS: Dict[str, Tuple[str, int, int]] = {
@@ -89,8 +94,10 @@ DEFAULT_PROFILE: Dict[str, Any] = {
     "gauntlet_clears": 0,
     "knockout_wins": 0,
     "mastered_drills": [],
-    "variant_wins": {"chess960": 0, "koth": 0, "three_check": 0, "odds": 0},
+    "variant_wins": {"chess960": 0, "koth": 0, "three_check": 0, "odds": 0, "atomic": 0, "horde": 0},
     "blunder_guard": False,
+    "vision_best_score": 0,
+    "custom_bots": [],
     "achievements": [],
     "match_history": [],
 }
@@ -108,7 +115,7 @@ def load_profile() -> Dict[str, Any]:
     for key in ("bot_stats", "bot_adaptive", "adaptive_stats", "player_dna", "evolving_brain", "variant_wins"):
         if not isinstance(data.get(key), dict):
             data[key] = json.loads(json.dumps(DEFAULT_PROFILE[key]))
-    for key in ("solved_puzzles", "achievements", "match_history", "mastered_drills"):
+    for key in ("solved_puzzles", "achievements", "match_history", "mastered_drills", "custom_bots"):
         if not isinstance(data.get(key), list):
             data[key] = []
     return data
@@ -392,7 +399,7 @@ def export_pgn_file(
     black_name: str,
     white_elo: str,
     black_elo: str,
-    event: str = "ChessPortable v3.2 Match",
+    event: str = "ChessPortable v3.5 Match",
     result: str = "*",
     eco: Optional[str] = None,
     opening: Optional[str] = None,
@@ -516,11 +523,36 @@ def record_drill_mastered(profile: Dict[str, Any], drill_id: str) -> Tuple[int, 
 
 
 def record_variant_win(profile: Dict[str, Any], variant: str) -> Tuple[int, bool]:
-    vw = profile.setdefault("variant_wins", {"chess960": 0, "koth": 0, "three_check": 0, "odds": 0})
+    vw = profile.setdefault(
+        "variant_wins",
+        {"chess960": 0, "koth": 0, "three_check": 0, "odds": 0, "atomic": 0, "horde": 0},
+    )
     vw[variant] = int(vw.get(variant, 0)) + 1
     unlocked = unlock_achievement(profile, "variant_hero")
+    if variant == "atomic":
+        unlock_achievement(profile, "atomic_boom")
+    elif variant == "horde":
+        unlock_achievement(profile, "horde_conqueror")
     save_profile(profile)
     return sum(int(v) for v in vw.values()), unlocked
+
+
+def record_vision_score(profile: Dict[str, Any], score: int) -> int:
+    best = max(int(profile.get("vision_best_score", 0)), int(score))
+    profile["vision_best_score"] = best
+    save_profile(profile)
+    return best
+
+
+def save_custom_bot(profile: Dict[str, Any], spec: Dict[str, Any]) -> Tuple[List[Dict[str, Any]], bool]:
+    bots = list(profile.get("custom_bots", []))
+    bots.append(dict(spec))
+    if len(bots) > 10:
+        bots = bots[-10:]
+    profile["custom_bots"] = bots
+    unl = unlock_achievement(profile, "bot_architect")
+    save_profile(profile)
+    return bots, unl
 
 
 def record_knockout_win(profile: Dict[str, Any]) -> int:

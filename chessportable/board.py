@@ -686,7 +686,7 @@ class Board:
         self.undo_stack.append((move, captured, old_castling, old_ep, old_halfmove, old_hash, old_king, record_san))
 
 
-        if self.is_square_attacked(self.king_sq[side], -side):
+        if self.king_sq[side] >= 0 and self.is_square_attacked(self.king_sq[side], -side):
             self.unmake_move(pop_history=False)
             return False
 

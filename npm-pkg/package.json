@@ -1,0 +1,34 @@
+{
+  "name": "chessportable",
+  "version": "3.5.0",
+  "description": "ChessPortable v3.5 ('Grandmaster Universe') by GenzPX - CLI Chess for Termux, Linux, macOS & Windows (30 Bots, 6 Variants incl. Chess960/Atomic/Horde, 16 Opening Drills, 60 Puzzles, LAN WiFi 2P, UCI, Heatmap & Blunder Guard)",
+  "keywords": [
+    "chess",
+    "cli",
+    "terminal",
+    "termux",
+    "chess960",
+    "atomic-chess",
+    "uci",
+    "game",
+    "genzpx"
+  ],
+  "homepage": "https://github.com/GenzPx/chessportable",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/GenzPx/chessportable.git"
+  },
+  "license": "MIT",
+  "author": "GenzPX",
+  "bin": {
+    "chessportable": "./bin/chessportable.js"
+  },
+  "files": [
+    "bin/",
+    "python/",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}

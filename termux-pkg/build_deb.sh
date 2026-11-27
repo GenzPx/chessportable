@@ -46,13 +46,12 @@ Section: games
 Priority: optional
 Installed-Size: ${INSTALLED_SIZE}
 Description: ChessPortable CLI chess for Termux by GenzPX
- ChessPortable v${PKG_VERSION} ("Grandmaster Arena") by GenzPX is a pure-Python
- terminal chess game for Termux. Includes Chess960 (all 960 FIDE setups),
- King of the Hill, Three-Check, Odds Arena, 12 Guided Opening & Gambit Drills
- (incl. Alien Gambit), 25 unique bots (Elo 150 to 4000), 50 tactical puzzles +
- 3-life survival + 3-minute Blitz Rush + Daily Challenge, Square Control Heatmap,
- Anti-Blunder Guard, Blindfold Mode + Peek, 8-Bot Knockout Bracket Cup,
- PGN Import into Interactive Replay, 8 board themes, 20 medals & 164 ECO lines.
+ ChessPortable v${PKG_VERSION} ("Grandmaster Universe") by GenzPX is a pure-Python
+ terminal chess suite for Termux. Includes 6 variants (Chess960, KOTH, Three-Check,
+ Odds, Atomic 3x3 Blast, Horde 36 Pawns), WiFi/Hotspot LAN 2P Multiplayer + Chat,
+ full UCI engine mode (--uci), Mistake Retake (Retry Blunders), Vision & Endgame
+ Gym, 30 bots + Custom Bot Builder, 16 Opening Drills, 60 puzzles + 3m Blitz,
+ Heatmap, Blunder Guard, Blindfold, Knockout Cup, 10 themes, 25 medals & 187 ECO.
 EOF
 chmod 0644 "$STAGE_DIR/DEBIAN/control"
 

@@ -1,3 +1,3 @@
-__version__ = "3.2.0"
-__codename__ = "Grandmaster Arena"
+__version__ = "3.5.0"
+__codename__ = "Grandmaster Universe"
 __author__ = "GenzPX"

@@ -1,0 +1,23 @@
+pkgname=chessportable
+pkgver=3.5.0
+pkgrel=1
+pkgdesc="Pure-Python CLI chess suite by GenzPX (30 bots, 6 variants, LAN 2P, UCI, 60 puzzles)"
+arch=('any')
+url="https://github.com/GenzPx/chessportable"
+license=('MIT')
+depends=('python>=3.8')
+source=("${pkgname}-${pkgver}.tar.gz::https://github.com/GenzPx/chessportable/archive/refs/tags/v${pkgver}.tar.gz")
+sha256sums=('SKIP')
+
+package() {
+  cd "${srcdir}/${pkgname}-${pkgver}"
+  install -dm755 "${pkgdir}/usr/lib/chessportable"
+  cp -R chessportable "${pkgdir}/usr/lib/chessportable/"
+  install -dm755 "${pkgdir}/usr/bin"
+  cat > "${pkgdir}/usr/bin/chessportable" <<'EOF'
+#!/usr/bin/env sh
+export PYTHONPATH="/usr/lib/chessportable${PYTHONPATH:+:$PYTHONPATH}"
+exec python3 -m chessportable "$@"
+EOF
+  chmod 755 "${pkgdir}/usr/bin/chessportable"
+}

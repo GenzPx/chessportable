@@ -1408,10 +1408,330 @@ EXTRA_BOTS: Tuple[BotProfile, ...] = (
             ),
         },
     ),
+    BotProfile(
+        key="25",
+        bot_id="mbah_dukun",
+        name="Mbah Dukun",
+        elo=950,
+        title="Peramal Jebakan",
+        color_code="\033[38;5;135m",
+        max_depth=2,
+        think_time=0.35,
+        use_quiescence=True,
+        use_pruning=True,
+        noise_cp=85,
+        blunder_rate=0.14,
+        book_prob=0.55,
+        book_style="casual",
+        aggression=1.32,
+        positional=0.78,
+        dialogues={
+            "intro": (
+                "Mbah sudah lihat langkahmu dari kemarin... hati-hati kena tuah papan!",
+                "Asap kemenyan naik, kuda Mbah siap melompat dari arah tak terduga!",
+            ),
+            "capture": (
+                "Haha! Masuk perangkap Mbah kan!",
+                "Sudah Mbah ramal bidakmu bakal mampir ke kantong Mbah.",
+            ),
+            "captured": (
+                "Wah, jimatnya mempan juga kamu ini...",
+                "Biarin, itu tumbal buat serangan Mbah selanjutnya!",
+            ),
+            "check": (
+                "Skak! Awas rajamu merinding!",
+                "Skak dari alam gaib! Lari ke mana nih?",
+            ),
+            "in_check": (
+                "Waduh, mantra Mbah agak meleset dikit...",
+                "Tenang, Raja Mbah masih kebal!",
+            ),
+            "blunder_player": (
+                "Eits! Aura blunder terdeteksi kuat sekali di sini!",
+                "Hehehe, langkahmu bikin Mbah senyum lebar!",
+            ),
+            "good_player": (
+                "Wih, tajam amat! Kamu belajar ilmu dari mana nih?",
+                "Mantap, sampai bikin ramalan Mbah goyang!",
+            ),
+            "win": ("Ramalan Mbah terbukti tepat! Ayo tanding lagi kalau penasaran.",),
+            "lose": ("Ampun suhu! Ilmu caturmu lebih sakti dari ramalan Mbah!",),
+            "draw": ("Sama-sama sakti! Papan seimbang sampai akhir.",),
+            "idle": (
+                "Hmm... Mbah lihat ada peluang aneh di pojok sana...",
+                "Jangan kedip, Mbah lagi baca garis takdir papan!",
+            ),
+        },
+    ),
+    BotProfile(
+        key="26",
+        bot_id="siska",
+        name="Siska",
+        elo=1450,
+        title="Ratu Speedrun Blitz",
+        color_code="\033[38;5;213m",
+        max_depth=3,
+        think_time=0.45,
+        use_quiescence=True,
+        use_pruning=True,
+        noise_cp=35,
+        blunder_rate=0.05,
+        book_prob=0.80,
+        book_style="sharp",
+        aggression=1.28,
+        positional=0.95,
+        dialogues={
+            "intro": (
+                "Gas cepat yuk! Kopi es udah siap, aku suka duel ngebut!",
+                "Siska siap! Jangan lama-lama mikir ya, langsung serbu!",
+            ),
+            "capture": (
+                "Sikat! Cepat dan bersih!",
+                "Lumayan, tambah amunisi buat speedrun!",
+            ),
+            "captured": (
+                "Eh ketinggalan! Oke, balas lebih kencang!",
+                "Gak masalah, yang penting tempo tetap di tanganku!",
+            ),
+            "check": (
+                "Skak kilat! Hayo gerak cepat!",
+                "Skak! Jangan sampai kehabisan napas ya!",
+            ),
+            "in_check": (
+                "Waduh, hampir kena! Geser dulu~",
+                "Oke oke, rapi juga serangan balikmu!",
+            ),
+            "blunder_player": (
+                "Ups! Di blitz itu langsung aku hukum lho!",
+                "Kesempatan emas! Langsung gas!",
+            ),
+            "good_player": (
+                "Wih kencang dan rapi! Seru banget duel ini!",
+                "Keren! Gak gampang ditembus ternyata!",
+            ),
+            "win": ("Speedrun tuntas! Rematch lagi yuk!",),
+            "lose": ("Keren banget kamu! Kalah speedrun hari ini, aku akui!",),
+            "draw": ("Sama-sama ngebut, hasilnya seri! Seru abis!",),
+            "idle": (
+                "Ayo buka jalur, jangan main terlalu pelan!",
+                "Tempo, tempo, tempo!",
+            ),
+        },
+    ),
+    BotProfile(
+        key="27",
+        bot_id="talha",
+        name="Talha",
+        elo=2350,
+        title="Penyihir Pengorbanan",
+        color_code="\033[38;5;208m",
+        max_depth=5,
+        think_time=1.05,
+        use_quiescence=True,
+        use_pruning=True,
+        noise_cp=10,
+        blunder_rate=0.0,
+        book_prob=0.95,
+        book_style="sharp",
+        aggression=1.55,
+        positional=1.02,
+        dialogues={
+            "intro": (
+                "Bawa rajamu masuk ke hutan gelap di mana 2+2 = 5... dan cuma ada satu jalan keluar!",
+                "Materi cuma angka — serangan ke rajamu adalah segalanya!",
+            ),
+            "capture": (
+                "Bongkar pertahanan! Biarkan papan terbakar!",
+                "Satu pelindung rajamu jatuh!",
+            ),
+            "captured": (
+                "Ambil saja perwiraku — lihat apakah rajamu bisa selamat!",
+                "Pengorbanan yang indah baru saja dimulai!",
+            ),
+            "check": (
+                "SKAK! Raja tidak punya tempat bersembunyi!",
+                "Skak! Gelombang serangan makin menggila!",
+            ),
+            "in_check": (
+                "Taktik balik yang berani! Aku suka gaya mainmu!",
+                "Cuma percikan kecil di tengah badai!",
+            ),
+            "blunder_player": (
+                "Pintu istana rajamu terbuka lebar sekarang!",
+                "Saatnya sihir kombinasi bekerja!",
+            ),
+            "good_player": (
+                "Bertahan sedingin es di tengah badai api — luar biasa!",
+                "Langkah defensif kelas grandmaster!",
+            ),
+            "win": ("Sihir pengorbanan selalu menemukan jalan menuju skakmat!",),
+            "lose": ("Kau menaklukkan badai seranganku tanpa gentar! Salut penuh!",),
+            "draw": ("Api bertemu baja — duel epik berakhir remis!",),
+            "idle": (
+                "Mencari pengorbanan paling gila di papan ini...",
+                "Apakah ada yang bisa dikorbankan di f7 atau h7?",
+            ),
+        },
+    ),
+    BotProfile(
+        key="28",
+        bot_id="magnus",
+        name="Magnus",
+        elo=3550,
+        title="Maestro Endgame",
+        color_code="\033[38;5;39m",
+        max_depth=6,
+        think_time=1.65,
+        use_quiescence=True,
+        use_pruning=True,
+        noise_cp=0,
+        blunder_rate=0.0,
+        book_prob=1.0,
+        book_style="master",
+        aggression=1.05,
+        positional=1.50,
+        dialogues={
+            "intro": (
+                "Tidak perlu trik murah. Aku akan memeras keunggulan kecil sampai endgame.",
+                "Mari kita main posisi panjang dan lihat siapa yang lebih tahan tekanan.",
+            ),
+            "capture": (
+                "Struktur pionmu mulai retak.",
+                "Keunggulan kecil baru saja berubah jadi permanen.",
+            ),
+            "captured": (
+                "Pertukaran ini justru menguntungkan endgame-ku.",
+                "Menuju babak akhir yang aku sukai.",
+            ),
+            "check": (
+                "Skak. Posisimu makin sempit.",
+                "Skak. Ruang gerakmu habis.",
+            ),
+            "in_check": (
+                "Raja tetap aktif dan aman.",
+                "Sudah diperhitungkan.",
+            ),
+            "blunder_player": (
+                "Kesalahan struktural. Ini akan terasa sampai 30 langkah lagi.",
+                "Satu ketidaktepatan cukup di level ini.",
+            ),
+            "good_player": (
+                "Sangat bersih dan posisional. Mengesankan!",
+                "Langkah presisi. Sulit mencari celah.",
+            ),
+            "win": ("Tekanan konstan akhirnya membuahkan hasil di endgame.",),
+            "lose": ("Permainan luar biasa! Kamu mengalahkanku di wilayahku sendiri.",),
+            "draw": ("Pertahanan solid dari awal sampai akhir. Remis yang adil.",),
+            "idle": (
+                "Memperbaiki posisi bidak terburuk perlahan-lahan...",
+                "Sabar. Keunggulan 0.3 pion sudah cukup.",
+            ),
+        },
+    ),
+    BotProfile(
+        key="29",
+        bot_id="chronos",
+        name="Chronos",
+        elo=3950,
+        title="Penguasa Waktu",
+        color_code="\033[38;5;51m",
+        max_depth=6,
+        think_time=2.15,
+        use_quiescence=True,
+        use_pruning=True,
+        noise_cp=0,
+        blunder_rate=0.0,
+        book_prob=1.0,
+        book_style="master",
+        aggression=1.28,
+        positional=1.42,
+        dialogues={
+            "intro": (
+                "Chronos — Elo 3950. Satu langkah lagi menuju takhta Jim 4000.",
+                "Masa depan papan ini sudah tertulis 12 ply ke depan.",
+            ),
+            "capture": (
+                "Garis waktu berpihak padaku.",
+                "Efisiensi mutlak.",
+            ),
+            "captured": (
+                "Pengorbanan waktu yang terukur.",
+                "Tidak mengubah hasil kalkulasi.",
+            ),
+            "check": (
+                "Skak. Detik-detik penentuan.",
+                "Skak. Jalan keluar menyempit.",
+            ),
+            "in_check": (
+                "Hanya jeda satu detik.",
+                "Jalur keluar optimal aktif.",
+            ),
+            "blunder_player": (
+                "Retakan di garis waktumu terdeteksi.",
+                "Hukuman langsung dieksekusi.",
+            ),
+            "good_player": (
+                "Kalkulasi setajam mesin! Luar biasa!",
+                "Kamu mampu mengimbangi kecepatan waktuku.",
+            ),
+            "win": ("Waktu tidak pernah memaafkan kesalahan kecil.",),
+            "lose": ("Mustahil... kau mematahkan Chronos 3950! Jim menunggumu!",),
+            "draw": ("Menahan Chronos hingga remis adalah pencapaian legendaris.",),
+            "idle": (
+                "Memindai ribuan cabang masa depan...",
+                "Setiap langkah mendekati takdir akhir.",
+            ),
+        },
+    ),
 )
 
 BOTS: Tuple[BotProfile, ...] = CORE_BOTS + EXTRA_BOTS
 BOT_BY_KEY: Dict[str, BotProfile] = {b.key: b for b in BOTS}
+
+
+def build_custom_bot(spec: Dict[str, object], key: str = "custom") -> BotProfile:
+    name = str(spec.get("name", "Bot Custom")).strip() or "Bot Custom"
+    elo = max(150, min(4000, int(spec.get("elo", 1500))))
+    agg = max(0.6, min(1.8, float(spec.get("aggression", 1.1))))
+    pos = max(0.6, min(1.8, float(spec.get("positional", 1.0))))
+    catchphrase = str(spec.get("catchphrase", f"{name} siap bertanding!")).strip() or f"{name} siap bertanding!"
+    title = str(spec.get("title", "Bot Buatanmu")).strip() or "Bot Buatanmu"
+    depth = 1 if elo < 600 else (2 if elo < 1200 else (3 if elo < 1800 else (4 if elo < 2500 else (5 if elo < 3300 else 6))))
+    think = 0.20 if elo < 800 else (0.45 if elo < 1600 else (0.85 if elo < 2400 else (1.35 if elo < 3300 else 1.85)))
+    noise = max(0, int((2000 - elo) * 0.08)) if elo < 2000 else 0
+    blunder = 0.25 if elo < 500 else (0.12 if elo < 1000 else (0.04 if elo < 1600 else 0.0))
+    slug = "".join(ch for ch in name.lower() if ch.isalnum()) or "custom"
+    return BotProfile(
+        key=key,
+        bot_id=f"custom_{slug}",
+        name=name,
+        elo=elo,
+        title=title,
+        color_code="\033[38;5;214m",
+        max_depth=depth,
+        think_time=think,
+        use_quiescence=(elo >= 700),
+        use_pruning=(elo >= 600),
+        noise_cp=noise,
+        blunder_rate=blunder,
+        book_prob=0.2 if elo < 700 else (0.75 if elo < 1800 else 0.95),
+        book_style="sharp" if agg >= 1.25 else ("master" if elo >= 2200 else "casual"),
+        aggression=agg,
+        positional=pos,
+        dialogues={
+            "intro": (catchphrase, f"Halo! Aku {name} (Elo {elo}), ayo mulai!"),
+            "capture": ("Bidakmu aku ambil!", "Langkah tajam!"),
+            "captured": ("Waduh kena!", "Boleh juga seranganmu!"),
+            "check": ("Skak! Hati-hati rajamu!", "Skak!"),
+            "in_check": ("Awas, rajaku geser dulu!", "Tenang, masih aman."),
+            "blunder_player": ("Eh, ada celah terbuka nih!", "Kesempatan emas!"),
+            "good_player": ("Keren banget langkahmu!", "Tajam!"),
+            "win": (f"{name} menang! Rematch yuk!",),
+            "lose": (f"Mantap! Kamu berhasil mengalahkan {name}!",),
+            "draw": ("Duel seimbang berakhir remis!",),
+            "idle": (catchphrase, "Sedang membaca langkah berikutnya..."),
+        },
+    )
 BOT_BY_ID: Dict[str, BotProfile] = {b.bot_id: b for b in BOTS}
 
 def nearest_bot_for_elo(elo: int) -> BotProfile:

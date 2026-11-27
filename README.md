@@ -1,153 +1,94 @@
-# ♟ ChessPortable v3.2.0 ("Grandmaster Arena")
+# ♟ ChessPortable v3.5.0 ("Grandmaster Universe")
 
-**Catur CLI 100% Pure-Python untuk Termux** oleh **GenzPX** — ringan, tanpa dependency eksternal, tanpa Stockfish, penuh fitur kelas arena mulai dari **Chess960**, **King of the Hill**, **Three-Check**, **Akademi Pembukaan (termasuk Alien Gambit!)**, **25 Bot (Elo 150–4000)**, **50 Puzzle + Blitz 3 Menit**, **Heatmap Kendali Petak**, **Pelindung Blunder**, **Mode Blindfold**, **Piala Eliminasi 8 Peserta**, hingga **Impor PGN ke Replay Interaktif**!
+**Catur CLI 100% Pure-Python Lintas Platform** oleh **GenzPX** — ringan, tanpa dependency eksternal, tanpa Stockfish, kini hadir dengan **30 Bot + Arsitek Bot Custom**, **6 Varian Catur (termasuk Atomic & Horde!)**, **Multiplayer WiFi/Hotspot LAN 2-HP + Chat**, **Mode Engine UCI (`--uci`)**, **Latihan Ulang Blunder (`Retry Mistakes`)**, **Gym Visi & Lab Endgame (`K`)**, **16 Akademi Pembukaan**, **60 Puzzle + Blitz 3 Menit**, **Heatmap**, **Pelindung Blunder**, **Blindfold**, **Piala Eliminasi 8 Peserta**, **10 Tema Papan**, dan **Paket Multi-Ecosystem (Termux `pkg`, `pip`/`PyPI`, `npm`/`npx`, Debian `apt`, `Homebrew`, `AUR`, `Scoop`, `Docker`)**!
 
-![ChessPortable v3.2.0 Showcase](screenshots/all_screens_showcase.png)
-
----
-
-## ✨ Apa yang Baru di v3.2.0 ("Grandmaster Arena")
-
-- **✦ Arena Varian Catur (`V`) — 4 Mode Unik**:
-  - **Chess960 / Fischer Random**: Mendukung seluruh **960 posisi awal resmi FIDE** (`0–959`, atau acak) — tak ada hafalan teori, murni kreativitas!
-  - **King of the Hill (KOTH)**: Sorotan bukit tengah (`d4, e4, d5, e5`) — bawa Rajamu ke puncak bukit untuk menang instan!
-  - **Three-Check (3x Skak)**: Penghitung skak real-time — beri 3 kali Skak untuk mengunci kemenangan!
-  - **Arena Timpang / Odds**: 4 tantangan seru (*Bot Tanpa Menteri*, *Kamu Tanpa Menteri*, *Bot Tanpa Benteng*, dan *Badai 12 Pion Menyerbu!*).
-- **🎓 Akademi Pembukaan & Lab Jebakan (`O`) — 12 Drill Dipandu**:
-  - Pelajari **12 pembukaan & gambit ikonik** langkah demi langkah bersama pelatih (termasuk **Alien Gambit `6. Nxf7!!`**, **Fried Liver Attack**, **Stafford Gambit**, **Legal's Mate**, **Evans Gambit**, **Sicilian Najdorf**, **Elephant Trap**, **Englund Gambit**, **London System**, **Ruy Lopez**, **Blackburne Shilling**, & **Anti-Scholar's Mate**).
-  - Selesai latihan? Langsung tekan **`[L]`** untuk meneruskan posisi tajam itu melawan bot pilihanmu!
-- **🗺 Peta Kendali Petak (`heatmap`), 🛡 Pelindung Blunder (`aman`) & 🕶 Mode Mata Tertutup (`blind` / `peek`)**:
-  - **`heatmap` / `kendali`**: Mewarnai papan secara langsung — **Hijau** (dikuasai kamu), **Merah** (dikuasai lawan), **Kuning** (perebutan sengit) + hitungan petak!
-  - **`aman` / `guard`**: Peringatan otomatis sebelum kamu menjalankan langkah yang berisiko blunder berat (`>= 2.2 pion`), lengkap dengan saran langkah lebih aman!
-  - **`blind` / `peek`**: Bermain catur tanpa melihat bidak (Blindfold Chess) dengan tombol **`peek`** untuk mengintip 1x!
-- **🏆 Piala Eliminasi 8 Peserta (`G` → `2`)**:
-  - Turnamen bergaya **Knockout Bracket** (Perempat Final → Semifinal → Grand Final) dengan bagan ASCII hidup & 3 divisi (*Piala Klub*, *Piala Master*, *Piala Grandmaster*)!
-- **👥 25 Bot Unik (+5 Bot Baru!)**:
-  - Kini total **25 Bot** (`10 Klasik + 15 Ekstra`, Elo **150 – 4000**) — kehadiran 5 jagoan baru: **Pak RT (750)**, **Alien (1700 — Raja Alien Gambit!)**, **Dimas (2250)**, **Kaspar (3400)**, dan **Omega (3850)**, semuanya punya dialog unik & versi **Adaptif (`A 0`–`A 24`)**!
-- **🧩 50 Puzzle Taktik + Balapan Waktu 3 Menit (`P` → `4`)**:
-  - Bank soal naik ke **50 puzzle terverifikasi** (Smothered Mate, Boden's Mate, Epaulette Mate, Opera Mate, Skewer, Deflection, Promotion Trap, dll.) + mode baru **Puzzle Blitz 3 Menit (180 detik)**!
-- **📥 Impor PGN (`H` → `I`) + 164 Pembukaan ECO**:
-  - Tempel teks PGN atau path file `.pgn` dari Chess.com / Lichess untuk langsung memutar ulang langkah demi langkah di **Replay Viewer**!
-  - Detektor pembukaan kini mengenali **164 lini ECO**, termasuk **B15 Caro-Kann — Alien Gambit!!**.
-- **🎨 8 Tema Papan (`T`) & 🏅 20 Medali Total**:
-  - 2 tema baru: **Emerald Forest** & **Cyber Matrix**, plus 5 medali baru (*Penjelajah Varian*, *Sarjana Pembukaan*, *Penakluk Alien*, *Master Mata Tertutup*, *Kilat Taktik*).
+![ChessPortable v3.5.0 Showcase](screenshots/all_screens_showcase.png)
 
 ---
 
-## 📱 Instalasi di Termux (via `pkg`)
+## ✨ Apa yang Baru di v3.5.0 ("Grandmaster Universe")
 
-### Cara 1 — Langsung dari Termux APT Repo (`pkg install`)
+- **💥 2 Varian Liar Baru di Arena Varian (`V` → Total 6 Varian!)**:
+  - **Atomic Chess (`5`)**: Setiap tangkapan memicu **ledakan atom 3×3** di sekitar petak mendarat — meledakkan Raja lawan = **menang instan**! (Raja tidak boleh menangkap atau meledakkan dirinya sendiri.)
+  - **Horde Chess (`6`)**: **36 Pion Putih** menyerbu formasi lengkap Hitam — perang asimetris penuh adrenalin!
+  - Melengkapi **Chess960 (960 posisi resmi FIDE)**, **King of the Hill**, **Three-Check**, dan **Arena Timpang / Odds**!
+- **🌐 Multiplayer WiFi / Hotspot LAN (`M`) — Main Bareng 2 HP/PC Tanpa Internet!**:
+  - 100% Pure-Python TCP socket + JSON — cukup sambung ke WiFi atau Hotspot HP yang sama!
+  - Fitur: **Host Meja** (auto-deteksi IP lokal + PIN ruangan opsional), **Gabung Meja**, sinkronisasi langkah real-time, dan **Live Chat (`chat Halo!`)** di dalam papan!
+- **🤖 Mode Protokol UCI Standar (`chessportable --uci`)**:
+  - Hubungkan engine ChessPortable langsung ke GUI catur eksternal (**DroidFish, En Croissant, Arena Chess GUI, CuteChess, Lichess-bot**) dan pilih karakter bot lewat opsi UCI `setoption name Bot value Talha`!
+- **🔄 Analisis Mendalam & Latihan Ulang Blunder (`[U]` setelah game / di Replay)**:
+  - Memindai ulang seluruh pertandinganmu, menemukan setiap kesalahan/blunder (`??`/`?`), lalu mengajakmu **mencoba ulang tepat di posisi blunder itu** sampai menemukan langkah pemenang!
+- **🎯 Gym Visi Papan & Lab Endgame (`K`)**:
+  - **Speed Coordinates (60 Detik)**: Latihan cepat tebak warna petak (`T/G`) untuk mengasah insting Blindfold.
+  - **Tebak Evaluasi Posisi (8 Posisi Tajam)**: Tebak siapa yang unggul (Putih / Seimbang / Hitam).
+  - **Lab Endgame Wajib (6 Latihan)**: K+Q, K+R, Jembatan Lucena, Oposisi Raja+Pion, Dua Gajah, & Philidor melawan bot endgame!
+- **🎭 30 Bot Unik (+5 Legenda Baru!) & 🛠 Arsitek Bot Custom (`B → +`)**:
+  - 5 jagoan baru: **Mbah Dukun (950)**, **Siska (1450)**, **Talha (2350 — Penyihir Pengorbanan!)**, **Magnus (3550 — Maestro Endgame!)**, dan **Chronos (3950 — Penguasa Waktu!)** — semuanya punya versi Adaptif (`A 0`–`A 29`)!
+  - **Buat Bot Custom Sendiri (`B → +`)**: Atur sendiri Nama, Elo (`150–4000`), Gaya Main (Agresif / Seimbang / Posisional), & Slogan Pembuka!
+- **🧩 60 Puzzle Taktik (`+10 baru`, termasuk `exf8=N#!!`) · 🎓 16 Akademi Pembukaan (`+King's, Danish, Vienna, Caro-Kann`) · 📚 187 ECO · 🎨 10 Tema (`+Sakura Blossom`, `+Royal Gold`) · 🏅 25 Medali!**
+
+---
+
+## 📦 Cara Install (Multi-Ecosystem!)
+
+| Ekosistem / Platform | Perintah Install | Paket di Repo |
+| :--- | :--- | :--- |
+| **Termux (`pkg`)** | `pkg install chessportable` *(via APT repo)* / `pkg install ./chessportable_3.5.0_all.deb` | `termux-pkg/build_deb.sh` |
+| **Python (`pip` / `pipx` / `uv`)** | `pip install chessportable` / `pipx install chessportable` / `pip install .` | `pyproject.toml` |
+| **Node.js (`npm` / `npx`)** | `npm install -g chessportable` / `npx chessportable` | `npm-pkg/` |
+| **Debian / Ubuntu / Kali (`apt`)** | `sudo apt install ./chessportable_3.5.0_linux_all.deb` | `packaging/build_linux_deb.sh` |
+| **macOS & Linux (`Homebrew`)** | `brew install ./packaging/homebrew/chessportable.rb` | `packaging/homebrew/chessportable.rb` |
+| **Arch Linux (`AUR`)** | `makepkg -si` *(siap publish ke AUR)* | `packaging/aur/PKGBUILD` |
+| **Windows (`Scoop`)** | `scoop install ./packaging/scoop/chessportable.json` | `packaging/scoop/chessportable.json` |
+| **Docker** | `docker build -t chessportable . && docker run -it chessportable` | `Dockerfile` |
+
+### Instalasi Cepat di Termux (`pkg`)
 
 ```bash
 pkg update && pkg install -y curl
 mkdir -p $PREFIX/etc/apt/sources.list.d
 echo "deb [trusted=yes] https://genzpx.github.io/chessportable ./" > $PREFIX/etc/apt/sources.list.d/chessportable.list
-pkg update
-pkg install chessportable
-```
-
-Jalankan kapan saja:
-```bash
-chessportable
-```
-
-### Cara 2 — Install File `.deb` dari GitHub Releases
-
-```bash
-curl -LO https://github.com/GenzPx/chessportable/releases/download/v3.2.0/chessportable_3.2.0_all.deb
-pkg install ./chessportable_3.2.0_all.deb
-chessportable
-```
-
-### Cara 3 — Install dari Source (Linux / macOS / Termux)
-
-```bash
-git clone https://github.com/GenzPx/chessportable.git
-cd chessportable
-sh install.sh
+pkg update && pkg install chessportable
 chessportable
 ```
 
 ---
 
-## 🖼️ Galeri Tampilan v3.2.0
+## 🖼️ Galeri Tampilan v3.5.0
 
-| Menu Utama v3.2.0 | 15 Bot Ekstra (`B` · Total 25 Bot) |
+| Menu Utama v3.5.0 | 20 Bot Ekstra & Custom Bot (`B` · Total 30 Bot!) |
 | :---: | :---: |
 | ![Menu Utama](screenshots/01_main_menu.png) | ![Bot Ekstra](screenshots/02_extra_bots.png) |
 
-| Arena Varian (`V`: Chess960 / KOTH / 3x / Odds) | Akademi Pembukaan (`O` · 12 Drill + Alien Gambit) |
+| Arena Varian (`V`: 6 Mode · Atomic & Horde!) | Akademi Pembukaan (`O` · 16 Drill + Alien Gambit) |
 | :---: | :---: |
 | ![Arena Varian](screenshots/03_variants_arena.png) | ![Akademi Pembukaan](screenshots/04_opening_trainer.png) |
 
-| Peta Kendali Petak (`heatmap`) & Alien Gambit | Piala Eliminasi 8 Peserta (`G` · Bagan KO) |
+| Heatmap + Royal Gold & Alien Gambit | Piala Eliminasi 8 Peserta (`G` · Bagan KO) |
 | :---: | :---: |
 | ![Heatmap Alien Gambit](screenshots/05_heatmap_gameplay.png) | ![Piala Eliminasi](screenshots/06_knockout_bracket.png) |
 
-| Evaluasi Akhir & Grafik Momentum | Putar Ulang Interaktif & Impor PGN (`H`) |
+| Gym Visi & Lab Endgame (`K`) | Multiplayer WiFi LAN (`M`) & Replay + Blunder Retake |
 | :---: | :---: |
-| ![Evaluasi & Grafik](screenshots/07_eval_graph_review.png) | ![Putar Ulang & PGN](screenshots/08_interactive_replay.png) |
+| ![Gym Visi & Endgame](screenshots/07_vision_gym.png) | ![WiFi LAN & Replay](screenshots/08_lan_replay.png) |
 
 ---
 
-## ♟️ Daftar 25 Bot
+## 🎮 Perintah Penting & Flag CLI
 
-### 10 Bot Klasik (Menu Utama)
-| Tombol | Nama | Elo | Karakter |
-| :---: | :--- | :---: | :--- |
-| `1` | **Starrys** | 150 | Pemula Santai |
-| `2` | **Francesco** | 450 | Tukang Gebrak |
-| `3` | **Patricia** | 830 | Penjaga Papan |
-| `4` | **Mittens** | 1300 | Kucing Licik |
-| `5` | **Jiggy** | 1800 | Ahli Serangan |
-| `6` | **Darling** | 2400 | Master Elegan |
-| `7` | **Joseph** | 2600 | Grandmaster Taktis |
-| `8` | **Diane** | 2800 | Ratu Posisional |
-| `9` | **Lucas** | 3245 | Pemburu Puncak |
-| `0` | **Jim** | 4000 | Penantang Puncak |
-
-### 15 Bot Ekstra (Ketik `B` atau langsung ketik `10`–`24`)
-| Tombol | Nama | Elo | Julukan |
-| :---: | :--- | :---: | :--- |
-| `10` | **Budi** | 300 | Penjaga Warkop |
-| `11` | **Tante Sari** | 620 | Jagoan Komplek |
-| `20` | **Pak RT** | 750 | Master Catur Pos Kamling |
-| `12` | **Raka** | 1050 | Anak Ekskul Catur |
-| `13` | **Kakek Hasan** | 1550 | Legenda Pos Ronda |
-| `21` | **Alien** | 1700 | Pengorban Kuda Galaksi |
-| `14` | **Nabila** | 1950 | Kapten Klub Kampus |
-| `15` | **Surya** | 2150 | Pemburu Gambit |
-| `22` | **Dimas** | 2250 | Master Nasional |
-| `16` | **Kyoko** | 2500 | Ahli Taktik Tokyo |
-| `17` | **Viktor** | 2700 | Veteran Papan Tua |
-| `18` | **Aria** | 3000 | Grandmaster Kilat |
-| `23` | **Kaspar** | 3400 | Grandmaster Legenda |
-| `19` | **Noctis** | 3600 | Bayangan Papan |
-| `24` | **Omega** | 3850 | Mesin Puncak |
+- **Flag CLI**: `chessportable --uci`, `--bot 27`, `--adaptive 28`, `--variants`, `--trainer`, `--vision`, `--lan`, `--puzzles`, `--gauntlet`, `--theme sakura`
+- **Di Dalam Permainan**: `heatmap`, `aman` (blunder guard), `blind` / `peek`, `ancaman`, `coach`, `hint`, `moves e2`, `ARC e4 kh3 Bc4`, `undo`, `flip`, `style`, `theme gold`, `save`, `load`, `export`
 
 ---
 
-## 🎮 Perintah Penting di Dalam Permainan
-
-- **Notasi / Koordinat**: `e4`, `E4`, `Nf3`, `Bxc6`, `O-O`, `e2e4`, `e8=Q`
-- **`ARC <langkah...>`**: Jalan otomatis beruntun tanpa input (`ARC e4 kh3 Bc4 O-O`)
-- **`heatmap`** / **`kendali`**: Peta kendali petak (Hijau=milikmu, Merah=lawan, Kuning=sengit)
-- **`aman`** / **`guard`**: Pelindung Blunder — peringatan otomatis sebelum salah langkah besar
-- **`blind`** / **`peek`**: Mode Mata Tertutup (Blindfold) + intip 1x
-- **`ancaman`** / **`threat`**: Intip ancaman paling berbahaya lawan & sorot di papan
-- **`coach`** / **`saran`**: Saran pelatih + deteksi bidak tak terjaga
-- **`hint`** / **`moves e2`**: Saran langkah terbaik & sorot kotak sah
-- **`undo`** / **`flip`** / **`style`** / **`theme emerald`**: Undo, putar papan, ganti Unicode ↔ ASCII, ganti 8 tema warna
-- **`save`** / **`load`** / **`export`**: Simpan permainan & ekspor `.PGN`
-- **`gaya`** / **`history`** / **`draw`** / **`resign`**
-
----
-
-## 🧪 Testing & Build Paket Termux
+## 🧪 Testing & Build Semua Paket
 
 ```bash
 python3 -m unittest discover -s tests -v
 sh termux-pkg/build_deb.sh
+sh packaging/build_linux_deb.sh
+sh npm-pkg/sync_bundle.sh
 ```
 
 ---
