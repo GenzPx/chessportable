@@ -1,22 +1,23 @@
 Package: chessportable
-Version: 3.0.0
+Version: 4.0.0
 Architecture: all
 Maintainer: GenzPX <GenzPx@users.noreply.github.com>
 Homepage: https://github.com/GenzPx/chessportable
 Depends: python
 Section: games
 Priority: optional
-Installed-Size: 336
+Installed-Size: 624
 Description: ChessPortable CLI chess for Termux by GenzPX
- ChessPortable v3.0.0 ("Klub Catur") by GenzPX is a pure-Python
- terminal chess game for Termux. Includes 20 unique bots (10 classic +
- 10 extra club & legend bots, Elo 150 to 4000), living board-aware
- dialogues, live move callouts (Brilliant/Blunder/Miss), post-game
- eval momentum graph & rank badge, Global & Per-Bot Adaptive ('A 0'..'A 19'),
- ARC auto-sequence, 135+ ECO openings, Coach, Tournament, 20 Puzzles & PGN.
-Filename: ./chessportable_3.0.0_all.deb
-Size: 74492
-MD5sum: f3e13e5e935202508ac435f03b0efbe9
-SHA1: bff984b09dfae0be702d601af8a105ac3e3e0b66
-SHA256: 0dbdf3673432ec4a788fcf5ec48f523d232e8031eefc26171950ecff02b69fb2
+ ChessPortable v4.0.0 ("World Championship") by GenzPX is a 12-language
+ pure-Python terminal chess suite for Termux with phone locale auto-detection.
+ Includes 6 variants (Chess960, KOTH, Three-Check,
+ Odds, Atomic 3x3 Blast, Horde 36 Pawns), WiFi/Hotspot LAN 2P Multiplayer + Chat,
+ full UCI engine mode (--uci), Mistake Retake (Retry Blunders), Vision & Endgame
+ Gym, 30 bots + Custom Bot Builder, 16 Opening Drills, 60 puzzles + 3m Blitz,
+ Heatmap, Blunder Guard, Blindfold, Knockout Cup, 10 themes, 25 medals & 187 ECO.
+Filename: ./chessportable_4.0.0_all.deb
+Size: 143676
+MD5sum: fdaa89ea6e658a66ba0f0e0f9efe48a2
+SHA1: bb64a11ed516954108ac0f9feebdb8d56f11ec4d
+SHA256: b134f7c70f50295df973be5e199762c773f33bad2afc6fec7ecf6cc13806e806
 
