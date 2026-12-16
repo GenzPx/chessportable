@@ -1441,9 +1441,16 @@ class ChessAI:
         self.use_pruning = False
         self.aggression = 1.0
         self.positional = 1.0
+        def _clamp_cp(v: int) -> int:
+            if v >= MATE_THRESHOLD - 500:
+                return 2400
+            if v <= -(MATE_THRESHOLD - 500):
+                return -2400
+            return max(-2400, min(2400, v))
+
         try:
             best_res = self._search_root(board_before, max_depth=2, think_time=think_time, noise_cp=0)
-            best_score = best_res.score_cp
+            best_score = _clamp_cp(best_res.score_cp)
             best_move = best_res.move
 
             if player_move == best_move:
@@ -1451,13 +1458,8 @@ class ChessAI:
 
             b_copy = board_before.copy()
             b_copy.make_move(player_move, record_san=False)
-            self.nodes = 0
-            self.deadline = time.perf_counter() + 0.05
-            try:
-                reply_score = self._negamax(b_copy, 1, -INF, INF, 1, False, 0)
-                player_score = -reply_score
-            except SearchTimeout:
-                player_score = -self.evaluate(b_copy)
+            after_res = self._search_root(b_copy, max_depth=2, think_time=max(0.05, think_time * 0.8), noise_cp=0)
+            player_score = -_clamp_cp(after_res.score_cp)
 
             cp_loss = max(0, best_score - player_score)
             return cp_loss, player_score, best_move, book_hit

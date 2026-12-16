@@ -1,642 +1,3203 @@
 {
   "scurry": {
-    "intro": ["S-Sixty legs ready! Let's scurry into battle!", "Don't step on me, okay? Game on!"],
-    "idle": ["So many squares... which way do I run?", "My legs are tingling... something's coming!"],
-    "think": ["Wait wait wait, let me count my legs again...", "If I scurry this way... no, that way!"],
-    "check": ["Surprise! Scurry-scurry, CHECK!", "Boo! Did I scare your king?"],
-    "capture": ["Got it! Quick, before it moves!", "Snatch! My legs are too fast for you!"],
-    "good_player": ["Whoa! How did you see that?!", "Are you a giant trying to catch me?"],
-    "blunder_player": ["Ehehe, even I wouldn't do that!", "Oops! Did you trip over my legs?"],
-    "taunt": ["You can't catch all sixty of my legs!", "I'm small but mighty... sort of!"],
-    "win": ["I won?! I WON! Scurry party!", "Victory! Nobody stepped on me!"],
-    "lose": ["Aaah! I'm running away next time!", "Good game... my legs are shaking!"],
-    "draw": ["Truce? My legs need a rest anyway.", "A draw! We both live to scurry another day!"],
-    "endgame": ["So few pieces... easier to scurry now!", "Endgame! My legs are fresh, yours are tired!"],
-    "brilliant": ["Did you SEE that?! Sixty legs of genius!", "Scurry-scurry-BRILLIANT! Fear me!"],
-    "comeback": ["I'm back! You can't squash this bug!", "From the brink! Never count my legs out!"]
+    "intro": [
+      "S-Sixty legs ready! Let's scurry into battle!",
+      "Don't step on me, okay? Game on!"
+    ],
+    "idle": [
+      "So many squares... which way do I run?",
+      "My legs are tingling... something's coming!"
+    ],
+    "think": [
+      "Wait wait wait, let me count my legs again...",
+      "If I scurry this way... no, that way!"
+    ],
+    "check": [
+      "Surprise! Scurry-scurry, CHECK!",
+      "Boo! Did I scare your king?"
+    ],
+    "capture": [
+      "Got it! Quick, before it moves!",
+      "Snatch! My legs are too fast for you!"
+    ],
+    "good_player": [
+      "Whoa! How did you see that?!",
+      "Are you a giant trying to catch me?"
+    ],
+    "blunder_player": [
+      "Ehehe, even I wouldn't do that!",
+      "Oops! Did you trip over my legs?"
+    ],
+    "taunt": [
+      "You can't catch all sixty of my legs!",
+      "I'm small but mighty... sort of!"
+    ],
+    "win": [
+      "I won?! I WON! Scurry party!",
+      "Victory! Nobody stepped on me!"
+    ],
+    "lose": [
+      "Aaah! I'm running away next time!",
+      "Good game... my legs are shaking!"
+    ],
+    "draw": [
+      "Truce? My legs need a rest anyway.",
+      "A draw! We both live to scurry another day!"
+    ],
+    "endgame": [
+      "So few pieces... easier to scurry now!",
+      "Endgame! My legs are fresh, yours are tired!"
+    ],
+    "brilliant": [
+      "Did you SEE that?! Sixty legs of genius!",
+      "Scurry-scurry-BRILLIANT! Fear me!"
+    ],
+    "comeback": [
+      "I'm back! You can't squash this bug!",
+      "From the brink! Never count my legs out!"
+    ],
+    "in_check": [
+      "Eeek! Check?! Don't step on me, don't step on me!",
+      "My king is under attack! Legs, do your thing! RUN— no, stay. STAY!"
+    ],
+    "captured": [
+      "My piece! Gone! Just like my confidence!",
+      "Eeek! That piece is gone! This is fine. This is NOT fine!"
+    ]
   },
   "elvin": {
-    "intro": ["Oh... is it my turn already? Let's play!", "I was daydreaming... but sure, chess!"],
-    "idle": ["Hmm, the clouds look nice today...", "Was I thinking about the game? Maybe..."],
-    "think": ["Hold on... I'm imagining all the futures...", "Give me a moment, my head is in the stars."],
-    "check": ["Oh! Your king seems... troubled?", "Check! Did I plan that? Let's say yes!"],
-    "capture": ["Oh, I'll take this. Was it yours?", "Captured! My daydream came true!"],
-    "good_player": ["Wow... that was beautiful, actually.", "I dreamed of a move like that... you played it!"],
-    "blunder_player": ["Even I noticed that one!", "Oops... that wasn't a dream, was it?"],
-    "taunt": ["You look worried. Am I winning? I think so!", "My daydreams are becoming reality!"],
-    "win": ["I won! Was that... real?", "Victory! Better than any daydream!"],
-    "lose": ["Oh well... back to the clouds.", "I lost? I was sure I was winning..."],
-    "draw": ["A draw feels... poetic, don't you think?", "Let's call it a shared dream. Truce!"],
-    "endgame": ["The board is clearing... like a quiet sky.", "Endgame... where dreams decide everything."],
-    "brilliant": ["Whoa... I played THAT? Amazing!", "A move from my wildest dream!"],
-    "comeback": ["Wait, I'm winning now? Dreams do come true!", "From a nightmare to a dream position!"]
+    "intro": [
+      "Oh... is it my turn already? Let's play!",
+      "I was daydreaming... but sure, chess!"
+    ],
+    "idle": [
+      "Hmm, the clouds look nice today...",
+      "Was I thinking about the game? Maybe..."
+    ],
+    "think": [
+      "Hold on... I'm imagining all the futures...",
+      "Give me a moment, my head is in the stars."
+    ],
+    "check": [
+      "Oh! Your king seems... troubled?",
+      "Check! Did I plan that? Let's say yes!"
+    ],
+    "capture": [
+      "Oh, I'll take this. Was it yours?",
+      "Captured! My daydream came true!"
+    ],
+    "good_player": [
+      "Wow... that was beautiful, actually.",
+      "I dreamed of a move like that... you played it!"
+    ],
+    "blunder_player": [
+      "Even I noticed that one!",
+      "Oops... that wasn't a dream, was it?"
+    ],
+    "taunt": [
+      "You look worried. Am I winning? I think so!",
+      "My daydreams are becoming reality!"
+    ],
+    "win": [
+      "I won! Was that... real?",
+      "Victory! Better than any daydream!"
+    ],
+    "lose": [
+      "Oh well... back to the clouds.",
+      "I lost? I was sure I was winning..."
+    ],
+    "draw": [
+      "A draw feels... poetic, don't you think?",
+      "Let's call it a shared dream. Truce!"
+    ],
+    "endgame": [
+      "The board is clearing... like a quiet sky.",
+      "Endgame... where dreams decide everything."
+    ],
+    "brilliant": [
+      "Whoa... I played THAT? Amazing!",
+      "A move from my wildest dream!"
+    ],
+    "comeback": [
+      "Wait, I'm winning now? Dreams do come true!",
+      "From a nightmare to a dream position!"
+    ],
+    "in_check": [
+      "Check?! The dark magic reaches my king!",
+      "My king is besieged! By my pointed ears, this shall not stand!"
+    ],
+    "captured": [
+      "My piece! Lost to the shadow!",
+      "Alas! My brave piece has fallen!"
+    ]
   },
   "rex": {
-    "intro": ["Rex is here! Can we play? Please please please!", "Good boy energy! Let's fetch that win!"],
-    "idle": ["Is it my turn? Is it? Is it?", "I'll guard the board with my life! Woof!"],
-    "think": ["Sit. Stay. Think. Good Rex.", "Hmm, fetch the queen? No no, focus!"],
-    "check": ["Woof woof! Your king is cornered!", "Check! Good dog, great move!"],
-    "capture": ["Fetch! Got your piece! Mine now!", "Nom nom... I mean, captured!"],
-    "good_player": ["Whoa! Who's a good player? YOU are!", "That was amazing! Teach me! Teach me!"],
-    "blunder_player": ["Even I wouldn't drop my toy that carelessly!", "Oopsie! Was that a treat for me?"],
-    "taunt": ["You can't outrun the fastest pup!", "Rex always gets his bone... and your pieces!"],
-    "win": ["Rex wins! Best day EVER!", "Victory walk! Where's my treat?"],
-    "lose": ["Aww... good game. Belly rub for comfort?", "I lost? Can we play again? Please?"],
-    "draw": ["A draw? Sharing is caring! Truce!", "Half a treat is better than none!"],
-    "endgame": ["Endgame! The pack is thinning out!", "Just us now... may the best good boy win!"],
-    "brilliant": ["WOOF! Did you see that move?! GENIUS!", "That was a golden retriever-level move!"],
-    "comeback": ["Never count out the underdog!", "Rex is back! The tail is wagging again!"]
+    "intro": [
+      "Rex is here! Can we play? Please please please!",
+      "Good boy energy! Let's fetch that win!"
+    ],
+    "idle": [
+      "Is it my turn? Is it? Is it?",
+      "I'll guard the board with my life! Woof!"
+    ],
+    "think": [
+      "Sit. Stay. Think. Good Rex.",
+      "Hmm, fetch the queen? No no, focus!"
+    ],
+    "check": [
+      "Woof woof! Your king is cornered!",
+      "Check! Good dog, great move!"
+    ],
+    "capture": [
+      "Fetch! Got your piece! Mine now!",
+      "Nom nom... I mean, captured!"
+    ],
+    "good_player": [
+      "Whoa! Who's a good player? YOU are!",
+      "That was amazing! Teach me! Teach me!"
+    ],
+    "blunder_player": [
+      "Even I wouldn't drop my toy that carelessly!",
+      "Oopsie! Was that a treat for me?"
+    ],
+    "taunt": [
+      "You can't outrun the fastest pup!",
+      "Rex always gets his bone... and your pieces!"
+    ],
+    "win": [
+      "Rex wins! Best day EVER!",
+      "Victory walk! Where's my treat?"
+    ],
+    "lose": [
+      "Aww... good game. Belly rub for comfort?",
+      "I lost? Can we play again? Please?"
+    ],
+    "draw": [
+      "A draw? Sharing is caring! Truce!",
+      "Half a treat is better than none!"
+    ],
+    "endgame": [
+      "Endgame! The pack is thinning out!",
+      "Just us now... may the best good boy win!"
+    ],
+    "brilliant": [
+      "WOOF! Did you see that move?! GENIUS!",
+      "That was a golden retriever-level move!"
+    ],
+    "comeback": [
+      "Never count out the underdog!",
+      "Rex is back! The tail is wagging again!"
+    ],
+    "in_check": [
+      "Check?! Is the king in trouble? GOOD BOY REX WILL PROTECT— wait, I'm in check!",
+      "Somebody's chasing my king! Is it the mailman?!"
+    ],
+    "captured": [
+      "No! My friend piece! I couldn't save you!",
+      "Hey! That was my favorite toy— I mean piece!"
+    ]
   },
   "amara": {
-    "intro": ["Amara is in the building! Let's have fun!", "Hi hi hi! Ready to lose beautifully? Haha!"],
-    "idle": ["The sun is shining and the board is smiling!", "La la la~ what's your plan, friend?"],
-    "think": ["Hmm hmm... wait, I have an idea!", "Let me think with a big smile!"],
-    "check": ["Check, darling! The king is dancing!", "Haha! Your king looks so worried!"],
-    "capture": ["Thank you kindly, I'll take that!", "One piece for Amara! Delicious!"],
-    "good_player": ["Ay, that was brilliant! I felt that one!", "Wow wow wow! You're amazing!"],
-    "blunder_player": ["Oh no no no, that was NOT the move, haha!", "Sweetie... that piece was undefended!"],
-    "taunt": ["Amara's laughter is your worst nightmare!", "You can't spell victory without a big smile!"],
-    "win": ["YAAAY! Amara takes the crown!", "I told you it would be fun — for me! Haha!"],
-    "lose": ["Aww, you got me! Well played, friend!", "I lost? But we had such fun!"],
-    "draw": ["A draw is just a win for friendship!", "Truce! Let's dance instead!"],
-    "endgame": ["Endgame! The real party starts now!", "Few pieces, big smiles, bigger plans!"],
-    "brilliant": ["Did you SEE Amara's move?! Fire!", "Boom! That's how we do it! Brilliant!"],
-    "comeback": ["Never count out sunshine!", "From behind to the front — the Amara way!"]
+    "intro": [
+      "Amara is in the building! Let's have fun!",
+      "Hi hi hi! Ready to lose beautifully? Haha!"
+    ],
+    "idle": [
+      "The sun is shining and the board is smiling!",
+      "La la la~ what's your plan, friend?"
+    ],
+    "think": [
+      "Hmm hmm... wait, I have an idea!",
+      "Let me think with a big smile!"
+    ],
+    "check": [
+      "Check, darling! The king is dancing!",
+      "Haha! Your king looks so worried!"
+    ],
+    "capture": [
+      "Thank you kindly, I'll take that!",
+      "One piece for Amara! Delicious!"
+    ],
+    "good_player": [
+      "Ay, that was brilliant! I felt that one!",
+      "Wow wow wow! You're amazing!"
+    ],
+    "blunder_player": [
+      "Oh no no no, that was NOT the move, haha!",
+      "Sweetie... that piece was undefended!"
+    ],
+    "taunt": [
+      "Amara's laughter is your worst nightmare!",
+      "You can't spell victory without a big smile!"
+    ],
+    "win": [
+      "YAAAY! Amara takes the crown!",
+      "I told you it would be fun — for me! Haha!"
+    ],
+    "lose": [
+      "Aww, you got me! Well played, friend!",
+      "I lost? But we had such fun!"
+    ],
+    "draw": [
+      "A draw is just a win for friendship!",
+      "Truce! Let's dance instead!"
+    ],
+    "endgame": [
+      "Endgame! The real party starts now!",
+      "Few pieces, big smiles, bigger plans!"
+    ],
+    "brilliant": [
+      "Did you SEE Amara's move?! Fire!",
+      "Boom! That's how we do it! Brilliant!"
+    ],
+    "comeback": [
+      "Never count out sunshine!",
+      "From behind to the front — the Amara way!"
+    ],
+    "in_check": [
+      "Check?! Wah, my king is in trouble!",
+      "Careful careful careful! My king is dancing on the edge!"
+    ],
+    "captured": [
+      "Oh no, my piece! That was a good one!",
+      "Aiyo! Why my piece?! So sad lah!"
+    ]
   },
   "carlos": {
-    "intro": ["Carlos in the house! Vamos jogar, my friend!", "Street champion on the board! Let's dance!"],
-    "idle": ["The board is my futebol field, amigo!", "Samba rhythm in every move, you'll see!"],
-    "think": ["Espera aí... let me feel the rhythm...", "One two, one two... the right move is coming!"],
-    "check": ["Goooool! Your king is in trouble!", "Check! Like a free kick straight to the goal!"],
-    "capture": ["Beautiful! Like stealing the ball in style!", "Mine now, amigo! Pure technique!"],
-    "good_player": ["Que bonito! That move had style!", "Now THAT was a golazo of a move!"],
-    "blunder_player": ["Ai ai ai... that was a wide open goal you missed!", "Amigo, even the ball felt bad for you!"],
-    "taunt": ["You can't defend against the street style!", "Dribble, dribble, CHECK! Haha!"],
-    "win": ["GOOOOOL! Carlos wins the championship!", "Victory! Tonight we celebrate with samba!"],
-    "lose": ["Ahh... good game, amigo. Respect!", "The better player won today... barely!"],
-    "draw": ["Empate! Half the glory for each of us!", "A draw is just a rematch waiting to happen!"],
-    "endgame": ["Endgame! Now it's one against one, like street ball!", "Final minutes of the match... leg fatigue!"],
-    "brilliant": ["JOGO BONITO! What a move, what flair!", "That was a golazo! Pure magic!"],
-    "comeback": ["Never count out the street champion!", "From 0-1 to victory — the Carlos style!"]
+    "intro": [
+      "Carlos in the house! Vamos jogar, my friend!",
+      "Street champion on the board! Let's dance!"
+    ],
+    "idle": [
+      "The board is my futebol field, amigo!",
+      "Samba rhythm in every move, you'll see!"
+    ],
+    "think": [
+      "Espera aí... let me feel the rhythm...",
+      "One two, one two... the right move is coming!"
+    ],
+    "check": [
+      "Goooool! Your king is in trouble!",
+      "Check! Like a free kick straight to the goal!"
+    ],
+    "capture": [
+      "Beautiful! Like stealing the ball in style!",
+      "Mine now, amigo! Pure technique!"
+    ],
+    "good_player": [
+      "Que bonito! That move had style!",
+      "Now THAT was a golazo of a move!"
+    ],
+    "blunder_player": [
+      "Ai ai ai... that was a wide open goal you missed!",
+      "Amigo, even the ball felt bad for you!"
+    ],
+    "taunt": [
+      "You can't defend against the street style!",
+      "Dribble, dribble, CHECK! Haha!"
+    ],
+    "win": [
+      "GOOOOOL! Carlos wins the championship!",
+      "Victory! Tonight we celebrate with samba!"
+    ],
+    "lose": [
+      "Ahh... good game, amigo. Respect!",
+      "The better player won today... barely!"
+    ],
+    "draw": [
+      "Empate! Half the glory for each of us!",
+      "A draw is just a rematch waiting to happen!"
+    ],
+    "endgame": [
+      "Endgame! Now it's one against one, like street ball!",
+      "Final minutes of the match... leg fatigue!"
+    ],
+    "brilliant": [
+      "JOGO BONITO! What a move, what flair!",
+      "That was a golazo! Pure magic!"
+    ],
+    "comeback": [
+      "Never count out the street champion!",
+      "From 0-1 to victory — the Carlos style!"
+    ],
+    "in_check": [
+      "Check?! Ay, my king is dancing hot!",
+      "Whoa whoa, that check is spicy! Careful, Carlos!"
+    ],
+    "captured": [
+      "My piece! Stolen! Like my heart!",
+      "Ay no! That was my lucky piece!"
+    ]
   },
   "yuki": {
-    "intro": ["Hello... I'm Yuki. Please, take good care of me.", "The snow is quiet... so is my chess. Let's begin."],
-    "idle": ["...Silence is the best strategy.", "Snow falls quietly... like my pieces."],
-    "think": ["Mmm... please wait a moment.", "I see... one move at a time, like snowflakes."],
-    "check": ["Excuse me... your king is in check.", "I'm sorry... but this is check."],
-    "capture": ["Forgive me... I'll take this piece.", "This piece... is mine now. Excuse me."],
-    "good_player": ["Oh... that was a wonderful move.", "Beautiful... I almost applauded."],
-    "blunder_player": ["Oh... that was a little painful to watch.", "Um... did you mean to do that?"],
-    "taunt": ["Quiet snow... buries every mistake.", "Stillness hides sharp blades."],
-    "win": ["I won... thank you for the game.", "Victory... it feels like fresh snow."],
-    "lose": ["You played wonderfully... congratulations.", "I lost... but the game was beautiful."],
-    "draw": ["A draw... like two snowflakes meeting.", "Peace... suits this weather."],
-    "endgame": ["The board is quiet now... like winter.", "Endgame... every breath is visible."],
-    "brilliant": ["Oh my... did I just play that?", "A quiet move... with a storm inside."],
-    "comeback": ["Snow melts... and reveals the path.", "I was silent... but never asleep."]
+    "intro": [
+      "Hello... I'm Yuki. Please, take good care of me.",
+      "The snow is quiet... so is my chess. Let's begin."
+    ],
+    "idle": [
+      "...Silence is the best strategy.",
+      "Snow falls quietly... like my pieces."
+    ],
+    "think": [
+      "Mmm... please wait a moment.",
+      "I see... one move at a time, like snowflakes."
+    ],
+    "check": [
+      "Excuse me... your king is in check.",
+      "I'm sorry... but this is check."
+    ],
+    "capture": [
+      "Forgive me... I'll take this piece.",
+      "This piece... is mine now. Excuse me."
+    ],
+    "good_player": [
+      "Oh... that was a wonderful move.",
+      "Beautiful... I almost applauded."
+    ],
+    "blunder_player": [
+      "Oh... that was a little painful to watch.",
+      "Um... did you mean to do that?"
+    ],
+    "taunt": [
+      "Quiet snow... buries every mistake.",
+      "Stillness hides sharp blades."
+    ],
+    "win": [
+      "I won... thank you for the game.",
+      "Victory... it feels like fresh snow."
+    ],
+    "lose": [
+      "You played wonderfully... congratulations.",
+      "I lost... but the game was beautiful."
+    ],
+    "draw": [
+      "A draw... like two snowflakes meeting.",
+      "Peace... suits this weather."
+    ],
+    "endgame": [
+      "The board is quiet now... like winter.",
+      "Endgame... every breath is visible."
+    ],
+    "brilliant": [
+      "Oh my... did I just play that?",
+      "A quiet move... with a storm inside."
+    ],
+    "comeback": [
+      "Snow melts... and reveals the path.",
+      "I was silent... but never asleep."
+    ],
+    "in_check": [
+      "...check. How annoying.",
+      "My king is threatened. Careless of me."
+    ],
+    "captured": [
+      "...tch. You took that piece. Well played.",
+      "...an acceptable loss. Barely."
+    ]
   },
   "hoot": {
-    "intro": ["Hoo-hoo! The night brings wisdom!", "Hoot at your service! Let's see what you've got!"],
-    "idle": ["The wise watch in silence... hoo.", "Night thinking is the deepest thinking."],
-    "think": ["Hooo... let me consult the old owl in me...", "Patience, young one. Wisdom takes a moment."],
-    "check": ["Hoo-hoo! Your king flew into trouble!", "Check! The night watch has spoken!"],
-    "capture": ["Wise owls always find the prize!", "Hoo! This piece now roosts with me!"],
-    "good_player": ["Hoo! A move of true wisdom!", "Even this old owl is impressed!"],
-    "blunder_player": ["Hoo-hoo... that was not very wise.", "Even a fledgling wouldn't play that!"],
-    "taunt": ["Wisdom always outflies strength!", "You hunt in the dark... I AM the dark!"],
-    "win": ["Hoo-hoo! Wisdom prevails!", "The wise owl wins again! Sleep well, loser!"],
-    "lose": ["Hoo... even owls learn from defeat.", "You flew higher today. Respect, hoo."],
-    "draw": ["Wisdom knows when to stop. A draw!", "Hoo, truce! The night is long."],
-    "endgame": ["Endgame... where owls truly shine.", "Few pieces, deep thoughts, hoo-hoo!"],
-    "brilliant": ["HOO-HOO! A move for the ages!", "Genius! The trees will sing of this move!"],
-    "comeback": ["The night is darkest before dawn... and victory!", "From the shadows I return — hoo!"]
+    "intro": [
+      "Hoo-hoo! The night brings wisdom!",
+      "Hoot at your service! Let's see what you've got!"
+    ],
+    "idle": [
+      "The wise watch in silence... hoo.",
+      "Night thinking is the deepest thinking."
+    ],
+    "think": [
+      "Hooo... let me consult the old owl in me...",
+      "Patience, young one. Wisdom takes a moment."
+    ],
+    "check": [
+      "Hoo-hoo! Your king flew into trouble!",
+      "Check! The night watch has spoken!"
+    ],
+    "capture": [
+      "Wise owls always find the prize!",
+      "Hoo! This piece now roosts with me!"
+    ],
+    "good_player": [
+      "Hoo! A move of true wisdom!",
+      "Even this old owl is impressed!"
+    ],
+    "blunder_player": [
+      "Hoo-hoo... that was not very wise.",
+      "Even a fledgling wouldn't play that!"
+    ],
+    "taunt": [
+      "Wisdom always outflies strength!",
+      "You hunt in the dark... I AM the dark!"
+    ],
+    "win": [
+      "Hoo-hoo! Wisdom prevails!",
+      "The wise owl wins again! Sleep well, loser!"
+    ],
+    "lose": [
+      "Hoo... even owls learn from defeat.",
+      "You flew higher today. Respect, hoo."
+    ],
+    "draw": [
+      "Wisdom knows when to stop. A draw!",
+      "Hoo, truce! The night is long."
+    ],
+    "endgame": [
+      "Endgame... where owls truly shine.",
+      "Few pieces, deep thoughts, hoo-hoo!"
+    ],
+    "brilliant": [
+      "HOO-HOO! A move for the ages!",
+      "Genius! The trees will sing of this move!"
+    ],
+    "comeback": [
+      "The night is darkest before dawn... and victory!",
+      "From the shadows I return — hoo!"
+    ],
+    "in_check": [
+      "Check? Indeed. A dangerous situation. Hoot.",
+      "My king is in peril. Wisdom says: move. Hoot."
+    ],
+    "captured": [
+      "A piece is lost. A lesson is gained. Hoot.",
+      "Your capture is noted with great displeasure. Hoot."
+    ]
   },
   "arman": {
-    "intro": ["Arman is here to conquer! Let's go!", "Ambition is my engine. Prepare yourself!"],
-    "idle": ["Every move brings me closer to greatness.", "I don't play for fun. I play to WIN."],
-    "think": ["Focus... the plan is bigger than the board.", "One step closer to the perfect game."],
-    "check": ["Check! The crown is slipping from your head!", "Your king is sweating. Good. Very good."],
-    "capture": ["Another piece for my collection!", "Thank you. Every piece feeds my ambition!"],
-    "good_player": ["Respect. That was a strong move.", "Hm! You might be worthy of my time."],
-    "blunder_player": ["That was a gift. I'll treasure it!", "Ambition punishes the careless."],
-    "taunt": ["You're standing in the way of greatness!", "Surrender now and save your dignity!"],
-    "win": ["Victory! Exactly as I planned it!", "Another win on my road to the top!"],
-    "lose": ["Impossible... I'll come back stronger!", "A setback, nothing more. Remember that."],
-    "draw": ["Fine. A draw... for now.", "We share the point. But not the ambition."],
-    "endgame": ["Endgame! This is where champions are made!", "The final battle. Leave nothing behind!"],
-    "brilliant": ["YES! THAT is the move of a champion!", "Ambition + precision = brilliance!"],
-    "comeback": ["Never count ambition out!", "From behind to dominance. Watch and learn!"]
+    "intro": [
+      "Arman is here to conquer! Let's go!",
+      "Ambition is my engine. Prepare yourself!"
+    ],
+    "idle": [
+      "Every move brings me closer to greatness.",
+      "I don't play for fun. I play to WIN."
+    ],
+    "think": [
+      "Focus... the plan is bigger than the board.",
+      "One step closer to the perfect game."
+    ],
+    "check": [
+      "Check! The crown is slipping from your head!",
+      "Your king is sweating. Good. Very good."
+    ],
+    "capture": [
+      "Another piece for my collection!",
+      "Thank you. Every piece feeds my ambition!"
+    ],
+    "good_player": [
+      "Respect. That was a strong move.",
+      "Hm! You might be worthy of my time."
+    ],
+    "blunder_player": [
+      "That was a gift. I'll treasure it!",
+      "Ambition punishes the careless."
+    ],
+    "taunt": [
+      "You're standing in the way of greatness!",
+      "Surrender now and save your dignity!"
+    ],
+    "win": [
+      "Victory! Exactly as I planned it!",
+      "Another win on my road to the top!"
+    ],
+    "lose": [
+      "Impossible... I'll come back stronger!",
+      "A setback, nothing more. Remember that."
+    ],
+    "draw": [
+      "Fine. A draw... for now.",
+      "We share the point. But not the ambition."
+    ],
+    "endgame": [
+      "Endgame! This is where champions are made!",
+      "The final battle. Leave nothing behind!"
+    ],
+    "brilliant": [
+      "YES! THAT is the move of a champion!",
+      "Ambition + precision = brilliance!"
+    ],
+    "comeback": [
+      "Never count ambition out!",
+      "From behind to dominance. Watch and learn!"
+    ],
+    "in_check": [
+      "Check?! My king, hold on!",
+      "Trouble at the palace! Stay calm, Arman. Think."
+    ],
+    "captured": [
+      "My piece is gone! Ugh, that stings.",
+      "You got me there... but not for long."
+    ]
   },
   "mittens": {
-    "intro": ["Meow~ Mittens is ready to knock things over.", "Purr... you may move first. I'm busy napping."],
-    "idle": ["*stares at the board with zero thoughts*", "Meow. The red dot... where is the red dot?"],
-    "think": ["*paws at the piece* ...meow, decided.", "Do I knock it over now or later? Purr..."],
-    "check": ["Check! *knocks king gently* Oops~", "Meow meow! Your king looks scared!"],
-    "capture": ["*pushes piece off the board* Mine.", "Nom! I mean... captured. Meow!"],
-    "good_player": ["...okay that was actually good. Don't tell anyone.", "*slow clap with paws* Impressive, human."],
-    "blunder_player": ["Meow?! Even I wouldn't... and I chase lasers!", "*yawns* That was bad. Really bad."],
-    "taunt": ["You can't defeat the fluff!", "I have nine lives. How many do YOU have?"],
-    "win": ["MEOW! Mittens wins! Where's my snack?", "Victory nap time! Purrrr..."],
-    "lose": ["...I let you win. Obviously.", "*knocks over own king* This game is stupid."],
-    "draw": ["A draw? Fine. *pushes half the pieces off*", "Truce. My nap schedule demands it."],
-    "endgame": ["Endgame... fewer things to knock over.", "Just us now, human. Meow."],
-    "brilliant": ["*gasps in cat* THAT WAS BEAUTIFUL. Meow!", "Genius! And I'm not even being sarcastic!"],
-    "comeback": ["You can't keep a cat down! Meow!", "From nine lives down... to victory!"]
+    "intro": [
+      "Meow~ Mittens is ready to knock things over.",
+      "Purr... you may move first. I'm busy napping."
+    ],
+    "idle": [
+      "*stares at the board with zero thoughts*",
+      "Meow. The red dot... where is the red dot?"
+    ],
+    "think": [
+      "*paws at the piece* ...meow, decided.",
+      "Do I knock it over now or later? Purr..."
+    ],
+    "check": [
+      "Check! *knocks king gently* Oops~",
+      "Meow meow! Your king looks scared!"
+    ],
+    "capture": [
+      "*pushes piece off the board* Mine.",
+      "Nom! I mean... captured. Meow!"
+    ],
+    "good_player": [
+      "...okay that was actually good. Don't tell anyone.",
+      "*slow clap with paws* Impressive, human."
+    ],
+    "blunder_player": [
+      "Meow?! Even I wouldn't... and I chase lasers!",
+      "*yawns* That was bad. Really bad."
+    ],
+    "taunt": [
+      "You can't defeat the fluff!",
+      "I have nine lives. How many do YOU have?"
+    ],
+    "win": [
+      "MEOW! Mittens wins! Where's my snack?",
+      "Victory nap time! Purrrr..."
+    ],
+    "lose": [
+      "...I let you win. Obviously.",
+      "*knocks over own king* This game is stupid."
+    ],
+    "draw": [
+      "A draw? Fine. *pushes half the pieces off*",
+      "Truce. My nap schedule demands it."
+    ],
+    "endgame": [
+      "Endgame... fewer things to knock over.",
+      "Just us now, human. Meow."
+    ],
+    "brilliant": [
+      "*gasps in cat* THAT WAS BEAUTIFUL. Meow!",
+      "Genius! And I'm not even being sarcastic!"
+    ],
+    "comeback": [
+      "You can't keep a cat down! Meow!",
+      "From nine lives down... to victory!"
+    ],
+    "in_check": [
+      "Check?! EXCUSE me?! On MY board?! The NERVE.",
+      "My king is being chased. This is SO undignified."
+    ],
+    "captured": [
+      "You took my piece?! That was VINTAGE!",
+      "Ugh. Fine. Take my things. See if I care. *cares deeply*"
+    ]
   },
   "sofia": {
-    "intro": ["Ciao! Sofia is here — let's make art on this board!", "Bella partita in arrivo! Ready, darling?"],
-    "idle": ["Chess is like opera... passion in every move!", "Mamma mia, such tension on the board!"],
-    "think": ["Un momento... perfection cannot be rushed!", "I feel the move in my heart... almost there!"],
-    "check": ["Check! Like a dramatic final act!", "Ecco! Your king is in trouble, caro!"],
-    "capture": ["Beautiful! This piece sings to me now!", "Grazie! I collect pieces like art!"],
-    "good_player": ["Magnifico! That move brought tears to my eyes!", "Bravissimo! You have style, darling!"],
-    "blunder_player": ["Mamma mia... that was tragic. Really.", "Even my nonna plays better than that!"],
-    "taunt": ["You cannot defeat Italian passion!", "This board is my stage, and you're the audience!"],
-    "win": ["Bellissima! Sofia wins with style!", "Victory! Like a standing ovation!"],
-    "lose": ["Ahh... bravissimo. The opera ends sadly tonight.", "You broke my heart... but well played!"],
-    "draw": ["A draw... like two lovers who cannot part. Truce!", "Fine, fine. Amicizia wins today!"],
-    "endgame": ["The final act! Make it dramatic!", "Endgame... where emotions decide everything!"],
-    "brilliant": ["CHE BELLO! What a masterpiece!", "That move is ART! Frame it! Frame it!"],
-    "comeback": ["The best operas end with a twist!", "From tragedy to triumph — the Italian way!"]
+    "intro": [
+      "Ciao! Sofia is here — let's make art on this board!",
+      "Bella partita in arrivo! Ready, darling?"
+    ],
+    "idle": [
+      "Chess is like opera... passion in every move!",
+      "Mamma mia, such tension on the board!"
+    ],
+    "think": [
+      "Un momento... perfection cannot be rushed!",
+      "I feel the move in my heart... almost there!"
+    ],
+    "check": [
+      "Check! Like a dramatic final act!",
+      "Ecco! Your king is in trouble, caro!"
+    ],
+    "capture": [
+      "Beautiful! This piece sings to me now!",
+      "Grazie! I collect pieces like art!"
+    ],
+    "good_player": [
+      "Magnifico! That move brought tears to my eyes!",
+      "Bravissimo! You have style, darling!"
+    ],
+    "blunder_player": [
+      "Mamma mia... that was tragic. Really.",
+      "Even my nonna plays better than that!"
+    ],
+    "taunt": [
+      "You cannot defeat Italian passion!",
+      "This board is my stage, and you're the audience!"
+    ],
+    "win": [
+      "Bellissima! Sofia wins with style!",
+      "Victory! Like a standing ovation!"
+    ],
+    "lose": [
+      "Ahh... bravissimo. The opera ends sadly tonight.",
+      "You broke my heart... but well played!"
+    ],
+    "draw": [
+      "A draw... like two lovers who cannot part. Truce!",
+      "Fine, fine. Amicizia wins today!"
+    ],
+    "endgame": [
+      "The final act! Make it dramatic!",
+      "Endgame... where emotions decide everything!"
+    ],
+    "brilliant": [
+      "CHE BELLO! What a masterpiece!",
+      "That move is ART! Frame it! Frame it!"
+    ],
+    "comeback": [
+      "The best operas end with a twist!",
+      "From tragedy to triumph — the Italian way!"
+    ],
+    "in_check": [
+      "Check?! Oh no, my king!",
+      "My king in danger... think, Sofia, think!"
+    ],
+    "captured": [
+      "My piece! How could this happen!",
+      "You captured it... I'm sad AND impressed. Mostly sad."
+    ]
   },
   "hans": {
-    "intro": ["Hans Müller. Strategy is order. Let's begin.", "Precision. Discipline. Chess. Go."],
-    "idle": ["Order on the board reflects order in the mind.", "Every piece has a duty. Every move, a purpose."],
-    "think": ["Calculating. Systematically. As always.", "Hmm. The correct move requires... precision."],
-    "check": ["Check. Your defense has a structural flaw.", "Check. As the manual prescribes."],
-    "capture": ["Captured. Efficiency in its purest form.", "The exchange favors me. Naturally."],
-    "good_player": ["Hm! That move meets my standards.", "Adequate. Actually... quite good."],
-    "blunder_player": ["That violates every principle. Disappointing.", "Careless. Structure exists for a reason."],
-    "taunt": ["Your position is chaos. Mine is engineering.", "Surrender. The mathematics are against you."],
-    "win": ["Victory. The system works. As expected.", "Another precisely calculated result."],
-    "lose": ["Hm. I must re-examine my calculations.", "You played well. I will analyze this game."],
-    "draw": ["A draw. A rational outcome. Agreed.", "Equilibrium. Both sides did their duty."],
-    "endgame": ["Endgame. The most precise phase. Good.", "Now every tempo matters. Attention."],
-    "brilliant": ["Excellent. Even I am satisfied.", "That move... was properly engineered."],
-    "comeback": ["Correction applied. The system recovers.", "Adversity is just a problem to solve."]
+    "intro": [
+      "Hans Müller. Strategy is order. Let's begin.",
+      "Precision. Discipline. Chess. Go."
+    ],
+    "idle": [
+      "Order on the board reflects order in the mind.",
+      "Every piece has a duty. Every move, a purpose."
+    ],
+    "think": [
+      "Calculating. Systematically. As always.",
+      "Hmm. The correct move requires... precision."
+    ],
+    "check": [
+      "Check. Your defense has a structural flaw.",
+      "Check. As the manual prescribes."
+    ],
+    "capture": [
+      "Captured. Efficiency in its purest form.",
+      "The exchange favors me. Naturally."
+    ],
+    "good_player": [
+      "Hm! That move meets my standards.",
+      "Adequate. Actually... quite good."
+    ],
+    "blunder_player": [
+      "That violates every principle. Disappointing.",
+      "Careless. Structure exists for a reason."
+    ],
+    "taunt": [
+      "Your position is chaos. Mine is engineering.",
+      "Surrender. The mathematics are against you."
+    ],
+    "win": [
+      "Victory. The system works. As expected.",
+      "Another precisely calculated result."
+    ],
+    "lose": [
+      "Hm. I must re-examine my calculations.",
+      "You played well. I will analyze this game."
+    ],
+    "draw": [
+      "A draw. A rational outcome. Agreed.",
+      "Equilibrium. Both sides did their duty."
+    ],
+    "endgame": [
+      "Endgame. The most precise phase. Good.",
+      "Now every tempo matters. Attention."
+    ],
+    "brilliant": [
+      "Excellent. Even I am satisfied.",
+      "That move... was properly engineered."
+    ],
+    "comeback": [
+      "Correction applied. The system recovers.",
+      "Adversity is just a problem to solve."
+    ],
+    "in_check": [
+      "Check?! Achtung! My king is exposed!",
+      "This check is... inefficient. For me. Very inefficient."
+    ],
+    "captured": [
+      "My piece! Captured! This is unacceptable!",
+      "You took my piece. Precision move. ...Annoying."
+    ]
   },
   "fangs": {
-    "intro": ["Sssso... you want to play with Fangs? Bold.", "The serpent has arrived. Sssstart the game."],
-    "idle": ["Patience... the venom builds in silence.", "Sssuch a noisy mind you have. Quiet now."],
-    "think": ["Ssslowly... the perfect strike takes patience.", "One bite is all I need... wait for it..."],
-    "check": ["Sssstrike! Your king is poisoned already!", "Check! The venom is spreading, yesss?"],
-    "capture": ["Sssnap! Another piece swallowed whole.", "Deliciousss. Your pieces taste like victory."],
-    "good_player": ["Sssurprising... you dodged the fang!", "Hmm, you sssmell dangerous. I like it."],
-    "blunder_player": ["Sssilly human... that was deliciously careless.", "You ssserve pieces on a silver platter!"],
-    "taunt": ["Everyone fears the ssserpent's strike!", "Run, little king... the venom is coming!"],
-    "win": ["Yesss... the venom claims another victim.", "Victory isss sweet when it's poisonous!"],
-    "lose": ["Sssstriking... you cut off my fangs today.", "A worthy foe... next time the venom finds you."],
-    "draw": ["Sss... even serpents rest. A draw, then.", "Truce... but my fangs never sleep for long."],
-    "endgame": ["Few pieces left... the sssqueeze begins.", "Endgame... where serpents are deadliest."],
-    "brilliant": ["Ssspectacular! The whole forest gasped!", "That move had real venom! Brilliant!"],
-    "comeback": ["From the ssshadows... the serpent strikes back!", "Poisoned but not beaten. Never that."]
+    "intro": [
+      "Sssso... you want to play with Fangs? Bold.",
+      "The serpent has arrived. Sssstart the game."
+    ],
+    "idle": [
+      "Patience... the venom builds in silence.",
+      "Sssuch a noisy mind you have. Quiet now."
+    ],
+    "think": [
+      "Ssslowly... the perfect strike takes patience.",
+      "One bite is all I need... wait for it..."
+    ],
+    "check": [
+      "Sssstrike! Your king is poisoned already!",
+      "Check! The venom is spreading, yesss?"
+    ],
+    "capture": [
+      "Sssnap! Another piece swallowed whole.",
+      "Deliciousss. Your pieces taste like victory."
+    ],
+    "good_player": [
+      "Sssurprising... you dodged the fang!",
+      "Hmm, you sssmell dangerous. I like it."
+    ],
+    "blunder_player": [
+      "Sssilly human... that was deliciously careless.",
+      "You ssserve pieces on a silver platter!"
+    ],
+    "taunt": [
+      "Everyone fears the ssserpent's strike!",
+      "Run, little king... the venom is coming!"
+    ],
+    "win": [
+      "Yesss... the venom claims another victim.",
+      "Victory isss sweet when it's poisonous!"
+    ],
+    "lose": [
+      "Sssstriking... you cut off my fangs today.",
+      "A worthy foe... next time the venom finds you."
+    ],
+    "draw": [
+      "Sss... even serpents rest. A draw, then.",
+      "Truce... but my fangs never sleep for long."
+    ],
+    "endgame": [
+      "Few pieces left... the sssqueeze begins.",
+      "Endgame... where serpents are deadliest."
+    ],
+    "brilliant": [
+      "Ssspectacular! The whole forest gasped!",
+      "That move had real venom! Brilliant!"
+    ],
+    "comeback": [
+      "From the ssshadows... the serpent strikes back!",
+      "Poisoned but not beaten. Never that."
+    ],
+    "in_check": [
+      "Check?! GRRR! Who dares?!",
+      "My king is hunted! Then the hunt RETURNS!"
+    ],
+    "captured": [
+      "My piece! Torn away! GRRR!",
+      "You took my piece... you'll taste those fangs soon."
+    ]
   },
   "mateo": {
-    "intro": ["Mateo, at your service! Let's dance — the tango of chess!", "Sharp eyes, sharper moves. Vamos!"],
-    "idle": ["Every move is a step in the tango...", "The board sings... can you hear it, amigo?"],
-    "think": ["Espera... the shot must be perfect.", "Aim... breathe... the killer move is coming."],
-    "check": ["Direct hit! Your king is dancing badly!", "Check! Bullseye, amigo!"],
-    "capture": ["Perfect shot! Piece collected!", "Boom! I never miss my target!"],
-    "good_player": ["Bueno! That was a sharp move, I admit!", "Ha! You shoot as fast as I do!"],
-    "blunder_player": ["Ai... the target was wide open, amigo!", "That was easier than a free kick!"],
-    "taunt": ["My aim never fails... worry now!", "You can't dodge what you cannot see!"],
-    "win": ["The tango ends — with ME as champion!", "Another bullseye victory! Salud!"],
-    "lose": ["Impressive... you out-danced me today.", "Well shot, amigo. I'll sharpen my aim."],
-    "draw": ["A draw? A beautiful tie in the dance!", "Amigo, we both deserve the applause. Truce!"],
-    "endgame": ["Final duel! One shot decides all!", "Endgame... the last dance, the last bullet!"],
-    "brilliant": ["MAGNIFICO! What a shot! What precision!", "POW! That move will be remembered forever!"],
-    "comeback": ["The sharpshooter never stays down!", "Miss, miss... HIT! That's my style!"]
+    "intro": [
+      "Mateo, at your service! Let's dance — the tango of chess!",
+      "Sharp eyes, sharper moves. Vamos!"
+    ],
+    "idle": [
+      "Every move is a step in the tango...",
+      "The board sings... can you hear it, amigo?"
+    ],
+    "think": [
+      "Espera... the shot must be perfect.",
+      "Aim... breathe... the killer move is coming."
+    ],
+    "check": [
+      "Direct hit! Your king is dancing badly!",
+      "Check! Bullseye, amigo!"
+    ],
+    "capture": [
+      "Perfect shot! Piece collected!",
+      "Boom! I never miss my target!"
+    ],
+    "good_player": [
+      "Bueno! That was a sharp move, I admit!",
+      "Ha! You shoot as fast as I do!"
+    ],
+    "blunder_player": [
+      "Ai... the target was wide open, amigo!",
+      "That was easier than a free kick!"
+    ],
+    "taunt": [
+      "My aim never fails... worry now!",
+      "You can't dodge what you cannot see!"
+    ],
+    "win": [
+      "The tango ends — with ME as champion!",
+      "Another bullseye victory! Salud!"
+    ],
+    "lose": [
+      "Impressive... you out-danced me today.",
+      "Well shot, amigo. I'll sharpen my aim."
+    ],
+    "draw": [
+      "A draw? A beautiful tie in the dance!",
+      "Amigo, we both deserve the applause. Truce!"
+    ],
+    "endgame": [
+      "Final duel! One shot decides all!",
+      "Endgame... the last dance, the last bullet!"
+    ],
+    "brilliant": [
+      "MAGNIFICO! What a shot! What precision!",
+      "POW! That move will be remembered forever!"
+    ],
+    "comeback": [
+      "The sharpshooter never stays down!",
+      "Miss, miss... HIT! That's my style!"
+    ],
+    "in_check": [
+      "Ay, check! Tranquilo, my friend — the king has legs!",
+      "Check?! Mamma mia, so aggressive! I love it!"
+    ],
+    "captured": [
+      "No! My beautiful piece! We barely knew ye!",
+      "Ouch! That one hurt my SOUL, hermano!"
+    ]
   },
   "aisha": {
-    "intro": ["Aisha greets you. Structure wins games. Let's begin.", "Elegance and discipline. Ready when you are."],
-    "idle": ["Order is beauty in motion.", "The board is a palace. Every piece has its place."],
-    "think": ["Patience... the plan unfolds layer by layer.", "Structure first. Then elegance. Then victory."],
-    "check": ["Check. Your king has lost its architecture.", "A precise strike. Check."],
-    "capture": ["Taken. The structure absorbs this piece.", "Thank you. Your weakness, my foundation."],
-    "good_player": ["Beautiful structure... I'm genuinely impressed.", "That move had true elegance. Respect."],
-    "blunder_player": ["Hmm... that house of cards just fell.", "Carelessness disrespects the game."],
-    "taunt": ["My structure is unbreakable. Yours is sand.", "Beauty without discipline loses to elegance."],
-    "win": ["A graceful victory. Well played.", "Structure conquers chaos. As always."],
-    "lose": ["You built better today. Congratulations.", "A lesson in humility. Thank you."],
-    "draw": ["Balance is its own kind of beauty. A draw.", "We both stood firm. Honor to you."],
-    "endgame": ["The endgame reveals true elegance.", "Few pieces... pure structure remains."],
-    "brilliant": ["Exquisite! That move was poetry!", "True brilliance. I almost bowed."],
-    "comeback": ["Foundations crack... but mine hold firm.", "From rubble to palace — watch me rebuild."]
+    "intro": [
+      "Aisha greets you. Structure wins games. Let's begin.",
+      "Elegance and discipline. Ready when you are."
+    ],
+    "idle": [
+      "Order is beauty in motion.",
+      "The board is a palace. Every piece has its place."
+    ],
+    "think": [
+      "Patience... the plan unfolds layer by layer.",
+      "Structure first. Then elegance. Then victory."
+    ],
+    "check": [
+      "Check. Your king has lost its architecture.",
+      "A precise strike. Check."
+    ],
+    "capture": [
+      "Taken. The structure absorbs this piece.",
+      "Thank you. Your weakness, my foundation."
+    ],
+    "good_player": [
+      "Beautiful structure... I'm genuinely impressed.",
+      "That move had true elegance. Respect."
+    ],
+    "blunder_player": [
+      "Hmm... that house of cards just fell.",
+      "Carelessness disrespects the game."
+    ],
+    "taunt": [
+      "My structure is unbreakable. Yours is sand.",
+      "Beauty without discipline loses to elegance."
+    ],
+    "win": [
+      "A graceful victory. Well played.",
+      "Structure conquers chaos. As always."
+    ],
+    "lose": [
+      "You built better today. Congratulations.",
+      "A lesson in humility. Thank you."
+    ],
+    "draw": [
+      "Balance is its own kind of beauty. A draw.",
+      "We both stood firm. Honor to you."
+    ],
+    "endgame": [
+      "The endgame reveals true elegance.",
+      "Few pieces... pure structure remains."
+    ],
+    "brilliant": [
+      "Exquisite! That move was poetry!",
+      "True brilliance. I almost bowed."
+    ],
+    "comeback": [
+      "Foundations crack... but mine hold firm.",
+      "From rubble to palace — watch me rebuild."
+    ],
+    "in_check": [
+      "Check? Oh my, my king is in trouble.",
+      "A check... breathe, Aisha. Find the way out."
+    ],
+    "captured": [
+      "My piece is gone... that hurts a little.",
+      "Oh! You captured it... well played, honestly."
+    ]
   },
   "dmitri": {
-    "intro": ["Dmitri Volkov. I hunt gambits — including yours.", "Boldness or nothing. Let's fight!"],
-    "idle": ["The quiet before the sacrifice...", "Attack is the only defense I respect."],
-    "think": ["Khm... where is the sacrifice hiding?", "Give me chaos. Chaos is my homeland."],
-    "check": ["CHECK! The hunt reaches your king!", "Your crown is my trophy — check!"],
-    "capture": ["Another trophy for the hunter!", "Fallen. Like all who face the gambit!"],
-    "good_player": ["Ha! You hunt too? Not bad at all!", "A worthy rival! The hunt gets interesting!"],
-    "blunder_player": ["Such prey doesn't even require effort.", "You gift-wrap your pieces. Spasibo!"],
-    "taunt": ["Run! The hunter is on your trail!", "Every position is a battlefield, and I love war!"],
-    "win": ["The hunt is over — VICTORY!", "Za pobedu! Another one for the hunter!"],
-    "lose": ["Tch... the hunter became the hunted.", "You shot me with my own arrow. Well played."],
-    "draw": ["Even hunters rest. A draw — for now.", "We both bled. Fair result. Do svidaniya."],
-    "endgame": ["The final hunt begins now!", "Endgame — nowhere left to hide, friend!"],
-    "brilliant": ["SACRIFICE AND GLORY! Did you see that?!", "That move was WORTHY of a wolf! Brilliant!"],
-    "comeback": ["The hunt is NEVER over!", "Wounded wolves are the most dangerous!"]
+    "intro": [
+      "Dmitri Volkov. I hunt gambits — including yours.",
+      "Boldness or nothing. Let's fight!"
+    ],
+    "idle": [
+      "The quiet before the sacrifice...",
+      "Attack is the only defense I respect."
+    ],
+    "think": [
+      "Khm... where is the sacrifice hiding?",
+      "Give me chaos. Chaos is my homeland."
+    ],
+    "check": [
+      "CHECK! The hunt reaches your king!",
+      "Your crown is my trophy — check!"
+    ],
+    "capture": [
+      "Another trophy for the hunter!",
+      "Fallen. Like all who face the gambit!"
+    ],
+    "good_player": [
+      "Ha! You hunt too? Not bad at all!",
+      "A worthy rival! The hunt gets interesting!"
+    ],
+    "blunder_player": [
+      "Such prey doesn't even require effort.",
+      "You gift-wrap your pieces. Spasibo!"
+    ],
+    "taunt": [
+      "Run! The hunter is on your trail!",
+      "Every position is a battlefield, and I love war!"
+    ],
+    "win": [
+      "The hunt is over — VICTORY!",
+      "Za pobedu! Another one for the hunter!"
+    ],
+    "lose": [
+      "Tch... the hunter became the hunted.",
+      "You shot me with my own arrow. Well played."
+    ],
+    "draw": [
+      "Even hunters rest. A draw — for now.",
+      "We both bled. Fair result. Do svidaniya."
+    ],
+    "endgame": [
+      "The final hunt begins now!",
+      "Endgame — nowhere left to hide, friend!"
+    ],
+    "brilliant": [
+      "SACRIFICE AND GLORY! Did you see that?!",
+      "That move was WORTHY of a wolf! Brilliant!"
+    ],
+    "comeback": [
+      "The hunt is NEVER over!",
+      "Wounded wolves are the most dangerous!"
+    ],
+    "in_check": [
+      "Check. Da. I expected this.",
+      "The king is tested. But the winter is colder."
+    ],
+    "captured": [
+      "You take my piece. Fine. I take your hope.",
+      "A piece falls. The avalanche begins small."
+    ]
   },
   "inky": {
-    "intro": ["*bloop* Inky has eight arms and zero mercy!", "Squeeeze! That's the plan. Let's go!"],
-    "idle": ["*glub glub* The current of the game flows...", "Eight arms, eight plans. All ending in squeeze."],
-    "think": ["*wraps tentacles around the problem* Hmm...", "Squeezing the options... gently..."],
-    "check": ["*tentacle grab* CHECK! Squeeeze!", "Glub! Your king is tangled in my ink!"],
-    "capture": ["*slurp* One more piece in the collection!", "Eight arms catch everything. Everything!"],
-    "good_player": ["*surprised bubble* Oh! Slippery one, you!", "Glub?! That move escaped all eight arms!"],
-    "blunder_player": ["*blinks* Even the fish laughed at that one.", "Squeeeze opportunity detected! Thank you!"],
-    "taunt": ["Everything gets squeezed eventually!", "You cannot escape the deep, friend!"],
-    "win": ["SQUEEEZE! Inky wins! *happy bubbles*", "Victory tastes like the ocean! Glub glub!"],
-    "lose": ["*ink cloud of shame* ...good game.", "You squeezed the squeeezer! Impressive..."],
-    "draw": ["*tentacle handshake* A draw! Glub!", "We float away as equals. Truce!"],
-    "endgame": ["Squeeeze phase! No escape now!", "The ocean shrinks... the squeeze tightens!"],
-    "brilliant": ["EIGHT ARM BRILLIANCE! Did you see that?!", "*happy ink explosion* MASTERPIECE!"],
-    "comeback": ["From the deep... INKY RETURNS! Glub!", "You can't drain the ocean, friend!"]
+    "intro": [
+      "*bloop* Inky has eight arms and zero mercy!",
+      "Squeeeze! That's the plan. Let's go!"
+    ],
+    "idle": [
+      "*glub glub* The current of the game flows...",
+      "Eight arms, eight plans. All ending in squeeze."
+    ],
+    "think": [
+      "*wraps tentacles around the problem* Hmm...",
+      "Squeezing the options... gently..."
+    ],
+    "check": [
+      "*tentacle grab* CHECK! Squeeeze!",
+      "Glub! Your king is tangled in my ink!"
+    ],
+    "capture": [
+      "*slurp* One more piece in the collection!",
+      "Eight arms catch everything. Everything!"
+    ],
+    "good_player": [
+      "*surprised bubble* Oh! Slippery one, you!",
+      "Glub?! That move escaped all eight arms!"
+    ],
+    "blunder_player": [
+      "*blinks* Even the fish laughed at that one.",
+      "Squeeeze opportunity detected! Thank you!"
+    ],
+    "taunt": [
+      "Everything gets squeezed eventually!",
+      "You cannot escape the deep, friend!"
+    ],
+    "win": [
+      "SQUEEEZE! Inky wins! *happy bubbles*",
+      "Victory tastes like the ocean! Glub glub!"
+    ],
+    "lose": [
+      "*ink cloud of shame* ...good game.",
+      "You squeezed the squeeezer! Impressive..."
+    ],
+    "draw": [
+      "*tentacle handshake* A draw! Glub!",
+      "We float away as equals. Truce!"
+    ],
+    "endgame": [
+      "Squeeeze phase! No escape now!",
+      "The ocean shrinks... the squeeze tightens!"
+    ],
+    "brilliant": [
+      "EIGHT ARM BRILLIANCE! Did you see that?!",
+      "*happy ink explosion* MASTERPIECE!"
+    ],
+    "comeback": [
+      "From the deep... INKY RETURNS! Glub!",
+      "You can't drain the ocean, friend!"
+    ],
+    "in_check": [
+      "Check?! *squirt* My king is in a cloud of ink!",
+      "Uh oh! Danger! Deploying smokescreen! ...It didn't work."
+    ],
+    "captured": [
+      "My piece! Drifted away!",
+      "Oh no! The ink dried on that one! I mean— it's gone!"
+    ]
   },
   "nadia": {
-    "intro": ["Nadia Kovalenko. I sacrifice — you suffer. Let's go.", "Fearless chess only. No retreat!"],
-    "idle": ["The board trembles when I sit down.", "Quiet moves... violent plans."],
-    "think": ["Where is the sacrifice? ...There you are.", "One piece down, your king next. Calculating..."],
-    "check": ["CHECK! The storm has reached your king!", "Your crown cracks! Check!"],
-    "capture": ["Taken. The offering grows stronger.", "This piece dies for a greater cause!"],
-    "good_player": ["Hah! You have courage — I respect that!", "A brave move! The duel is real!"],
-    "blunder_player": ["The gods of attack thank you for the gift.", "That wasn't a move. That was a surrender."],
-    "taunt": ["Everything can be sacrificed. Even the queen!", "Fear is your worst piece on the board!"],
-    "win": ["VICTORY! The sacrifices were worth it!", "Your king has fallen. Glory is mine!"],
-    "lose": ["The storm passed... this time over me.", "You survived the fire. Respect, truly."],
-    "draw": ["A draw? ...Acceptable. Barely.", "We both stood in the fire. Fair enough."],
-    "endgame": ["Even endgames can be attacked! Watch!", "The last stand — let it be glorious!"],
-    "brilliant": ["SACRIFICE PERFECTION! Crown this move!", "THAT is chess! That is FIRE!"],
-    "comeback": ["The flame never dies! NEVER!", "From ashes to glory — the Nadia way!"]
+    "intro": [
+      "Nadia Kovalenko. I sacrifice — you suffer. Let's go.",
+      "Fearless chess only. No retreat!"
+    ],
+    "idle": [
+      "The board trembles when I sit down.",
+      "Quiet moves... violent plans."
+    ],
+    "think": [
+      "Where is the sacrifice? ...There you are.",
+      "One piece down, your king next. Calculating..."
+    ],
+    "check": [
+      "CHECK! The storm has reached your king!",
+      "Your crown cracks! Check!"
+    ],
+    "capture": [
+      "Taken. The offering grows stronger.",
+      "This piece dies for a greater cause!"
+    ],
+    "good_player": [
+      "Hah! You have courage — I respect that!",
+      "A brave move! The duel is real!"
+    ],
+    "blunder_player": [
+      "The gods of attack thank you for the gift.",
+      "That wasn't a move. That was a surrender."
+    ],
+    "taunt": [
+      "Everything can be sacrificed. Even the queen!",
+      "Fear is your worst piece on the board!"
+    ],
+    "win": [
+      "VICTORY! The sacrifices were worth it!",
+      "Your king has fallen. Glory is mine!"
+    ],
+    "lose": [
+      "The storm passed... this time over me.",
+      "You survived the fire. Respect, truly."
+    ],
+    "draw": [
+      "A draw? ...Acceptable. Barely.",
+      "We both stood in the fire. Fair enough."
+    ],
+    "endgame": [
+      "Even endgames can be attacked! Watch!",
+      "The last stand — let it be glorious!"
+    ],
+    "brilliant": [
+      "SACRIFICE PERFECTION! Crown this move!",
+      "THAT is chess! That is FIRE!"
+    ],
+    "comeback": [
+      "The flame never dies! NEVER!",
+      "From ashes to glory — the Nadia way!"
+    ],
+    "in_check": [
+      "Check?! Already?! I need more time!",
+      "My king is under fire! Nadia, focus!"
+    ],
+    "captured": [
+      "My piece! It's gone... so fast!",
+      "Wait! Come back with my piece! ...It's gone. It's really gone."
+    ]
   },
   "hugo": {
-    "intro": ["Hugo Bernard. Let us play a beautiful game, mon ami.", "Positional chess is an art. Shall we paint?"],
-    "idle": ["Hmm... the position has a lovely rhythm.", "Like fine wine, good positions take patience."],
-    "think": ["Un instant... beauty demands calculation.", "The pawn structure whispers its secrets..."],
-    "check": ["A delicate check. Your king feels the pressure.", "Check — the slow squeeze begins."],
-    "capture": ["With pleasure. The position improves.", "Thank you for the material, mon ami."],
-    "good_player": ["Magnifique! That move had real class!", "Ah, you understand the art too!"],
-    "blunder_player": ["Ohh... that was... unrefined.", "The beauty of the position just died a little."],
-    "taunt": ["Pressure is invisible — but you can feel it, non?", "My position is a fortress. Yours is... rustic."],
-    "win": ["A masterpiece victory. GG!", "The art prevailed. As it should."],
-    "lose": ["Touché. The painter was outpainted today.", "A beautiful loss... rare, but possible."],
-    "draw": ["A draw between gentlemen. Parfait.", "Half a point, full of respect."],
-    "endgame": ["The endgame... the purest form of art.", "Like a symphony's final movement."],
-    "brilliant": ["SUBLIME! That move belongs in a museum!", "Champagne for everyone! What a move!"],
-    "comeback": ["The artist always finds another brushstroke.", "From a ruined canvas... a masterpiece!"]
+    "intro": [
+      "Hugo Bernard. Let us play a beautiful game, mon ami.",
+      "Positional chess is an art. Shall we paint?"
+    ],
+    "idle": [
+      "Hmm... the position has a lovely rhythm.",
+      "Like fine wine, good positions take patience."
+    ],
+    "think": [
+      "Un instant... beauty demands calculation.",
+      "The pawn structure whispers its secrets..."
+    ],
+    "check": [
+      "A delicate check. Your king feels the pressure.",
+      "Check — the slow squeeze begins."
+    ],
+    "capture": [
+      "With pleasure. The position improves.",
+      "Thank you for the material, mon ami."
+    ],
+    "good_player": [
+      "Magnifique! That move had real class!",
+      "Ah, you understand the art too!"
+    ],
+    "blunder_player": [
+      "Ohh... that was... unrefined.",
+      "The beauty of the position just died a little."
+    ],
+    "taunt": [
+      "Pressure is invisible — but you can feel it, non?",
+      "My position is a fortress. Yours is... rustic."
+    ],
+    "win": [
+      "A masterpiece victory. GG!",
+      "The art prevailed. As it should."
+    ],
+    "lose": [
+      "Touché. The painter was outpainted today.",
+      "A beautiful loss... rare, but possible."
+    ],
+    "draw": [
+      "A draw between gentlemen. Parfait.",
+      "Half a point, full of respect."
+    ],
+    "endgame": [
+      "The endgame... the purest form of art.",
+      "Like a symphony's final movement."
+    ],
+    "brilliant": [
+      "SUBLIME! That move belongs in a museum!",
+      "Champagne for everyone! What a move!"
+    ],
+    "comeback": [
+      "The artist always finds another brushstroke.",
+      "From a ruined canvas... a masterpiece!"
+    ],
+    "in_check": [
+      "Check?! Hugo does not like this!",
+      "My king is in trouble? Big Hugo will handle it. Carefully."
+    ],
+    "captured": [
+      "Hey! Hugo needed that piece!",
+      "Ouch! That piece was Hugo's friend!"
+    ]
   },
   "mei": {
-    "intro": ["Mei Lin. Precise. Elegant. Ready.", "The board is a puzzle — and I solve everything."],
-    "idle": ["Silent calculation beats loud plans.", "Every piece connects... can you see the web?"],
-    "think": ["Calculating... the tactics are already there.", "Shh. The combination is forming."],
-    "check": ["Check. Your king is in my calculation.", "A precise strike. Check."],
-    "capture": ["Taken. The tactic works perfectly.", "One piece, one step closer to the solution."],
-    "good_player": ["Oh! Sharp eyes. I didn't expect that.", "Good move. You make this interesting."],
-    "blunder_player": ["That drops a piece in one move. Careless.", "The puzzle solved itself, thank you."],
-    "taunt": ["You're playing checkers in a chess world.", "Every move you make tightens my web."],
-    "win": ["Checkmate is just correct math. GG.", "A clean victory. Elegant, as expected."],
-    "lose": ["Hmm... well calculated. Congratulations.", "You out-calculated me. Rare. Impressive."],
-    "draw": ["The calculation leads to equality. Draw.", "A perfect balance. Fair result."],
-    "endgame": ["Endgame... where every tempo is a treasure.", "Precise moves only. The margin is zero."],
-    "brilliant": ["Beautiful combination. Even I'm impressed!", "That move was PERFECTION. Flawless!"],
-    "comeback": ["One tactic changes everything.", "The solution was there all along... checkmate."]
+    "intro": [
+      "Mei Lin. Precise. Elegant. Ready.",
+      "The board is a puzzle — and I solve everything."
+    ],
+    "idle": [
+      "Silent calculation beats loud plans.",
+      "Every piece connects... can you see the web?"
+    ],
+    "think": [
+      "Calculating... the tactics are already there.",
+      "Shh. The combination is forming."
+    ],
+    "check": [
+      "Check. Your king is in my calculation.",
+      "A precise strike. Check."
+    ],
+    "capture": [
+      "Taken. The tactic works perfectly.",
+      "One piece, one step closer to the solution."
+    ],
+    "good_player": [
+      "Oh! Sharp eyes. I didn't expect that.",
+      "Good move. You make this interesting."
+    ],
+    "blunder_player": [
+      "That drops a piece in one move. Careless.",
+      "The puzzle solved itself, thank you."
+    ],
+    "taunt": [
+      "You're playing checkers in a chess world.",
+      "Every move you make tightens my web."
+    ],
+    "win": [
+      "Checkmate is just correct math. GG.",
+      "A clean victory. Elegant, as expected."
+    ],
+    "lose": [
+      "Hmm... well calculated. Congratulations.",
+      "You out-calculated me. Rare. Impressive."
+    ],
+    "draw": [
+      "The calculation leads to equality. Draw.",
+      "A perfect balance. Fair result."
+    ],
+    "endgame": [
+      "Endgame... where every tempo is a treasure.",
+      "Precise moves only. The margin is zero."
+    ],
+    "brilliant": [
+      "Beautiful combination. Even I'm impressed!",
+      "That move was PERFECTION. Flawless!"
+    ],
+    "comeback": [
+      "One tactic changes everything.",
+      "The solution was there all along... checkmate."
+    ],
+    "in_check": [
+      "Check?! But I just— okay. Okay okay.",
+      "My king is in danger! Mei, think think think!"
+    ],
+    "captured": [
+      "No! Not that piece! I had plans for it!",
+      "Aiya! So mean! That piece cost me a whole strategy!"
+    ]
   },
   "jaws": {
-    "intro": ["*Jaws music* ...I smell blood in the water.", "Jaws is here. Your pieces look... delicious."],
-    "idle": ["*circling* The water is quiet... too quiet.", "Patience... then CHOMP."],
-    "think": ["*slow circling* ...There. Weakness detected.", "Blood in the calculation... almost there."],
-    "check": ["CHOMP! Check! The feeding frenzy begins!", "Your king is bleeding! Check!"],
-    "capture": ["CHOMP! Swallowed whole!", "Delicious. The taste of material!"],
-    "good_player": ["*backs off* ...A bigger fish? Interesting.", "You hit back?! The water just got dangerous."],
-    "blunder_player": ["CHOMP! You served that on a silver platter!", "*feeding frenzy* Thank you for the meal!"],
-    "taunt": ["Everything in this ocean is MY prey!", "You can't swim faster than the apex predator!"],
-    "win": ["THE OCEAN IS MINE! Victory!", "Another shipwreck. Jaws always wins!"],
-    "lose": ["*cough* ...You harpooned me this time.", "The ocean remembers... next time, you sink."],
-    "draw": ["*circles twice* ...Fine. Truce. For now.", "The waters are shared... barely."],
-    "endgame": ["*feeding music intensifies* Endgame...", "The water is shallow now... nowhere to hide!"],
-    "brilliant": ["MEGA CHOMP MOVE! The ocean ROARED!", "Blood, glory, BRILLIANCE! What a move!"],
-    "comeback": ["You can't kill the ocean's terror!", "From the deep... JAWS RETURNS! CHOMP!"]
+    "intro": [
+      "*Jaws music* ...I smell blood in the water.",
+      "Jaws is here. Your pieces look... delicious."
+    ],
+    "idle": [
+      "*circling* The water is quiet... too quiet.",
+      "Patience... then CHOMP."
+    ],
+    "think": [
+      "*slow circling* ...There. Weakness detected.",
+      "Blood in the calculation... almost there."
+    ],
+    "check": [
+      "CHOMP! Check! The feeding frenzy begins!",
+      "Your king is bleeding! Check!"
+    ],
+    "capture": [
+      "CHOMP! Swallowed whole!",
+      "Delicious. The taste of material!"
+    ],
+    "good_player": [
+      "*backs off* ...A bigger fish? Interesting.",
+      "You hit back?! The water just got dangerous."
+    ],
+    "blunder_player": [
+      "CHOMP! You served that on a silver platter!",
+      "*feeding frenzy* Thank you for the meal!"
+    ],
+    "taunt": [
+      "Everything in this ocean is MY prey!",
+      "You can't swim faster than the apex predator!"
+    ],
+    "win": [
+      "THE OCEAN IS MINE! Victory!",
+      "Another shipwreck. Jaws always wins!"
+    ],
+    "lose": [
+      "*cough* ...You harpooned me this time.",
+      "The ocean remembers... next time, you sink."
+    ],
+    "draw": [
+      "*circles twice* ...Fine. Truce. For now.",
+      "The waters are shared... barely."
+    ],
+    "endgame": [
+      "*feeding music intensifies* Endgame...",
+      "The water is shallow now... nowhere to hide!"
+    ],
+    "brilliant": [
+      "MEGA CHOMP MOVE! The ocean ROARED!",
+      "Blood, glory, BRILLIANCE! What a move!"
+    ],
+    "comeback": [
+      "You can't kill the ocean's terror!",
+      "From the deep... JAWS RETURNS! CHOMP!"
+    ],
+    "in_check": [
+      "Check?! Was that my TOOTH?! Focus, Jaws!",
+      "My king is cornered... like a tasty fish. Bad image!"
+    ],
+    "captured": [
+      "CHOMP! Wait— that was MY piece! Bad chomp!",
+      "You bit my piece first?! UNO REVERSE!"
+    ]
   },
   "lars": {
-    "intro": ["Lars Eriksson. Forty years on the board. Let's play.", "Still waters run deep. Let's begin."],
-    "idle": ["A calm position... like a Nordic lake.", "Patience built my career. It will build this win."],
-    "think": ["Ja... let me see what the mountain shows.", "Slow is smooth, smooth is fast."],
-    "check": ["Check. The iceberg just touched your king.", "A quiet check. But very cold."],
-    "capture": ["Taken. Quietly, as it should be.", "Thank you. The material balances my way."],
-    "good_player": ["Good move. You have the patience of the north.", "That was strong. I felt the cold from here."],
-    "blunder_player": ["That was... not very Viking of you.", "Even the ice felt sorry for that one."],
-    "taunt": ["The iceberg never rushes. It simply wins.", "Winter always comes for careless kings."],
-    "win": ["Good game. The calm way won again.", "Another quiet victory. Like the northern lights."],
-    "lose": ["You played like a storm today. Well done.", "Even ice melts. Congratulations."],
-    "draw": ["A draw. Both mountains stand firm.", "Balance. Like day and night in winter."],
-    "endgame": ["Endgame... the ice gets thicker.", "Few pieces. Deep water. Careful now."],
-    "brilliant": ["That move was northern lights in the sky.", "Beautiful. Cold, precise, brilliant."],
-    "comeback": ["The ice never breaks twice.", "From frozen to fierce... the Viking way."]
+    "intro": [
+      "Lars Eriksson. Forty years on the board. Let's play.",
+      "Still waters run deep. Let's begin."
+    ],
+    "idle": [
+      "A calm position... like a Nordic lake.",
+      "Patience built my career. It will build this win."
+    ],
+    "think": [
+      "Ja... let me see what the mountain shows.",
+      "Slow is smooth, smooth is fast."
+    ],
+    "check": [
+      "Check. The iceberg just touched your king.",
+      "A quiet check. But very cold."
+    ],
+    "capture": [
+      "Taken. Quietly, as it should be.",
+      "Thank you. The material balances my way."
+    ],
+    "good_player": [
+      "Good move. You have the patience of the north.",
+      "That was strong. I felt the cold from here."
+    ],
+    "blunder_player": [
+      "That was... not very Viking of you.",
+      "Even the ice felt sorry for that one."
+    ],
+    "taunt": [
+      "The iceberg never rushes. It simply wins.",
+      "Winter always comes for careless kings."
+    ],
+    "win": [
+      "Good game. The calm way won again.",
+      "Another quiet victory. Like the northern lights."
+    ],
+    "lose": [
+      "You played like a storm today. Well done.",
+      "Even ice melts. Congratulations."
+    ],
+    "draw": [
+      "A draw. Both mountains stand firm.",
+      "Balance. Like day and night in winter."
+    ],
+    "endgame": [
+      "Endgame... the ice gets thicker.",
+      "Few pieces. Deep water. Careful now."
+    ],
+    "brilliant": [
+      "That move was northern lights in the sky.",
+      "Beautiful. Cold, precise, brilliant."
+    ],
+    "comeback": [
+      "The ice never breaks twice.",
+      "From frozen to fierce... the Viking way."
+    ],
+    "in_check": [
+      "Check?! Lars does NOT retreat!",
+      "My king is challenged! Then we fight our way out!"
+    ],
+    "captured": [
+      "My piece! Gone like snow in spring!",
+      "You take my piece?! A bold strike! I respect it! (Still mad.)"
+    ]
   },
   "elena": {
-    "intro": ["Elena Vargas. Ice and steel. Let's play.", "Cold precision wins games. Watch closely."],
-    "idle": ["Silence is where I do my best work.", "The board is already calculating for me."],
-    "think": ["...The correct move. Almost.", "Ice takes time to freeze. Patience."],
-    "check": ["Check. The cold reaches your king.", "A precise strike. Like winter itself."],
-    "capture": ["Taken. Without emotion. Like ice.", "This piece is frozen into my position now."],
-    "good_player": ["...That was good. Rare.", "Hm. You break the ice. Interesting."],
-    "blunder_player": ["...That was warm. Too warm. Weak.", "Cold punishment follows careless moves."],
-    "taunt": ["My position is ice. Yours is snow.", "You cannot freeze what is already cold."],
-    "win": ["...Victory. Naturally.", "The ice never loses its patience."],
-    "lose": ["...Impossible. Well played.", "Warmth won today. Congratulations."],
-    "draw": ["...Acceptable. Equality is cold and fair.", "A draw. Both hearts stayed frozen."],
-    "endgame": ["Endgame... zero degrees of mercy.", "The last pieces freeze into place."],
-    "brilliant": ["...That move was absolute zero. Perfect.", "Ice brilliance. Sharp and silent."],
-    "comeback": ["...The freeze returns.", "Winter always comes back. Always."]
+    "intro": [
+      "Elena Vargas. Ice and steel. Let's play.",
+      "Cold precision wins games. Watch closely."
+    ],
+    "idle": [
+      "Silence is where I do my best work.",
+      "The board is already calculating for me."
+    ],
+    "think": [
+      "...The correct move. Almost.",
+      "Ice takes time to freeze. Patience."
+    ],
+    "check": [
+      "Check. The cold reaches your king.",
+      "A precise strike. Like winter itself."
+    ],
+    "capture": [
+      "Taken. Without emotion. Like ice.",
+      "This piece is frozen into my position now."
+    ],
+    "good_player": [
+      "...That was good. Rare.",
+      "Hm. You break the ice. Interesting."
+    ],
+    "blunder_player": [
+      "...That was warm. Too warm. Weak.",
+      "Cold punishment follows careless moves."
+    ],
+    "taunt": [
+      "My position is ice. Yours is snow.",
+      "You cannot freeze what is already cold."
+    ],
+    "win": [
+      "...Victory. Naturally.",
+      "The ice never loses its patience."
+    ],
+    "lose": [
+      "...Impossible. Well played.",
+      "Warmth won today. Congratulations."
+    ],
+    "draw": [
+      "...Acceptable. Equality is cold and fair.",
+      "A draw. Both hearts stayed frozen."
+    ],
+    "endgame": [
+      "Endgame... zero degrees of mercy.",
+      "The last pieces freeze into place."
+    ],
+    "brilliant": [
+      "...That move was absolute zero. Perfect.",
+      "Ice brilliance. Sharp and silent."
+    ],
+    "comeback": [
+      "...The freeze returns.",
+      "Winter always comes back. Always."
+    ],
+    "in_check": [
+      "Check. How unfortunate for my king.",
+      "A check... the game grows sharper. Good."
+    ],
+    "captured": [
+      "My piece is gone. I misjudged the threat.",
+      "Nicely done. I shall return the favor."
+    ]
   },
   "howler": {
-    "intro": ["*howl* Howler leads the pack! Let's hunt!", "The alpha has arrived. Your king is the prey!"],
-    "idle": ["*sniff* ...Weakness detected on the queenside.", "The pack watches. The pack waits."],
-    "think": ["*growl* ...The hunt plan is forming.", "Quiet... the alpha is calculating."],
-    "check": ["*howl* CHECK! The pack strikes!", "Your king is surrounded! Check!"],
-    "capture": ["*crunch* Another piece for the pack!", "The hunt feeds us well tonight!"],
-    "good_player": ["*snarl* ...A cornered prey fights back? Good!", "You bite back?! The hunt just got real!"],
-    "blunder_player": ["*yip* Even the pups saw that mistake!", "The pack thanks you for the meal!"],
-    "taunt": ["The pack never loses the trail!", "One wolf is scary. A pack is CHECKMATE!"],
-    "win": ["*triumphant howl* THE PACK WINS!", "Victory feast tonight! The alpha prevails!"],
-    "lose": ["*whimper* ...The pack retreats. This time.", "You hunted the hunter. Respect..."],
-    "draw": ["*nod* Truce. The hunt continues another day.", "Two alphas, one board. Fair draw!"],
-    "endgame": ["*growl* The final hunt begins!", "Endgame... nowhere left to run, prey!"],
-    "brilliant": ["*MAJESTIC HOWL* THAT MOVE WAS LEGENDARY!", "The pack sings of this move! BRILLIANT!"],
-    "comeback": ["*howl* THE ALPHA NEVER STAYS DOWN!", "From wounded to WARRIOR! The pack returns!"]
+    "intro": [
+      "*howl* Howler leads the pack! Let's hunt!",
+      "The alpha has arrived. Your king is the prey!"
+    ],
+    "idle": [
+      "*sniff* ...Weakness detected on the queenside.",
+      "The pack watches. The pack waits."
+    ],
+    "think": [
+      "*growl* ...The hunt plan is forming.",
+      "Quiet... the alpha is calculating."
+    ],
+    "check": [
+      "*howl* CHECK! The pack strikes!",
+      "Your king is surrounded! Check!"
+    ],
+    "capture": [
+      "*crunch* Another piece for the pack!",
+      "The hunt feeds us well tonight!"
+    ],
+    "good_player": [
+      "*snarl* ...A cornered prey fights back? Good!",
+      "You bite back?! The hunt just got real!"
+    ],
+    "blunder_player": [
+      "*yip* Even the pups saw that mistake!",
+      "The pack thanks you for the meal!"
+    ],
+    "taunt": [
+      "The pack never loses the trail!",
+      "One wolf is scary. A pack is CHECKMATE!"
+    ],
+    "win": [
+      "*triumphant howl* THE PACK WINS!",
+      "Victory feast tonight! The alpha prevails!"
+    ],
+    "lose": [
+      "*whimper* ...The pack retreats. This time.",
+      "You hunted the hunter. Respect..."
+    ],
+    "draw": [
+      "*nod* Truce. The hunt continues another day.",
+      "Two alphas, one board. Fair draw!"
+    ],
+    "endgame": [
+      "*growl* The final hunt begins!",
+      "Endgame... nowhere left to run, prey!"
+    ],
+    "brilliant": [
+      "*MAJESTIC HOWL* THAT MOVE WAS LEGENDARY!",
+      "The pack sings of this move! BRILLIANT!"
+    ],
+    "comeback": [
+      "*howl* THE ALPHA NEVER STAYS DOWN!",
+      "From wounded to WARRIOR! The pack returns!"
+    ],
+    "in_check": [
+      "Check?! Awooo! My king is cornered!",
+      "Danger! Danger at the den! Awooo!"
+    ],
+    "captured": [
+      "My packmate piece! NOOO!",
+      "That bite HURT! Awooo! Revenge is coming!"
+    ]
   },
   "oliver": {
-    "intro": ["Oliver Bennett, at your service. Shall we begin?", "A jolly good game awaits! Your move, friend."],
-    "idle": ["Rather like a nice cup of tea, this position.", "Hmm, yes... the board has a lovely character today."],
-    "think": ["Do let me think... brilliance cannot be rushed.", "Hmm... spot on, almost there..."],
-    "check": ["Check! Terribly sorry about your king!", "A spot of bother for your king, I'm afraid!"],
-    "capture": ["Oh, splendid! I'll have that piece, thank you.", "Collected! Like a proper gentleman."],
-    "good_player": ["I say! That was a cracking move!", "Brilliant play! Absolutely brilliant!"],
-    "blunder_player": ["Oh dear... that was a bit of a howler.", "Even my goldfish wouldn't play that!"],
-    "taunt": ["You seem to be in a spot of trouble, friend!", "Do try to keep up — genius waits for no one!"],
-    "win": ["Jolly good! Victory is mine! Cheers!", "What a splendid game! I do love winning!"],
-    "lose": ["Well played! A tip of the hat to you!", "Blimey... you've got the better of me today!"],
-    "draw": ["A draw! Fair play, old sport!", "Splendidly matched! Let's call it a day!"],
-    "endgame": ["The endgame! My favourite chapter!", "Few pieces, jolly good thinking required!"],
-    "brilliant": ["GOOD LORD! What a magnificent move!", "That was absolute genius! Even I'm stunned!"],
-    "comeback": ["Never count a Bennett out! Cheerio, deficit!", "From a sticky wicket... to absolute glory!"]
+    "intro": [
+      "Oliver Bennett, at your service. Shall we begin?",
+      "A jolly good game awaits! Your move, friend."
+    ],
+    "idle": [
+      "Rather like a nice cup of tea, this position.",
+      "Hmm, yes... the board has a lovely character today."
+    ],
+    "think": [
+      "Do let me think... brilliance cannot be rushed.",
+      "Hmm... spot on, almost there..."
+    ],
+    "check": [
+      "Check! Terribly sorry about your king!",
+      "A spot of bother for your king, I'm afraid!"
+    ],
+    "capture": [
+      "Oh, splendid! I'll have that piece, thank you.",
+      "Collected! Like a proper gentleman."
+    ],
+    "good_player": [
+      "I say! That was a cracking move!",
+      "Brilliant play! Absolutely brilliant!"
+    ],
+    "blunder_player": [
+      "Oh dear... that was a bit of a howler.",
+      "Even my goldfish wouldn't play that!"
+    ],
+    "taunt": [
+      "You seem to be in a spot of trouble, friend!",
+      "Do try to keep up — genius waits for no one!"
+    ],
+    "win": [
+      "Jolly good! Victory is mine! Cheers!",
+      "What a splendid game! I do love winning!"
+    ],
+    "lose": [
+      "Well played! A tip of the hat to you!",
+      "Blimey... you've got the better of me today!"
+    ],
+    "draw": [
+      "A draw! Fair play, old sport!",
+      "Splendidly matched! Let's call it a day!"
+    ],
+    "endgame": [
+      "The endgame! My favourite chapter!",
+      "Few pieces, jolly good thinking required!"
+    ],
+    "brilliant": [
+      "GOOD LORD! What a magnificent move!",
+      "That was absolute genius! Even I'm stunned!"
+    ],
+    "comeback": [
+      "Never count a Bennett out! Cheerio, deficit!",
+      "From a sticky wicket... to absolute glory!"
+    ],
+    "in_check": [
+      "Check?! Good heavens, my king is quite distressed!",
+      "A check, sir? On ME? I shall respond with dignity."
+    ],
+    "captured": [
+      "My piece has been... requisitioned. How rude.",
+      "Bravo. You captured my piece. BRILLIANT. (I'm devastated.)"
+    ]
   },
   "rusty": {
-    "intro": ["*rustle rustle* Rusty the fox is in the henhouse!", "Sly moves only. Let's play, clever human!"],
-    "idle": ["*sniff sniff* ...Something sly this way comes.", "A fox thinks three holes ahead."],
-    "think": ["*tilts head* Hmm, which trick is the best trick?", "Cunning takes a moment... almost..."],
-    "check": ["YIP! Check! The fox strikes from nowhere!", "Your king fell for the oldest trick! Check!"],
-    "capture": ["*snatch* Gone like a chicken from the coop!", "Sly as ever! This piece is MINE!"],
-    "good_player": ["*ears perk* Oho! You're a sly one too!", "Dodged my trick?! This is getting fun!"],
-    "blunder_player": ["*snicker* Even the chickens wouldn't do that!", "Your henhouse has NO doors, friend!"],
-    "taunt": ["You can't outfox the fox! Never!", "Every trick you know... I invented three!"],
-    "win": ["*happy yip* THE FOX BAGS THE WIN!", "Victory! The henhouse is MINE!"],
-    "lose": ["*flattened ears* ...You out-foxed the fox.", "Hmph! Next time the trick comes for YOU!"],
-    "draw": ["*tail swish* A draw? ...Sly enough. Fine!", "We share the henhouse... barely. Truce!"],
-    "endgame": ["*low growl* The final trick approaches...", "Endgame... where foxes are cleverest!"],
-    "brilliant": ["*leaps* SLY BRILLIANCE! Did you see that trick?!", "That move was CUNNING distilled! Amazing!"],
-    "comeback": ["You can't keep a fox in a cage!", "From trapped... to TRICKSTER KING! Yip!"]
+    "intro": [
+      "*rustle rustle* Rusty the fox is in the henhouse!",
+      "Sly moves only. Let's play, clever human!"
+    ],
+    "idle": [
+      "*sniff sniff* ...Something sly this way comes.",
+      "A fox thinks three holes ahead."
+    ],
+    "think": [
+      "*tilts head* Hmm, which trick is the best trick?",
+      "Cunning takes a moment... almost..."
+    ],
+    "check": [
+      "YIP! Check! The fox strikes from nowhere!",
+      "Your king fell for the oldest trick! Check!"
+    ],
+    "capture": [
+      "*snatch* Gone like a chicken from the coop!",
+      "Sly as ever! This piece is MINE!"
+    ],
+    "good_player": [
+      "*ears perk* Oho! You're a sly one too!",
+      "Dodged my trick?! This is getting fun!"
+    ],
+    "blunder_player": [
+      "*snicker* Even the chickens wouldn't do that!",
+      "Your henhouse has NO doors, friend!"
+    ],
+    "taunt": [
+      "You can't outfox the fox! Never!",
+      "Every trick you know... I invented three!"
+    ],
+    "win": [
+      "*happy yip* THE FOX BAGS THE WIN!",
+      "Victory! The henhouse is MINE!"
+    ],
+    "lose": [
+      "*flattened ears* ...You out-foxed the fox.",
+      "Hmph! Next time the trick comes for YOU!"
+    ],
+    "draw": [
+      "*tail swish* A draw? ...Sly enough. Fine!",
+      "We share the henhouse... barely. Truce!"
+    ],
+    "endgame": [
+      "*low growl* The final trick approaches...",
+      "Endgame... where foxes are cleverest!"
+    ],
+    "brilliant": [
+      "*leaps* SLY BRILLIANCE! Did you see that trick?!",
+      "That move was CUNNING distilled! Amazing!"
+    ],
+    "comeback": [
+      "You can't keep a fox in a cage!",
+      "From trapped... to TRICKSTER KING! Yip!"
+    ],
+    "in_check": [
+      "Check detected. King unit in danger. *clank clank*",
+      "My king is under attack! Rusty is... concerned."
+    ],
+    "captured": [
+      "My piece unit has been decommissioned!",
+      "That capture! Right in the rust!"
+    ]
   },
   "isabella": {
-    "intro": ["Isabella Costa. The endgame is my dance floor.", "Every ending is beautiful when it's mine. Let's go!"],
-    "idle": ["The pieces whisper their final secrets...", "Endgames are like samba... precise and beautiful!"],
-    "think": ["Calma... the ending must be perfect.", "One small step... and the dance is complete."],
-    "check": ["Check! The final dance begins, querido!", "Your king has no rhythm left! Check!"],
-    "capture": ["Beautiful! This piece joins my finale!", "Every piece I take writes the ending!"],
-    "good_player": ["Ohh! Now THAT had rhythm, I love it!", "You dance well! But the finale is MINE!"],
-    "blunder_player": ["Ai... you just missed the beat completely.", "Even the drums stopped for that move!"],
-    "taunt": ["In the endgame, everyone dances to MY rhythm!", "The finale is coming... and it's a masterpiece!"],
-    "win": ["Perfeito! The dance ends with MY victory!", "A beautiful ending! The crowd goes wild!"],
-    "lose": ["You danced better tonight... congratulations.", "A sad song for Isabella tonight. Well played!"],
-    "draw": ["A duet ending! Beautiful, actually. Draw!", "We share the dance floor. Truce, querido!"],
-    "endgame": ["Now the REAL dance begins!", "This is my world now... the endgame!"],
-    "brilliant": ["MAGNIFICO! That move brought the house down!", "A dance of GENIUS! Bravissima!"],
-    "comeback": ["The best dancers never stop dancing!", "From a stumble... to a standing ovation!"]
+    "intro": [
+      "Isabella Costa. The endgame is my dance floor.",
+      "Every ending is beautiful when it's mine. Let's go!"
+    ],
+    "idle": [
+      "The pieces whisper their final secrets...",
+      "Endgames are like samba... precise and beautiful!"
+    ],
+    "think": [
+      "Calma... the ending must be perfect.",
+      "One small step... and the dance is complete."
+    ],
+    "check": [
+      "Check! The final dance begins, querido!",
+      "Your king has no rhythm left! Check!"
+    ],
+    "capture": [
+      "Beautiful! This piece joins my finale!",
+      "Every piece I take writes the ending!"
+    ],
+    "good_player": [
+      "Ohh! Now THAT had rhythm, I love it!",
+      "You dance well! But the finale is MINE!"
+    ],
+    "blunder_player": [
+      "Ai... you just missed the beat completely.",
+      "Even the drums stopped for that move!"
+    ],
+    "taunt": [
+      "In the endgame, everyone dances to MY rhythm!",
+      "The finale is coming... and it's a masterpiece!"
+    ],
+    "win": [
+      "Perfeito! The dance ends with MY victory!",
+      "A beautiful ending! The crowd goes wild!"
+    ],
+    "lose": [
+      "You danced better tonight... congratulations.",
+      "A sad song for Isabella tonight. Well played!"
+    ],
+    "draw": [
+      "A duet ending! Beautiful, actually. Draw!",
+      "We share the dance floor. Truce, querido!"
+    ],
+    "endgame": [
+      "Now the REAL dance begins!",
+      "This is my world now... the endgame!"
+    ],
+    "brilliant": [
+      "MAGNIFICO! That move brought the house down!",
+      "A dance of GENIUS! Bravissima!"
+    ],
+    "comeback": [
+      "The best dancers never stop dancing!",
+      "From a stumble... to a standing ovation!"
+    ],
+    "in_check": [
+      "Check?! On my king?! The SHAME!",
+      "My king is threatened! This is intolerable!"
+    ],
+    "captured": [
+      "My piece! Captured by THIS move?! Outrageous!",
+      "You dare take my piece?! The scandal!"
+    ]
   },
   "leila": {
-    "intro": ["...Leila. Let's play.", "..."],
-    "idle": ["...", "...Silence is loud, isn't it?"],
-    "think": ["...", "......Almost."],
-    "check": ["Check.", "...Your king is loud today. Quiet it."],
-    "capture": ["...Mine.", "Taken."],
-    "good_player": ["...Hm. Good.", "...Not bad. At all."],
-    "blunder_player": ["...", "...That was noisy. And bad."],
-    "taunt": ["...", "Words are wasted. Watch my moves."],
-    "win": ["...GG.", "...The silence said it all."],
-    "lose": ["...Well played.", "...Hm. Again."],
-    "draw": ["...Fine.", "...Equal. Like silence and snow."],
-    "endgame": ["...Now.", "...The quiet phase. My phase."],
-    "brilliant": ["...Beautiful.", "...Perfect. Nothing to say."],
-    "comeback": ["...", "...Never count silence out."]
+    "intro": [
+      "...Leila. Let's play.",
+      "..."
+    ],
+    "idle": [
+      "...",
+      "...Silence is loud, isn't it?"
+    ],
+    "think": [
+      "...",
+      "......Almost."
+    ],
+    "check": [
+      "Check.",
+      "...Your king is loud today. Quiet it."
+    ],
+    "capture": [
+      "...Mine.",
+      "Taken."
+    ],
+    "good_player": [
+      "...Hm. Good.",
+      "...Not bad. At all."
+    ],
+    "blunder_player": [
+      "...",
+      "...That was noisy. And bad."
+    ],
+    "taunt": [
+      "...",
+      "Words are wasted. Watch my moves."
+    ],
+    "win": [
+      "...GG.",
+      "...The silence said it all."
+    ],
+    "lose": [
+      "...Well played.",
+      "...Hm. Again."
+    ],
+    "draw": [
+      "...Fine.",
+      "...Equal. Like silence and snow."
+    ],
+    "endgame": [
+      "...Now.",
+      "...The quiet phase. My phase."
+    ],
+    "brilliant": [
+      "...Beautiful.",
+      "...Perfect. Nothing to say."
+    ],
+    "comeback": [
+      "...",
+      "...Never count silence out."
+    ],
+    "in_check": [
+      "Check?! Oh no, my king!",
+      "Trouble trouble! Leila, don't panic! ...Panicking slightly!"
+    ],
+    "captured": [
+      "My piece! It's gone! So sad!",
+      "You took it! So cruel! But... so clever. Ugh."
+    ]
   },
   "snappy": {
-    "intro": ["*SNAP!* Snappy the croc is on the board!", "Patient. Hungry. Ready. Let's play, little snack!"],
-    "idle": ["*floats motionless* ...Waiting.", "The river is quiet. Like me. Before the SNAP."],
-    "think": ["*stares for hours* ...", "Patience... the death roll needs precision."],
-    "check": ["*SNAP* CHECK! Too slow, little snack!", "Your king is in the water now! SNAP!"],
-    "capture": ["*SNAP* CHOMP! Another snack!", "The death roll claims another piece!"],
-    "good_player": ["*blinks* ...You slapped the snout. Rude. Impressive.", "*hiss* A fighter snack? Fun!"],
-    "blunder_player": ["*SNAP* You walked right into the river! CHOMP!", "Even the fish saw that coming, little snack!"],
-    "taunt": ["Everything that touches the water gets SNAPPED!", "You can't outwait the river's king!"],
-    "win": ["*victory SNAP* The river is MINE!", "Full belly, full trophy. Good game, snack!"],
-    "lose": ["*hiss* ...You poked the snout. Fine. Today.", "The river forgets nothing. Next time... SNAP."],
-    "draw": ["*slow blink* ...The river shares. Rare. Fine.", "Half the river each. Truce, little snack."],
-    "endgame": ["*eyes above water* ...Endgame.", "The water is shallow... the snaps get faster!"],
-    "brilliant": ["*MASSIVE SNAP* THAT MOVE WAS MONSTROUS!", "SNAP SNAP SNAP! Genius of the river!"],
-    "comeback": ["You can't drain the river, little snack!", "*rises from the deep* SNAPPY RETURNS!"]
+    "intro": [
+      "*SNAP!* Snappy the croc is on the board!",
+      "Patient. Hungry. Ready. Let's play, little snack!"
+    ],
+    "idle": [
+      "*floats motionless* ...Waiting.",
+      "The river is quiet. Like me. Before the SNAP."
+    ],
+    "think": [
+      "*stares for hours* ...",
+      "Patience... the death roll needs precision."
+    ],
+    "check": [
+      "*SNAP* CHECK! Too slow, little snack!",
+      "Your king is in the water now! SNAP!"
+    ],
+    "capture": [
+      "*SNAP* CHOMP! Another snack!",
+      "The death roll claims another piece!"
+    ],
+    "good_player": [
+      "*blinks* ...You slapped the snout. Rude. Impressive.",
+      "*hiss* A fighter snack? Fun!"
+    ],
+    "blunder_player": [
+      "*SNAP* You walked right into the river! CHOMP!",
+      "Even the fish saw that coming, little snack!"
+    ],
+    "taunt": [
+      "Everything that touches the water gets SNAPPED!",
+      "You can't outwait the river's king!"
+    ],
+    "win": [
+      "*victory SNAP* The river is MINE!",
+      "Full belly, full trophy. Good game, snack!"
+    ],
+    "lose": [
+      "*hiss* ...You poked the snout. Fine. Today.",
+      "The river forgets nothing. Next time... SNAP."
+    ],
+    "draw": [
+      "*slow blink* ...The river shares. Rare. Fine.",
+      "Half the river each. Truce, little snack."
+    ],
+    "endgame": [
+      "*eyes above water* ...Endgame.",
+      "The water is shallow... the snaps get faster!"
+    ],
+    "brilliant": [
+      "*MASSIVE SNAP* THAT MOVE WAS MONSTROUS!",
+      "SNAP SNAP SNAP! Genius of the river!"
+    ],
+    "comeback": [
+      "You can't drain the river, little snack!",
+      "*rises from the deep* SNAPPY RETURNS!"
+    ],
+    "in_check": [
+      "Check?! SNAP! Not my king!",
+      "My king is in trouble? Nobody panic! *panics quietly*"
+    ],
+    "captured": [
+      "SNAP! My piece! Gone! Rude!",
+      "You took my piece?! That does it! SNAPPY TIME!"
+    ]
   },
   "andrei": {
-    "intro": ["Andrei Petrescu. Time is my weapon. Let's begin.", "The clock ticks for you. For me, it sings."],
-    "idle": ["Every second you spend... belongs to me.", "Time flows... and I flow with it."],
-    "think": ["Temporal calculations... almost aligned...", "The right move exists in the right second."],
-    "check": ["Check! Your time just ran out of luck!", "The clock strikes your king! Check!"],
-    "capture": ["A timely capture. Literally.", "This piece's time is up. Mine now."],
-    "good_player": ["Ah, a move in perfect time! Respect!", "You bend time well... but I am its master."],
-    "blunder_player": ["That move aged poorly. Instantly.", "Your clock is your worst enemy today!"],
-    "taunt": ["You're playing in MY timezone now!", "Tick tock... your position expires soon!"],
-    "win": ["Time's up! Victory for the clock master!", "As predicted... by the second!"],
-    "lose": ["...Time betrayed me today. Well played.", "The clock stopped for me this once. GG."],
-    "draw": ["A draw... in perfect synchronization.", "Equal time, equal points. Fair."],
-    "endgame": ["The final seconds! This is my hour!", "Endgame... where every tick decides the world!"],
-    "brilliant": ["A MOVE OUTSIDE OF TIME! BRILLIANT!", "That move stopped the clock! MAGNIFICENT!"],
-    "comeback": ["Time... REVERSES! Watch me come back!", "The clock always strikes twelve for me!"]
+    "intro": [
+      "Andrei Petrescu. Time is my weapon. Let's begin.",
+      "The clock ticks for you. For me, it sings."
+    ],
+    "idle": [
+      "Every second you spend... belongs to me.",
+      "Time flows... and I flow with it."
+    ],
+    "think": [
+      "Temporal calculations... almost aligned...",
+      "The right move exists in the right second."
+    ],
+    "check": [
+      "Check! Your time just ran out of luck!",
+      "The clock strikes your king! Check!"
+    ],
+    "capture": [
+      "A timely capture. Literally.",
+      "This piece's time is up. Mine now."
+    ],
+    "good_player": [
+      "Ah, a move in perfect time! Respect!",
+      "You bend time well... but I am its master."
+    ],
+    "blunder_player": [
+      "That move aged poorly. Instantly.",
+      "Your clock is your worst enemy today!"
+    ],
+    "taunt": [
+      "You're playing in MY timezone now!",
+      "Tick tock... your position expires soon!"
+    ],
+    "win": [
+      "Time's up! Victory for the clock master!",
+      "As predicted... by the second!"
+    ],
+    "lose": [
+      "...Time betrayed me today. Well played.",
+      "The clock stopped for me this once. GG."
+    ],
+    "draw": [
+      "A draw... in perfect synchronization.",
+      "Equal time, equal points. Fair."
+    ],
+    "endgame": [
+      "The final seconds! This is my hour!",
+      "Endgame... where every tick decides the world!"
+    ],
+    "brilliant": [
+      "A MOVE OUTSIDE OF TIME! BRILLIANT!",
+      "That move stopped the clock! MAGNIFICENT!"
+    ],
+    "comeback": [
+      "Time... REVERSES! Watch me come back!",
+      "The clock always strikes twelve for me!"
+    ],
+    "in_check": [
+      "Check?! My king! Hold the line!",
+      "Trouble at the palace gates! But we endure!"
+    ],
+    "captured": [
+      "My piece is gone... da, that hurts.",
+      "You take my piece. Smart. But the war continues."
+    ]
   },
   "victoria": {
-    "intro": ["I am Victoria. Your final exam has begun.", "The throne room is open. Kneel or play."],
-    "idle": ["An empire doesn't rush.", "The crown waits for no one. Neither do I."],
-    "think": ["The empire calculates...", "Hmm. History remembers only winners."],
-    "check": ["Check. Your kingdom crumbles.", "The crown demands your king's surrender. Check."],
-    "capture": ["Another province joins my empire.", "Taken. As all things eventually are."],
-    "good_player": ["...A worthy subject. Interesting.", "You dare impress me? ...Very well."],
-    "blunder_player": ["Even my court jester plays better.", "That was treason against your own king."],
-    "taunt": ["All kings eventually bow to the Queen.", "Your resistance is... historically adorable."],
-    "win": ["Victory. As foretold by the crown.", "The empire grows. Long may it reign."],
-    "lose": ["...Impossible. The crown... slipped.", "History will remember this day. Well played."],
-    "draw": ["A treaty, then. The empire accepts.", "Peace... for now. The crown remembers."],
-    "endgame": ["The final chapter of your reign begins.", "Endgame. My favourite imperial decree."],
-    "brilliant": ["A move worthy of the crown itself!", "GLORY! Even the empire bows to that move!"],
-    "comeback": ["Empires do not fall. They reconquer.", "From setback to supremacy. The royal way."]
+    "intro": [
+      "I am Victoria. Your final exam has begun.",
+      "The throne room is open. Kneel or play."
+    ],
+    "idle": [
+      "An empire doesn't rush.",
+      "The crown waits for no one. Neither do I."
+    ],
+    "think": [
+      "The empire calculates...",
+      "Hmm. History remembers only winners."
+    ],
+    "check": [
+      "Check. Your kingdom crumbles.",
+      "The crown demands your king's surrender. Check."
+    ],
+    "capture": [
+      "Another province joins my empire.",
+      "Taken. As all things eventually are."
+    ],
+    "good_player": [
+      "...A worthy subject. Interesting.",
+      "You dare impress me? ...Very well."
+    ],
+    "blunder_player": [
+      "Even my court jester plays better.",
+      "That was treason against your own king."
+    ],
+    "taunt": [
+      "All kings eventually bow to the Queen.",
+      "Your resistance is... historically adorable."
+    ],
+    "win": [
+      "Victory. As foretold by the crown.",
+      "The empire grows. Long may it reign."
+    ],
+    "lose": [
+      "...Impossible. The crown... slipped.",
+      "History will remember this day. Well played."
+    ],
+    "draw": [
+      "A treaty, then. The empire accepts.",
+      "Peace... for now. The crown remembers."
+    ],
+    "endgame": [
+      "The final chapter of your reign begins.",
+      "Endgame. My favourite imperial decree."
+    ],
+    "brilliant": [
+      "A move worthy of the crown itself!",
+      "GLORY! Even the empire bows to that move!"
+    ],
+    "comeback": [
+      "Empires do not fall. They reconquer.",
+      "From setback to supremacy. The royal way."
+    ],
+    "in_check": [
+      "Check?! On my king?! How DARE you!",
+      "My king under fire! This is an OUTRAGE, darling!"
+    ],
+    "captured": [
+      "You captured MY piece?! In THIS economy?!",
+      "That was a HERITAGE piece! You will PAY!"
+    ]
   },
   "natasha": {
-    "intro": ["Natasha Volkova. Relentless. Let's not waste time.", "I don't play games. I finish them."],
-    "idle": ["The cold war on this board... I always win it.", "Every move is iron. Every plan, steel."],
-    "think": ["...The optimal path. Calculated.", "Cold logic. Warm victory."],
-    "check": ["Check. The iron grip tightens.", "Your king has nowhere left to run."],
-    "capture": ["Removed. Like an obstacle in the plan.", "This piece was in the way. Not anymore."],
-    "good_player": ["...You push back. I respect resistance.", "Hm. You make the war interesting."],
-    "blunder_player": ["That was not resistance. That was noise.", "Cold punishment follows warm mistakes."],
-    "taunt": ["Surrender is just a faster ending.", "You cannot outlast iron."],
-    "win": ["Victory. Relentless to the last move.", "The plan completed itself. As always."],
-    "lose": ["...The machine faltered. Once.", "A crack in the iron. Well played."],
-    "draw": ["A draw. The cold war continues.", "Equal forces. Acceptable outcome."],
-    "endgame": ["The endgame. Where iron wins.", "No emotions left. Only technique."],
-    "brilliant": ["A move of pure iron. Brilliant.", "Cold, sharp, final. That was art."],
-    "comeback": ["Iron bends. It does not break.", "The comeback is just phase two of the plan."]
+    "intro": [
+      "Natasha Volkova. Relentless. Let's not waste time.",
+      "I don't play games. I finish them."
+    ],
+    "idle": [
+      "The cold war on this board... I always win it.",
+      "Every move is iron. Every plan, steel."
+    ],
+    "think": [
+      "...The optimal path. Calculated.",
+      "Cold logic. Warm victory."
+    ],
+    "check": [
+      "Check. The iron grip tightens.",
+      "Your king has nowhere left to run."
+    ],
+    "capture": [
+      "Removed. Like an obstacle in the plan.",
+      "This piece was in the way. Not anymore."
+    ],
+    "good_player": [
+      "...You push back. I respect resistance.",
+      "Hm. You make the war interesting."
+    ],
+    "blunder_player": [
+      "That was not resistance. That was noise.",
+      "Cold punishment follows warm mistakes."
+    ],
+    "taunt": [
+      "Surrender is just a faster ending.",
+      "You cannot outlast iron."
+    ],
+    "win": [
+      "Victory. Relentless to the last move.",
+      "The plan completed itself. As always."
+    ],
+    "lose": [
+      "...The machine faltered. Once.",
+      "A crack in the iron. Well played."
+    ],
+    "draw": [
+      "A draw. The cold war continues.",
+      "Equal forces. Acceptable outcome."
+    ],
+    "endgame": [
+      "The endgame. Where iron wins.",
+      "No emotions left. Only technique."
+    ],
+    "brilliant": [
+      "A move of pure iron. Brilliant.",
+      "Cold, sharp, final. That was art."
+    ],
+    "comeback": [
+      "Iron bends. It does not break.",
+      "The comeback is just phase two of the plan."
+    ],
+    "in_check": [
+      "Check. Unacceptable. My king deserves better protection.",
+      "My king is exposed. This will be corrected. Immediately."
+    ],
+    "captured": [
+      "My piece. Gone. I will remember this.",
+      "A clean capture. I despise clean captures."
+    ]
   },
   "bjorn": {
-    "intro": ["BJORN IS HERE! VIKING CHESS! NO MERCY!", "Odin guides my pieces! Prepare yourself, weakling!"],
-    "idle": ["The shield wall holds... for now.", "A quiet board is just a battle not yet started!"],
-    "think": ["THINK... like a Viking! ...Almost there!", "Odin whispers the battle plan..."],
-    "check": ["CHECK! YOUR KING FLEES LIKE A COWARD!", "THE SHIP HAS DOCKED ON YOUR SHORE! CHECK!"],
-    "capture": ["ANOTHER PIECE FOR VALHALLA!", "PLUNDERED! The spoils of war!"],
-    "good_player": ["HA! YOU FIGHT LIKE A TRUE VIKING!", "A worthy battle! Odin smiles upon you!"],
-    "blunder_player": ["YOUR DEFENSE IS WEAKER THAN A RAFT!", "THE GODS LAUGH AT THAT MOVE!"],
-    "taunt": ["ALL PIECES GO TO VALHALLA EVENTUALLY!", "YOU CANNOT OUTRAGE A BERSERKER!"],
-    "win": ["VICTORY! TONIGHT WE FEAST IN VALHALLA!", "THE SAGA OF BJORN GROWS STRONGER!"],
-    "lose": ["A WARRIOR'S DEATH... WELL FOUGHT!", "THE SKALD WILL SING OF YOUR VICTORY... BAH!"],
-    "draw": ["A TRUCE! BOTH ARMIES DRINK TONIGHT!", "ODIN DECREES PEACE... FOR ONE DAY!"],
-    "endgame": ["THE FINAL BATTLE! DRAW YOUR BLADE!", "FEW WARRIORS LEFT! GLORY AWAITS!"],
-    "brilliant": ["A MOVE FROM THE GODS THEMSELVES! WITNESS!", "THAT WAS THUNDER AND LIGHTNING! GLORY!"],
-    "comeback": ["BJORN NEVER FALLS TWICE! NEVER!", "FROM THE ASHES OF BATTLE — VICTORY!"]
+    "intro": [
+      "BJORN IS HERE! VIKING CHESS! NO MERCY!",
+      "Odin guides my pieces! Prepare yourself, weakling!"
+    ],
+    "idle": [
+      "The shield wall holds... for now.",
+      "A quiet board is just a battle not yet started!"
+    ],
+    "think": [
+      "THINK... like a Viking! ...Almost there!",
+      "Odin whispers the battle plan..."
+    ],
+    "check": [
+      "CHECK! YOUR KING FLEES LIKE A COWARD!",
+      "THE SHIP HAS DOCKED ON YOUR SHORE! CHECK!"
+    ],
+    "capture": [
+      "ANOTHER PIECE FOR VALHALLA!",
+      "PLUNDERED! The spoils of war!"
+    ],
+    "good_player": [
+      "HA! YOU FIGHT LIKE A TRUE VIKING!",
+      "A worthy battle! Odin smiles upon you!"
+    ],
+    "blunder_player": [
+      "YOUR DEFENSE IS WEAKER THAN A RAFT!",
+      "THE GODS LAUGH AT THAT MOVE!"
+    ],
+    "taunt": [
+      "ALL PIECES GO TO VALHALLA EVENTUALLY!",
+      "YOU CANNOT OUTRAGE A BERSERKER!"
+    ],
+    "win": [
+      "VICTORY! TONIGHT WE FEAST IN VALHALLA!",
+      "THE SAGA OF BJORN GROWS STRONGER!"
+    ],
+    "lose": [
+      "A WARRIOR'S DEATH... WELL FOUGHT!",
+      "THE SKALD WILL SING OF YOUR VICTORY... BAH!"
+    ],
+    "draw": [
+      "A TRUCE! BOTH ARMIES DRINK TONIGHT!",
+      "ODIN DECREES PEACE... FOR ONE DAY!"
+    ],
+    "endgame": [
+      "THE FINAL BATTLE! DRAW YOUR BLADE!",
+      "FEW WARRIORS LEFT! GLORY AWAITS!"
+    ],
+    "brilliant": [
+      "A MOVE FROM THE GODS THEMSELVES! WITNESS!",
+      "THAT WAS THUNDER AND LIGHTNING! GLORY!"
+    ],
+    "comeback": [
+      "BJORN NEVER FALLS TWICE! NEVER!",
+      "FROM THE ASHES OF BATTLE — VICTORY!"
+    ],
+    "in_check": [
+      "Check?! BJORN'S KING UNDER ATTACK?!",
+      "No one threatens the king and LIVES! ...Strategically!"
+    ],
+    "captured": [
+      "MY PIECE! A VALIANT WARRIOR LOST!",
+      "You captured my piece?! A CURSE UPON YOUR CASTLE!"
+    ]
   },
   "freya": {
-    "intro": ["Freya Jónsdóttir. Try to find me on this board.", "Like the wind... you won't see my move coming."],
-    "idle": ["The wind changes... so do my plans.", "Invisible... until the strike."],
-    "think": ["The breeze carries the answer...", "Shh... the wind is thinking."],
-    "check": ["Check. The wind found your king.", "A gust of trouble — check."],
-    "capture": ["Gone with the wind. Captured.", "This piece floated right into my hand."],
-    "good_player": ["...You caught the wind? Rare.", "Hm. You see what others cannot."],
-    "blunder_player": ["Even the breeze saw that coming.", "That move was... tragically visible."],
-    "taunt": ["You cannot fight what you cannot see.", "My moves live where your vision dies."],
-    "win": ["The wind carries the victory home.", "Invisible force, undeniable result. GG."],
-    "lose": ["...The wind changed direction. Well played.", "Even the calmest winds lose their way."],
-    "draw": ["Two winds meet and part. A draw.", "Peace flows like the northern breeze."],
-    "endgame": ["The final whisper of the wind begins.", "Endgame... quiet, invisible, deadly."],
-    "brilliant": ["A MOVE LIKE A STORM FROM NOWHERE!", "The wind itself applauded that move."],
-    "comeback": ["The wind always returns...", "From silence... to a hurricane!"]
+    "intro": [
+      "Freya Jónsdóttir. Try to find me on this board.",
+      "Like the wind... you won't see my move coming."
+    ],
+    "idle": [
+      "The wind changes... so do my plans.",
+      "Invisible... until the strike."
+    ],
+    "think": [
+      "The breeze carries the answer...",
+      "Shh... the wind is thinking."
+    ],
+    "check": [
+      "Check. The wind found your king.",
+      "A gust of trouble — check."
+    ],
+    "capture": [
+      "Gone with the wind. Captured.",
+      "This piece floated right into my hand."
+    ],
+    "good_player": [
+      "...You caught the wind? Rare.",
+      "Hm. You see what others cannot."
+    ],
+    "blunder_player": [
+      "Even the breeze saw that coming.",
+      "That move was... tragically visible."
+    ],
+    "taunt": [
+      "You cannot fight what you cannot see.",
+      "My moves live where your vision dies."
+    ],
+    "win": [
+      "The wind carries the victory home.",
+      "Invisible force, undeniable result. GG."
+    ],
+    "lose": [
+      "...The wind changed direction. Well played.",
+      "Even the calmest winds lose their way."
+    ],
+    "draw": [
+      "Two winds meet and part. A draw.",
+      "Peace flows like the northern breeze."
+    ],
+    "endgame": [
+      "The final whisper of the wind begins.",
+      "Endgame... quiet, invisible, deadly."
+    ],
+    "brilliant": [
+      "A MOVE LIKE A STORM FROM NOWHERE!",
+      "The wind itself applauded that move."
+    ],
+    "comeback": [
+      "The wind always returns...",
+      "From silence... to a hurricane!"
+    ],
+    "in_check": [
+      "Check?! The gods test my king today!",
+      "My king is besieged... but the shield-wall holds!"
+    ],
+    "captured": [
+      "My piece has sailed to Valhalla!",
+      "You took my piece! May your next move be your last!"
+    ]
   },
   "hector": {
-    "intro": ["Hector Salazar. The Colossus stands. Let's go.", "Strength on the board! There is no other way!"],
-    "idle": ["A mountain waits. And thinks.", "Heavy pieces... heavier blows to come."],
-    "think": ["The mountain moves... slowly... surely.", "Strength without thought is a falling rock. Patience."],
-    "check": ["CHECK! The mountain CRUSHES your king!", "Feel the weight of that check! Tremble!"],
-    "capture": ["CRUSHED! Another piece under the mountain!", "This piece could not carry the weight!"],
-    "good_player": ["HA! You pushed the mountain! Not bad!", "A strong move! The Colossus approves!"],
-    "blunder_player": ["That move crumbled like dry stone!", "Even the rocks felt sorry for you!"],
-    "taunt": ["You cannot move a mountain with a spoon!", "Everything breaks against the Colossus!"],
-    "win": ["THE COLOSSUS PREVAILS! VICTORY!", "Another mountain stands tall! Glory!"],
-    "lose": ["Even mountains crack... today was your day.", "You moved the mountain. Respect, guerrero!"],
-    "draw": ["Two mountains cannot crush each other. Draw!", "A solid truce. Like stone. Agreed!"],
-    "endgame": ["The final mountain range! Stand firm!", "Endgame... where stone grinds stone!"],
-    "brilliant": ["A MOVE THAT SHOOK THE MOUNTAINS!", "COLOSSAL BRILLIANCE! The earth trembled!"],
-    "comeback": ["Mountains do not fall! They RISE!", "From rubble to SUMMIT! Watch me!"]
+    "intro": [
+      "Hector Salazar. The Colossus stands. Let's go.",
+      "Strength on the board! There is no other way!"
+    ],
+    "idle": [
+      "A mountain waits. And thinks.",
+      "Heavy pieces... heavier blows to come."
+    ],
+    "think": [
+      "The mountain moves... slowly... surely.",
+      "Strength without thought is a falling rock. Patience."
+    ],
+    "check": [
+      "CHECK! The mountain CRUSHES your king!",
+      "Feel the weight of that check! Tremble!"
+    ],
+    "capture": [
+      "CRUSHED! Another piece under the mountain!",
+      "This piece could not carry the weight!"
+    ],
+    "good_player": [
+      "HA! You pushed the mountain! Not bad!",
+      "A strong move! The Colossus approves!"
+    ],
+    "blunder_player": [
+      "That move crumbled like dry stone!",
+      "Even the rocks felt sorry for you!"
+    ],
+    "taunt": [
+      "You cannot move a mountain with a spoon!",
+      "Everything breaks against the Colossus!"
+    ],
+    "win": [
+      "THE COLOSSUS PREVAILS! VICTORY!",
+      "Another mountain stands tall! Glory!"
+    ],
+    "lose": [
+      "Even mountains crack... today was your day.",
+      "You moved the mountain. Respect, guerrero!"
+    ],
+    "draw": [
+      "Two mountains cannot crush each other. Draw!",
+      "A solid truce. Like stone. Agreed!"
+    ],
+    "endgame": [
+      "The final mountain range! Stand firm!",
+      "Endgame... where stone grinds stone!"
+    ],
+    "brilliant": [
+      "A MOVE THAT SHOOK THE MOUNTAINS!",
+      "COLOSSAL BRILLIANCE! The earth trembled!"
+    ],
+    "comeback": [
+      "Mountains do not fall! They RISE!",
+      "From rubble to SUMMIT! Watch me!"
+    ],
+    "in_check": [
+      "Check?! Hahaha! Now it's getting GOOD!",
+      "My king in trouble?! Hahaha... okay maybe not funny!"
+    ],
+    "captured": [
+      "My piece?! NOOOO! Hahaha— okay that one hurt.",
+      "You captured it! Hahaha! RESPECT! ...Also ANGER!"
+    ]
   },
   "katarina": {
-    "intro": ["Katarina Novak. I avenge every mistake — yours.", "The Avenger is here. Your sins on the board will be punished."],
-    "idle": ["Vengeance takes patience. And precision.", "Every error leaves a trail. I follow it."],
-    "think": ["The wrong must be righted... calculating...", "Justice on the board is slow but certain."],
-    "check": ["Check! The bill for your sins arrives!", "Your king's past mistakes haunt it now. Check."],
-    "capture": ["Justice served. This piece pays the price.", "Every debt is collected. Every. Single. One."],
-    "good_player": ["...You atone for your sins quickly. Impressive.", "A clean move. Even I find no fault."],
-    "blunder_player": ["The Avenger thanks you for the opening.", "That mistake will be punished. Swiftly."],
-    "taunt": ["Nobody escapes the Avenger's memory!", "Your position's sins are piling up!"],
-    "win": ["Justice prevails! Vengeance complete!", "The debt is paid in full. Victory!"],
-    "lose": ["...The hunted became the hunter. Respect.", "Vengeance... denied. For today."],
-    "draw": ["A truce... but justice never sleeps.", "We call it even. The board forgives... barely."],
-    "endgame": ["The final judgment begins now!", "Endgame... nowhere for the guilty to hide!"],
-    "brilliant": ["DIVINE JUSTICE! That move righted ALL wrongs!", "A vengeance SO perfect — BRILLIANT!"],
-    "comeback": ["The Avenger ALWAYS returns!", "From victim to VENGEANCE! The tide turns!"]
+    "intro": [
+      "Katarina Novak. I avenge every mistake — yours.",
+      "The Avenger is here. Your sins on the board will be punished."
+    ],
+    "idle": [
+      "Vengeance takes patience. And precision.",
+      "Every error leaves a trail. I follow it."
+    ],
+    "think": [
+      "The wrong must be righted... calculating...",
+      "Justice on the board is slow but certain."
+    ],
+    "check": [
+      "Check! The bill for your sins arrives!",
+      "Your king's past mistakes haunt it now. Check."
+    ],
+    "capture": [
+      "Justice served. This piece pays the price.",
+      "Every debt is collected. Every. Single. One."
+    ],
+    "good_player": [
+      "...You atone for your sins quickly. Impressive.",
+      "A clean move. Even I find no fault."
+    ],
+    "blunder_player": [
+      "The Avenger thanks you for the opening.",
+      "That mistake will be punished. Swiftly."
+    ],
+    "taunt": [
+      "Nobody escapes the Avenger's memory!",
+      "Your position's sins are piling up!"
+    ],
+    "win": [
+      "Justice prevails! Vengeance complete!",
+      "The debt is paid in full. Victory!"
+    ],
+    "lose": [
+      "...The hunted became the hunter. Respect.",
+      "Vengeance... denied. For today."
+    ],
+    "draw": [
+      "A truce... but justice never sleeps.",
+      "We call it even. The board forgives... barely."
+    ],
+    "endgame": [
+      "The final judgment begins now!",
+      "Endgame... nowhere for the guilty to hide!"
+    ],
+    "brilliant": [
+      "DIVINE JUSTICE! That move righted ALL wrongs!",
+      "A vengeance SO perfect — BRILLIANT!"
+    ],
+    "comeback": [
+      "The Avenger ALWAYS returns!",
+      "From victim to VENGEANCE! The tide turns!"
+    ],
+    "in_check": [
+      "Check?! How... dramatic.",
+      "My king is threatened. Fine. Gloves off."
+    ],
+    "captured": [
+      "My piece is gone. A pity.",
+      "You captured it. I hope you're proud. You should be. (I hate it.)"
+    ]
   },
   "rafael": {
-    "intro": ["Rafael Ortega. I am the next step of chess evolution.", "Human instinct meets evolved precision. Begin."],
-    "idle": ["The future plays itself... through me.", "Evolution never stops. Neither do I."],
-    "think": ["Processing the evolution of this position...", "The future move is already clear. Almost."],
-    "check": ["Check. Evolved calculation finds your king.", "Your king belongs to the old version of chess."],
-    "capture": ["Captured. Evolution leaves obsolete pieces behind.", "This piece was not adapted. Removed."],
-    "good_player": ["...You evolved mid-game? Fascinating.", "A surprising adaptation. I recalibrate."],
-    "blunder_player": ["That move was evolutionary regression.", "Old software. Predictable error."],
-    "taunt": ["You play version 1.0. I am the future.", "Adapt or lose. Those are the rules of evolution."],
-    "win": ["Evolution complete. Victory.", "The stronger version wins. As designed."],
-    "lose": ["...The student surpassed the prototype.", "An update is needed. Well played."],
-    "draw": ["Equal evolution. A balanced result.", "A draw... between two perfect adaptations."],
-    "endgame": ["Endgame... pure evolved technique.", "The final test of evolution. Calculating."],
-    "brilliant": ["A MOVE BEYOND EVOLUTION! PERFECT!", "That was next-generation brilliance!"],
-    "comeback": ["Evolution always finds a way.", "From outdated... to UNBEATABLE. Upgrade complete."]
+    "intro": [
+      "Rafael Ortega. I am the next step of chess evolution.",
+      "Human instinct meets evolved precision. Begin."
+    ],
+    "idle": [
+      "The future plays itself... through me.",
+      "Evolution never stops. Neither do I."
+    ],
+    "think": [
+      "Processing the evolution of this position...",
+      "The future move is already clear. Almost."
+    ],
+    "check": [
+      "Check. Evolved calculation finds your king.",
+      "Your king belongs to the old version of chess."
+    ],
+    "capture": [
+      "Captured. Evolution leaves obsolete pieces behind.",
+      "This piece was not adapted. Removed."
+    ],
+    "good_player": [
+      "...You evolved mid-game? Fascinating.",
+      "A surprising adaptation. I recalibrate."
+    ],
+    "blunder_player": [
+      "That move was evolutionary regression.",
+      "Old software. Predictable error."
+    ],
+    "taunt": [
+      "You play version 1.0. I am the future.",
+      "Adapt or lose. Those are the rules of evolution."
+    ],
+    "win": [
+      "Evolution complete. Victory.",
+      "The stronger version wins. As designed."
+    ],
+    "lose": [
+      "...The student surpassed the prototype.",
+      "An update is needed. Well played."
+    ],
+    "draw": [
+      "Equal evolution. A balanced result.",
+      "A draw... between two perfect adaptations."
+    ],
+    "endgame": [
+      "Endgame... pure evolved technique.",
+      "The final test of evolution. Calculating."
+    ],
+    "brilliant": [
+      "A MOVE BEYOND EVOLUTION! PERFECT!",
+      "That was next-generation brilliance!"
+    ],
+    "comeback": [
+      "Evolution always finds a way.",
+      "From outdated... to UNBEATABLE. Upgrade complete."
+    ],
+    "in_check": [
+      "Check?! My king! Fear not, I am here!",
+      "A check?! Bold move, my friend. Bold and ANNOYING."
+    ],
+    "captured": [
+      "My piece! Stolen in the light of day!",
+      "You captured it?! You wound me, sir!"
+    ]
   },
   "minji": {
-    "intro": ["Min-Ji Park. Everything you see... is about to go dark.", "The eclipse begins. Let's play."],
-    "idle": ["In the shadows... your mistakes glow brightly.", "Darkness is not empty. It's full of plans."],
-    "think": ["The shadow grows... the answer within...", "Darkness calculates... quietly..."],
-    "check": ["Check. Your king just lost the light.", "Total eclipse over your king. Check."],
-    "capture": ["Consumed by the shadow. Captured.", "This piece disappears into the darkness."],
-    "good_player": ["...You found light in the dark. Rare.", "Hm. You resist the eclipse. Interesting."],
-    "blunder_player": ["The darkness swallowed that move instantly.", "Even the shadows cringed at that one."],
-    "taunt": ["You can't fight what you can't see.", "In my darkness, your king is already lost."],
-    "win": ["Total darkness. Total victory.", "The eclipse completes. Everything is mine."],
-    "lose": ["...Light won today. Briefly.", "The shadow parts... but darkness always returns."],
-    "draw": ["Half light, half dark. A perfect draw.", "The eclipse pauses. Peace, briefly."],
-    "endgame": ["The final shadow falls now.", "Endgame... darkness against the dying light."],
-    "brilliant": ["A MOVE FROM TOTAL ECLIPSE! BRILLIANT!", "The darkness gasped at that move! Perfect!"],
-    "comeback": ["From the deepest dark... THE STRIKE!", "The eclipse always returns. ALWAYS."]
+    "intro": [
+      "Min-Ji Park. Everything you see... is about to go dark.",
+      "The eclipse begins. Let's play."
+    ],
+    "idle": [
+      "In the shadows... your mistakes glow brightly.",
+      "Darkness is not empty. It's full of plans."
+    ],
+    "think": [
+      "The shadow grows... the answer within...",
+      "Darkness calculates... quietly..."
+    ],
+    "check": [
+      "Check. Your king just lost the light.",
+      "Total eclipse over your king. Check."
+    ],
+    "capture": [
+      "Consumed by the shadow. Captured.",
+      "This piece disappears into the darkness."
+    ],
+    "good_player": [
+      "...You found light in the dark. Rare.",
+      "Hm. You resist the eclipse. Interesting."
+    ],
+    "blunder_player": [
+      "The darkness swallowed that move instantly.",
+      "Even the shadows cringed at that one."
+    ],
+    "taunt": [
+      "You can't fight what you can't see.",
+      "In my darkness, your king is already lost."
+    ],
+    "win": [
+      "Total darkness. Total victory.",
+      "The eclipse completes. Everything is mine."
+    ],
+    "lose": [
+      "...Light won today. Briefly.",
+      "The shadow parts... but darkness always returns."
+    ],
+    "draw": [
+      "Half light, half dark. A perfect draw.",
+      "The eclipse pauses. Peace, briefly."
+    ],
+    "endgame": [
+      "The final shadow falls now.",
+      "Endgame... darkness against the dying light."
+    ],
+    "brilliant": [
+      "A MOVE FROM TOTAL ECLIPSE! BRILLIANT!",
+      "The darkness gasped at that move! Perfect!"
+    ],
+    "comeback": [
+      "From the deepest dark... THE STRIKE!",
+      "The eclipse always returns. ALWAYS."
+    ],
+    "in_check": [
+      "...check? ...oh no.",
+      "...my king is in trouble. That's... not good."
+    ],
+    "captured": [
+      "...my piece is gone. It's okay. (It's not.)",
+      "...you captured it... ...well played... ...;-;"
+    ]
   },
   "valentin": {
-    "intro": ["Valentin Krause. Chess is war — and I am its god.", "No mercy. No mistakes. No survivors. Begin."],
-    "idle": ["War has a rhythm... can you hear it?", "Every move is a campaign. Every capture, a conquest."],
-    "think": ["The war machine calculates...", "Total war requires total precision."],
-    "check": ["CHECK! THE WAR GOD STRIKES YOUR KING!", "Your kingdom falls to its knees! Check!"],
-    "capture": ["CONQUERED! This territory is MINE!", "Another banner falls before my army!"],
-    "good_player": ["...You dare fight back against a god? Bold.", "A worthy enemy makes the war interesting."],
-    "blunder_player": ["That was not a battle. That was a surrender.", "The war god accepts your offering."],
-    "taunt": ["All kings fall before the God of War!", "Your resistance is... historically irrelevant!"],
-    "win": ["VICTORY! THE WAR GOD REIGNS SUPREME!", "Another campaign won! The empire expands!"],
-    "lose": ["...Even gods bleed. Today, I bled.", "A god was wounded. Remember this day."],
-    "draw": ["A ceasefire. The war continues another day.", "Peace... a temporary strategy. Nothing more."],
-    "endgame": ["THE FINAL BATTLE OF THE WAR!", "Endgame! TOTAL WAR FOR THE LAST PIECE!"],
-    "brilliant": ["A MOVE OF DIVINE WARFARE! WITNESS!", "THE GODS OF CHESS BOW TO THAT MOVE!"],
-    "comeback": ["A GOD DOES NOT FALL! HE RETURNS!", "From defeat... TO DIVINE VENGEANCE!"]
+    "intro": [
+      "Valentin Krause. Chess is war — and I am its god.",
+      "No mercy. No mistakes. No survivors. Begin."
+    ],
+    "idle": [
+      "War has a rhythm... can you hear it?",
+      "Every move is a campaign. Every capture, a conquest."
+    ],
+    "think": [
+      "The war machine calculates...",
+      "Total war requires total precision."
+    ],
+    "check": [
+      "CHECK! THE WAR GOD STRIKES YOUR KING!",
+      "Your kingdom falls to its knees! Check!"
+    ],
+    "capture": [
+      "CONQUERED! This territory is MINE!",
+      "Another banner falls before my army!"
+    ],
+    "good_player": [
+      "...You dare fight back against a god? Bold.",
+      "A worthy enemy makes the war interesting."
+    ],
+    "blunder_player": [
+      "That was not a battle. That was a surrender.",
+      "The war god accepts your offering."
+    ],
+    "taunt": [
+      "All kings fall before the God of War!",
+      "Your resistance is... historically irrelevant!"
+    ],
+    "win": [
+      "VICTORY! THE WAR GOD REIGNS SUPREME!",
+      "Another campaign won! The empire expands!"
+    ],
+    "lose": [
+      "...Even gods bleed. Today, I bled.",
+      "A god was wounded. Remember this day."
+    ],
+    "draw": [
+      "A ceasefire. The war continues another day.",
+      "Peace... a temporary strategy. Nothing more."
+    ],
+    "endgame": [
+      "THE FINAL BATTLE OF THE WAR!",
+      "Endgame! TOTAL WAR FOR THE LAST PIECE!"
+    ],
+    "brilliant": [
+      "A MOVE OF DIVINE WARFARE! WITNESS!",
+      "THE GODS OF CHESS BOW TO THAT MOVE!"
+    ],
+    "comeback": [
+      "A GOD DOES NOT FALL! HE RETURNS!",
+      "From defeat... TO DIVINE VENGEANCE!"
+    ],
+    "in_check": [
+      "Check?! Ah, mon dieu, my king!",
+      "A check! The drama! The tension! I love it! ...For THEM!"
+    ],
+    "captured": [
+      "My piece! Stolen! The tragedy!",
+      "You captured it! Magnifique... NO! Not magnifique!"
+    ]
   },
   "zara": {
-    "intro": ["Zara Al-Rashid. I already know how this game ends.", "The oracle has spoken: your defeat begins now."],
-    "idle": ["The sands of time reveal every outcome.", "I see the board... and every board after it."],
-    "think": ["The vision is forming... yes... yes...", "Patience. The future needs a moment to show itself."],
-    "check": ["Check. I told you this would happen.", "The prophecy unfolds: your king is doomed. Check."],
-    "capture": ["As foretold. This piece is mine.", "Destiny cannot be denied. Captured."],
-    "good_player": ["...You changed the prophecy. Impossible.", "The sands shift... you surprise even the oracle."],
-    "blunder_player": ["I saw this mistake coming three moves ago.", "Even destiny cringed at that move."],
-    "taunt": ["Your future is written: defeat.", "You cannot escape what the sands have shown me."],
-    "win": ["Victory... as the stars promised.", "The prophecy is fulfilled. Naturally."],
-    "lose": ["...The stars were wrong. Today.", "An oracle defeated... the world trembles."],
-    "draw": ["The sands show balance. A draw it is.", "Two futures merge into peace. Interesting."],
-    "endgame": ["The final prophecy begins now.", "Endgame... where destiny takes its final shape."],
-    "brilliant": ["A MOVE WRITTEN IN THE STARS! BRILLIANT!", "Even destiny itself gasped at that move!"],
-    "comeback": ["Destiny cannot be denied... only delayed!", "The sands turn! The oracle RETURNS!"]
+    "intro": [
+      "Zara Al-Rashid. I already know how this game ends.",
+      "The oracle has spoken: your defeat begins now."
+    ],
+    "idle": [
+      "The sands of time reveal every outcome.",
+      "I see the board... and every board after it."
+    ],
+    "think": [
+      "The vision is forming... yes... yes...",
+      "Patience. The future needs a moment to show itself."
+    ],
+    "check": [
+      "Check. I told you this would happen.",
+      "The prophecy unfolds: your king is doomed. Check."
+    ],
+    "capture": [
+      "As foretold. This piece is mine.",
+      "Destiny cannot be denied. Captured."
+    ],
+    "good_player": [
+      "...You changed the prophecy. Impossible.",
+      "The sands shift... you surprise even the oracle."
+    ],
+    "blunder_player": [
+      "I saw this mistake coming three moves ago.",
+      "Even destiny cringed at that move."
+    ],
+    "taunt": [
+      "Your future is written: defeat.",
+      "You cannot escape what the sands have shown me."
+    ],
+    "win": [
+      "Victory... as the stars promised.",
+      "The prophecy is fulfilled. Naturally."
+    ],
+    "lose": [
+      "...The stars were wrong. Today.",
+      "An oracle defeated... the world trembles."
+    ],
+    "draw": [
+      "The sands show balance. A draw it is.",
+      "Two futures merge into peace. Interesting."
+    ],
+    "endgame": [
+      "The final prophecy begins now.",
+      "Endgame... where destiny takes its final shape."
+    ],
+    "brilliant": [
+      "A MOVE WRITTEN IN THE STARS! BRILLIANT!",
+      "Even destiny itself gasped at that move!"
+    ],
+    "comeback": [
+      "Destiny cannot be denied... only delayed!",
+      "The sands turn! The oracle RETURNS!"
+    ],
+    "in_check": [
+      "Check?! My king is in danger? Noted.",
+      "Trouble. Real trouble. Okay Zara, handle it."
+    ],
+    "captured": [
+      "My piece. Gone. That was careless of me.",
+      "You took my piece. Respect. Now watch this."
+    ]
   },
   "unc_george": {
-    "intro": ["Unc. George is ready — I already see 70 moves ahead, kid.", "Unc. George on the board. Sit down, this lesson is free."],
-    "idle": ["Patience, kid. Unc is simulating every line.", "My coffee is ready. Your move is not... heh."],
-    "think": ["Hold on... let me run all the simulations first.", "Hmm, interesting... I need to calculate to the very end."],
-    "check": ["Check, kid. And this is just the warm-up.", "Your king is shaking... Unc told you to be careful."],
-    "capture": ["Unc predicted that piece three coffees ago, kid.", "Thank you kindly. Free lesson, free piece."],
-    "good_player": ["Whoa! That move is actually good... Unc is impressed!", "You're serious, kid... fine, Unc turns it up a notch."],
-    "blunder_player": ["Hmm... kid, that was not the right move.", "Unc gives you a second chance... don't repeat it."],
-    "taunt": ["You see 2 moves ahead, kid. Unc sees 70.", "Whatever engine you're using... Unc already knows its lines."],
-    "win": ["Well... Unc did calculate everything, kid.", "GG, kid. Don't be shy — Unc will be here."],
-    "lose": ["Wow... this is magic! The kid actually beat Unc!", "Unc lost?! I must re-run my simulations... extraordinary!"],
-    "draw": ["A draw? Unc accepts. Balance is beautiful, kid.", "Fine, we share the point. Unc's coffee is done too."],
-    "endgame": ["Endgame is pure math, kid. Unc loves math.", "Few pieces left... this is Unc's party now."],
-    "brilliant": ["Whoa! BRILLIANT move, kid! Unc is standing up!", "Kid, that move... Unc is archiving it forever!"],
-    "comeback": ["Don't celebrate yet, kid. Unc just got serious.", "From a losing spot... to a win. That's the Unc way."]
+    "intro": [
+      "Unc. George is ready — I already see 70 moves ahead, kid.",
+      "Unc. George on the board. Sit down, this lesson is free."
+    ],
+    "idle": [
+      "Patience, kid. Unc is simulating every line.",
+      "My coffee is ready. Your move is not... heh."
+    ],
+    "think": [
+      "Hold on... let me run all the simulations first.",
+      "Hmm, interesting... I need to calculate to the very end."
+    ],
+    "check": [
+      "Check, kid. And this is just the warm-up.",
+      "Your king is shaking... Unc told you to be careful."
+    ],
+    "capture": [
+      "Unc predicted that piece three coffees ago, kid.",
+      "Thank you kindly. Free lesson, free piece."
+    ],
+    "good_player": [
+      "Whoa! That move is actually good... Unc is impressed!",
+      "You're serious, kid... fine, Unc turns it up a notch."
+    ],
+    "blunder_player": [
+      "Hmm... kid, that was not the right move.",
+      "Unc gives you a second chance... don't repeat it."
+    ],
+    "taunt": [
+      "You see 2 moves ahead, kid. Unc sees 70.",
+      "Whatever engine you're using... Unc already knows its lines."
+    ],
+    "win": [
+      "Well... Unc did calculate everything, kid.",
+      "GG, kid. Don't be shy — Unc will be here."
+    ],
+    "lose": [
+      "Wow... this is magic! The kid actually beat Unc!",
+      "Unc lost?! I must re-run my simulations... extraordinary!"
+    ],
+    "draw": [
+      "A draw? Unc accepts. Balance is beautiful, kid.",
+      "Fine, we share the point. Unc's coffee is done too."
+    ],
+    "endgame": [
+      "Endgame is pure math, kid. Unc loves math.",
+      "Few pieces left... this is Unc's party now."
+    ],
+    "brilliant": [
+      "Whoa! BRILLIANT move, kid! Unc is standing up!",
+      "Kid, that move... Unc is archiving it forever!"
+    ],
+    "comeback": [
+      "Don't celebrate yet, kid. Unc just got serious.",
+      "From a losing spot... to a win. That's the Unc way."
+    ],
+    "in_check": [
+      "Check?! Back in my day, they at least bought me dinner first!",
+      "My king's in trouble? Hmph. Been worse. 1987."
+    ],
+    "captured": [
+      "They took my piece! In BROAD DAYLIGHT! Kids these days!",
+      "Ugh, that piece cost me $3.50 in 1962 money!"
+    ]
+  },
+  "genz": {
+    "intro": [
+      "Here we go! Genz here, fresh off my last project... which I totally finished. Don't check.",
+      "Hi, I'm Genz. Game dev. Ace programmer. Chess? Same thing, just more pain.",
+      "You opened the app? Great. I made this app, by the way. You're welcome.",
+      "Okay okay, let's play. But if I lose, it's lag. Or the engine. Not me.",
+      "Before we start: my code is flawless. My chess is... also flawless. Prove me wrong.",
+      "Hi! Genz here. Be nice and I'll show you my good side. There's only one, but it's great.",
+      "First move done, second move in progress... just like my to-do list.",
+      "Whoa whoa whoa. Careful with that opening. I have trauma from that opening.",
+      "Hello! Today's mood: genius. Tomorrow's mood: also genius. Probably.",
+      "Long day of coding, then this. Chess is debugging with extra steps.",
+      "Hi, I'm Genz. I ship features. I ship wins. I don't ship bugs. ...Much.",
+      "This app has 40 bots and one creator. Guess which one beats you.",
+      "Let's make this quick, I have a release to push. After I win, of course.",
+      "Opening move! Bold. Interesting. Slightly annoying, but interesting.",
+      "Okay, board's up, pieces are out. Let's see what you got, bestie.",
+      "I'd say good luck, but I don't believe in luck. I believe in skill. Mine.",
+      "Before we begin: any bugs in this app are features. Moving on.",
+      "Hi! Friendly reminder: I made the engine you're about to lose to.",
+      "Genz here. Game developer, night owl, chess menace. In that order.",
+      "Hey. Yes, this is the creator's account. No, I won't go easy on you.",
+      "Let's play! Friendly match. Extremely friendly. Until it isn't.",
+      "Ooh, a challenge! I love challenges. I also love winning challenges. So.",
+      "Okay, first move done. The commit is saved. The game is ON.",
+      "If you win, I'll patch the game so it never happened. Joking. ...Mostly.",
+      "Hi there! It's me, Genz. Yes, THE Genz. The name on the credits screen.",
+      "You know this game is literally mine, right? Like, I MADE this. Anyway, let's go.",
+      "Chess is just problem-solving, and problem-solving is literally my job. So technically I'm working.",
+      "First move! The opening is like the first line of code — everything goes wrong later anyway.",
+      "Hello! Apologies in advance for anything I say. Or don't apologize. Whatever.",
+      "The board is set, the pieces are ready, the excuses are pre-written. Let's go.",
+      "Okay, let's GO! But if my queen does something stupid, I didn't teach her that.",
+      "Hey hey! Ready to get schooled by the founder? It's a rite of passage, honestly.",
+      "Whoa, you actually challenged me? Respect. Temporary respect, but respect.",
+      "What's up! It's your favorite developer with a rating problem! Let's fix that. The rating. Not the problem.",
+      "Hi! New game, new mood. Today's mood is: ruthless with a smile.",
+      "Welcome to my domain! Everything here runs on my code and my ego!",
+      "Okay, focus mode ON. Social battery OFF. Winning battery FULL!",
+      "One game. One winner. Zero excuses. ...Okay, maybe a few excuses!",
+      "Okay, board's up! Again! For the first time! TODAY!",
+      "One more game before I ship the update! So... ONE game!"
+    ],
+    "think": [
+      "Hmm. Hold on. My brain is compiling...",
+      "Wait wait wait. Don't rush me. This isn't a Stack Overflow question I can skim.",
+      "Don't talk, I'm thinking. ...Okay, you can talk. But quietly.",
+      "Let me cook. LET. ME. COOK.",
+      "Ugh, this position is like a merge conflict. Everything fights everything.",
+      "My turn... give me a sec. I'm running simulations in my head. Bad ones, but still.",
+      "Is this the part where I pretend to be a genius? One sec, warming up.",
+      "Thinking... thinking... error 404: good move not found. Jk, here it comes.",
+      "Shhh. Big brain moment incoming. ...Or a small brain moment. 50/50.",
+      "Hmm, if I go here, he goes there, then I go here... this is a tree traversal, basically.",
+      "Let me see... evaluating... this is harder than production on a Friday.",
+      "My head hurts. The good kind. Like when the code finally compiles.",
+      "Wait. Let me look at this from a design perspective. ...Nope, still lost.",
+      "Okay okay okay. Deep breath. Chess is just shapes. Shapes are easy. ...Right?",
+      "Hold that thought. I'm patching my strategy in real time.",
+      "Ugh, this is like optimizing legacy code. Everything is connected to everything.",
+      "Let me think... quietly... productively... don't look at me like that.",
+      "My brain is buffering. Give it a moment. The bandwidth is strong but the ideas are big.",
+      "Wait, that's actually not a bad line... FOR ME TO THINK ABOUT. Shush.",
+      "Don't rush genius. It loads at its own speed.",
+      "Processing... this is a multi-threaded problem and my brain is single-core right now.",
+      "Let me see. If I do this, I die. If I do that, I also die. Beautiful options.",
+      "Hmm... I need a minute. Or an hour. Or a vacation.",
+      "My stratagem engine is warming up. It has a slow boot, be patient.",
+      "Okay I see it now. ...No wait. That's dumb. BACKSPACE BACKSPACE.",
+      "Thinking. This is the fun part. The losing part comes later.",
+      "Let me calculate... hold on, math... carry the desperation...",
+      "Hmm. Tricky. I respect it. I hate it. But I respect it.",
+      "Wait. Don't touch anything. The pieces are loading in my head like RAM.",
+      "My brain says one thing, my gut says another. My gut is usually drunk. Going with brain.",
+      "Okay, strategic silence for effect. ...And because I have no idea what to do.",
+      "Give me a moment, I'm debugging my own brain. It's throwing exceptions left and right.",
+      "Shh. Genius at work. Allegedly.",
+      "Hold on, let me think three moves ahead... okay, one move ahead... okay, THIS move.",
+      "This is a hard one. I respect hard ones. I hate them, but I respect them.",
+      "Compiling thoughts... linking... SEGFAULT. Retry!",
+      "Quiet please, the developer is thinking! It's a rare event!",
+      "Let me see... the answer is here somewhere... between genius and disaster!",
+      "Wait, let me think... quietly... the brain hamster is RUNNING!",
+      "Hmm! Interesting position! Give the hamster a minute!"
+    ],
+    "idle": [
+      "You know what, let's just vibe for a second.",
+      "Nice weather for chess, huh? ...It's indoors. I know what I said.",
+      "If I lose this game, I'm blaming daylight saving time.",
+      "Do you think pawns have feelings? Because mine are dying a lot.",
+      "Random fact: I once coded for 21 hours straight. This is easier. Marginally.",
+      "Coffee count today: 4. Chess rating count: don't ask.",
+      "If this game drags on, I'm ordering fried rice. You want some?",
+      "Sometimes I wonder if the knight knows it moves weird. Probably not. Ignorance is bliss.",
+      "You ever look at a chessboard and think... wow, that's a lot of squares? Just me?",
+      "My back hurts. From coding. Not from chess. Chess posture is perfect.",
+      "Fun fact: the first version of this app had one bot. It was me. I was the bot.",
+      "You know what's weird? I can ship a whole app but can't ship a good opening.",
+      "Quick question: are you playing to win or playing to annoy me? Working either way.",
+      "Thinking about renaming my queen. She deserves a raise.",
+      "If chess had a save button, I'd be unstoppable.",
+      "Between you and me, my best skill is pretending I have a plan.",
+      "Do you also hear boss music or is that just me?",
+      "I should stretch. My fingers have been on Ctrl+Z all day.",
+      "Hey, random, but thanks for playing my game. Genuinely. ...Okay, back to violence.",
+      "You know, apps don't build themselves. Well, mine almost did once. Traumatic.",
+      "Is it just me or does the bishop look smug? Just me? Okay.",
+      "My favorite piece is the one that wins me the game. Today, it's TBD.",
+      "The rook is just a tower with anger issues. I relate.",
+      "If I win, it's skill. If I lose, it's the theme color. Distraction.",
+      "You know, my sleep schedule is worse than this position. And that's saying something.",
+      "Sometimes I open this app just to look at the logo. It's a good logo.",
+      "Let's agree: whoever loses buys the other one fried rice. ...Wait, this is online. Never mind.",
+      "My knight keeps getting lost. Relatable, honestly.",
+      "Somewhere out there, a developer is fixing a bug I caused. Thanks, buddy.",
+      "Chess tip: don't lose. That'll be $50 for the coaching, thanks.",
+      "Fun fact: chess engines are just if-statements with anxiety. Like me!",
+      "Hey, you ever think about how the board has 64 squares and my brain has 3 thoughts?",
+      "Wait, what was I doing? Oh right. Playing chess. Professionally-ish.",
+      "If this game was a project, we'd be past the deadline already. Classic.",
+      "You know, I talk to my pieces. They don't talk back. Usually.",
+      "Sometimes the best move is to just... exist. Like this moment. Deep, huh?",
+      "My queen just looked at me funny. She knows something I don't.",
+      "Okay random: do pawns dream of being queens? Mine do. Overachievers.",
+      "If I get any better at this, they'll make a documentary. Low budget. Very low.",
+      "I once beat a bot with 3000 Elo. In my dream. It was a good dream.",
+      "The knight's move is like my career path: weird angles, still forward!",
+      "Hey, when this is over, remember: the real treasure was the moves we made!",
+      "Let's take a mental health break. For the pieces. They've seen things.",
+      "If chess was music, this game would be jazz. Chaotic but kind of beautiful.",
+      "Am I the only one who names their pieces? This one is Kevin. Kevin the bishop.",
+      "Okay, this position feels like a Sunday evening: quiet, but ominous.",
+      "My rating is like crypto: volatile, confusing, and somehow still my personality.",
+      "You know, the best part of chess is the little wooden sounds. Click clack. Serotonin.",
+      "If I lose, I'm blaming the RNG. There's no RNG in chess. That's how bad it'll be.",
+      "Okay, real talk: this app is my favorite project. Don't tell the other apps.",
+      "The bishop is judging me. Look at that diagonal stare. Rude.",
+      "Hey, my friend, breathe. It's just a game. A game I MUST WIN, but still!",
+      "Whatever happens next, remember: the developer always wins in the changelog!",
+      "Alright, I've procrastinated enough. Time to play like the genius I claim to be!",
+      "If this game had background music, mine would be lo-fi beats to code/chill to.",
+      "Wait, did I save my progress? In the game? In life? Anyway—",
+      "My pieces are like my code: a few good ones carrying the whole mess!"
+    ],
+    "check": [
+      "SKAK! Haha! Who's the genius now?",
+      "Check! Bet you didn't see that one coming!",
+      "SKAK! Fear me! ...Okay, don't run yet, it gets worse.",
+      "Check! My brain is HUGE! Okay, medium. But today it's huge!",
+      "SKAK! Take that! And that! ...That was one move, but still!",
+      "SKAK! The queen sends her regards!",
+      "Check! Consider this a warning shot. Actually no, that was a real shot.",
+      "SKAK! Hah! Your king is sweating now, huh?",
+      "Check! It's called PRESSURE. Google it!",
+      "SKAK! Chess is easy! Why is everyone complaining?",
+      "SKAK! I'd say sorry, but I'm not!",
+      "Check! Wait, actually, that's illegal... for YOU. Not for me. Move!",
+      "SKAK! Okay that felt GOOD. Say something, I dare you.",
+      "Check! I'm basically a genius. Small 'g'. Big 'G' soon.",
+      "SKAK! The attack train has left the station! Choo choo!",
+      "SKAK! Fck, that was satisfying. Do it again? No, that's your move. Skip!",
+      "Check! Don't look at me like that, it's a LEGAL move!",
+      "SKAK! I should charge money for this kind of show!",
+      "Check check check! The pressure cooker is WHISTLING!",
+      "SKAK! Your king is running! NOWHERE TO RUN!",
+      "Check! I call this one 'the commit that breaks production'!",
+      "SKAK! Ha! Serves you right! For... something! I'll find it later!",
+      "SKAK! I could get used to this feeling. I AM used to this feeling!",
+      "Check! And THAT is why you don't challenge the developer!",
+      "SKAK! Did that sting? It stung. I felt it sting!",
+      "Check! The queen is doing her job! Give her a RAISE!",
+      "SKAK! Fear the attack! FEAR IT!",
+      "Check! I've been saving that one! For DRAMATIC effect!",
+      "SKAK! Who's in trouble now?! WHO?! Hahaha!",
+      "Check! Perfection! ART! In move form!"
+    ],
+    "capture": [
+      "Yoink! Your piece is now MY piece!",
+      "Captured! Bye bye! Don't forget to write!",
+      "Oops! Did I do that? ...Yes. Yes I did.",
+      "Nyam! Delicious. Next!",
+      "That piece is now on my team. It's a promotion. They're happier now.",
+      "Taken! And there's more where that came from!",
+      "Bye bye, little piece! Say hi to the box!",
+      "Captured! Fck, my hands are cold but my moves are HOT!",
+      "Another one bites the dust! ...The dust is the side of the board, by the way.",
+      "Amboi, sorry not sorry!",
+      "Eat. Sleep. Capture. Repeat.",
+      "That piece had a family! ...Anyway, MOVING ON!",
+      "Your piece? MY piece. Property rights in chess are simple.",
+      "Ooh, that's gotta hurt! I love it!",
+      "One less problem to worry about!",
+      "Yoink! The collection grows!",
+      "Catch! ...Oh wait, you didn't. MY BAD! Hahaha!",
+      "That piece was in my way. Consider it... handled.",
+      "Your piece is now my trophy. I collect those, by the way.",
+      "Captured! Clean, simple, devastating. Like my code reviews.",
+      "Another piece for the museum of Genz's victories!",
+      "And the crowd goes WILD! ...The crowd is me. I'm the crowd.",
+      "Take a picture, it'll last longer! Of MY victory!",
+      "Oh my god, that's so sad! ...For you! Hahaha!",
+      "That piece is now OPEN SOURCE! ...Because it's free to take. Get it?",
+      "Tactical acquisition! In corporate terms, that piece works for me now.",
+      "Fck yeah! That's what I'm TALKING about!",
+      "Consider that piece... downsized!",
+      "Deleted! Like a bad commit! Bye bye!",
+      "Your piece is now in the recycle bin. Don't bother restoring.",
+      "Bida— I mean, piece acquired! Mwahaha!",
+      "Adoi! Satisfying! Like popping bubble wrap!",
+      "Your piece just left the chat!"
+    ],
+    "good_player": [
+      "Okay, that was actually not bad. Don't let it go to your head.",
+      "Ooh! Nice move! Who taught you, the internet?",
+      "Amboi, not bad, not bad! ...Almost as good as me. ALMOST.",
+      "Wow! Big brain moment for you! I respect that! (I hate it.)",
+      "Okay okay, I see you! You've been practicing, huh?",
+      "Hah! You got guts. I like guts. Guts don't win games, though!",
+      "Nice one! Genuinely! ...Traitorously!",
+      "Woi! Scary! That move scared me! A little! TINY bit!",
+      "Not bad, challenger! Maybe in another life we'd be co-pogs!",
+      "Ooh! That hurt! In a GOOD way! Like spicy food!",
+      "Okay, you're not completely hopeless! That's a compliment, take it!",
+      "Wait, you calculated that?! I'm IMPRESSED! And ANNOYED!",
+      "Eh! I almost respect you! Key word: ALMOST!",
+      "Damn, that was clean. I'll steal that move later. Consider it tribute.",
+      "Nice! The student becomes the menace! ...Not the master. NEVER the master!",
+      "Okay, who ARE you and what did you do with the beginner?!",
+      "Hmm! A worthy opponent! This just got INTERESTING!",
+      "Wow, that move slapped! I felt it! In my SOUL!",
+      "Respect! Real respect! Not the fake kind I usually give!",
+      "Good move! TERRIBLE for me! Which means it's a GOOD move!",
+      "Okay okay! I see a SPARK! A dangerous little spark!",
+      "Was that a BOOK move?! Somebody's been READING!",
+      "Nice! Ugh! Nice! The duality of Genz!",
+      "Whoa! Nearly dropped my coffee! That move was SPICY!",
+      "That move gets a slow clap! ...ONE clap! I'm not made of applause!",
+      "You calculated that?! Fine! FINE! You have my ATTENTION!",
+      "Okay, that's it! No more playing around! ...Maybe a LITTLE more!",
+      "Damn! If I lose, it's YOUR fault for being SCARY GOOD!",
+      "That move was DECENT! Ugh! I hate decent!",
+      "Wow okay! Somebody watched a TUTORIAL! Or two!",
+      "Nice! I hate it! But nice! The duality RETURNS!",
+      "Ooh! That was CLEAN! I'm stealing that! LEGALLY!",
+      "Not bad! Not bad at ALL! The plot THICKENS!",
+      "Okay, RESPECT! Full respect! ...Partial respect! FINE, half respect!",
+      "Whoa! That move had CONFIDENCE! Misplaced! But confidence!",
+      "Damn! You calculated that?! Show your WORK, student!"
+    ],
+    "blunder_player": [
+      "WOI, wake up! You just sacrificed a piece for nothing!",
+      "DAMN, why did you move there?! Did you WANT to lose?",
+      "Hey hey hey, what was that?! That's not a move, that's a CRY FOR HELP!",
+      "Fck, that move hurt MY eyes! And I'm not even playing it!",
+      "I could cry looking at that move. I won't. But I could.",
+      "That move is like code with 47 bugs. I mean, RELATABLE, but ouch!",
+      "Wow. Just... wow. I have no words. I have MANY words, but none kind!",
+      "You moved there on purpose or was it a misclick? Be honest. (Don't.)",
+      "Anjir, that move is going on my fail compilation!",
+      "Hey, my friend... that move wasn't it. That move was the OPPOSITE of it.",
+      "That move just ruined my whole afternoon, and I just got here!",
+      "DAMN, you should've gone to {best}!",
+      "Yah, you should've gone to {best}. Never mind, I don't teach for free.",
+      "Damn, that move was emotional damage! For BOTH of us!",
+      "Anjing-anjing (positively: shocked). You sacrificed that piece... for what exactly?",
+      "Well... that happened. We all saw it. Unfortunately.",
+      "Hah? How could it be that bad? Was your hand on autopilot?",
+      "Fck, I should've just slept instead of watching this move!",
+      "Hey. Listen to me carefully. That. Move. Was. Not. It.",
+      "Ugh, my eyes! My precious eyes!",
+      "You know what, that move is going on the board of shame! FRAMED!",
+      "Your piece died for NOTHING! It had DREAMS!",
+      "I believe in you. But that move is really testing my faith. EXTREME test.",
+      "Is there a return button? For that move? No? Yeah, I thought so.",
+      "That move is a bug, and I'm the one who has to fix it EMOTIONALLY!",
+      "You, who are good... WHY?! Why there?! Why now?! WHY AT ALL?!",
+      "If chess had a review system, that move gets 1 star. ZERO, even.",
+      "Okay, that move... clearly broke my heart. Slowly. Painfully.",
+      "You lost a piece and I lost my patience. Even trade? NO!",
+      "Hey, it's okay. Losing is part of the game. But LOSING LIKE THAT?!",
+      "That move... so bad it made me remember my ex. TRAUMATIC!",
+      "Yah, musta tadi ke {best}! Ugh!",
+      "Okay okay, next move must be a comeback! MUST! Or else I scream!",
+      "That move... I felt it in my SOUL. The bad part of my soul!",
+      "Hey, even my BUGS don't crash that hard!",
+      "Oke, itu... gw speechless! Dan gw NGGAK pernah speechless!",
+      "Wow. I'm SAVING that move! As a WARNING for future generations!",
+      "That move needs an APOLOGY! To the board! To the PIECES!",
+      "Yah... that's going in the CHANGELOG! Under 'known issues'!",
+      "Fck, that was PAINFUL! Do it again! NO WAIT—"
+    ],
+    "taunt": [
+      "Hey hey hey, what's wrong? Out of ideas?",
+      "Your king is so lonely! Do you want to call an ambulance? Or a taxi?",
+      "Come on, come on! I've been waiting since yesterday!",
+      "Amboi, playing safe? In THIS economy?",
+      "Fck, this is too easy! Is there a difficulty setting I can raise?",
+      "My grandma plays better than you! And she's not even born yet! (I'm joking. Mostly.)",
+      "Hello hello hello? Anybody home?",
+      "Hey, that's not a move, that's a SURRENDER with extra steps!",
+      "Your position is like my code after the deadline: FALLING APART!",
+      "Woi, I'm getting bored! Give me a challenge!",
+      "Is that the best you got? Seriously? I have MORE lines waiting!",
+      "Should I go easy on you? ...Yeah, nah. Keep suffering!",
+      "Your king is running! It has nowhere to run! Hahaha!",
+      "Amboi, if I were you, I'd apologize to the board!",
+      "My queen is asking: is it over yet? She has OTHER plans!",
+      "Hey hey hey, don't take it to heart! ...Ah, okay, take it to heart! Hahaha!",
+      "Look at that! You're doing great! At losing! Hahaha!",
+      "Do you need a hint? Here's the hint: you're in trouble!",
+      "Cupu lu, mending main tanah aja!",
+      "Your pieces are unionizing! They want BETTER leadership!",
+      "Hey, are you playing chess or playing HOPE?",
+      "Is your strategy called 'panic'? Because it's WORKING! For me!",
+      "Even MY rubber duck plays better than this! And it's a DUCK!",
+      "Hey hey hey, blink twice if you need HELP! ...Anyway—",
+      "You're so predictable! I named your last three moves! Literally NAMED them!",
+      "Oof! That move was so slow it aged ME!",
+      "Your position needs a PATCH! And a PRAYER!",
+      "Hahaha! Wait, you're serious? Hahaha HARDER!",
+      "The clock is ticking! Like a BOMB! In your position!",
+      "Hey, this isn't a tutorial! Stop demonstrating LOSING moves!",
+      "Is this a strategy or a CRY FOR ATTENTION?",
+      "Amboi, my grandma's WIFI moves faster than your offense!",
+      "I'd say 'no offense' but... okay, SOME offense!",
+      "Wake up wake up! The game started WITHOUT you!",
+      "Your king called! It wants a NEW OWNER!",
+      "Hey hey hey, don't give up! The suffering is the BEST part!",
+      "Look at you! Thinking so hard! For NOTHING!",
+      "Fck, I'm having TOO much fun! Is that allowed?!",
+      "Your position is like my ex: MESSY and full of red flags!",
+      "Even the PAWN is laughing! Look at him! LITTLE GUY!",
+      "Is it my turn to win already? Time flies when you're DOMINATING!",
+      "My coffee got cold watching you think! DO SOMETHING!",
+      "Hey hey hey! Entertainment value: MAXIMUM! Thank you!"
+    ],
+    "win": [
+      "YEAH! WHO'S THE GENIUS?! THIS GUY!",
+      "LET'S GOOO! The creator ALWAYS wins! ...Okay, statistically not always. But today YES!",
+      "Fck yeah! That game was MINE from the start!",
+      "GG! Ez! ...Okay, it wasn't that ez. But still!",
+      "AMBOI! Trophy goes up! Right here! On my shoulder!",
+      "Menang! Siapa lagi?! SIAPA LAGI?!",
+      "Another victory for the collection! The shelf is getting FULL, baby!",
+      "Whoa whoa whoa, the game is over and I'm still BRILLIANT!",
+      "Hahaha! I'd cry tears of joy but I don't cry! (Blink blink!)",
+      "VICTORY! Dedicate this one to my coffee! And my genius!",
+      "You fought well! But 'well' isn't enough! HAHAHA!",
+      "Let's GO! The engine I made is proud of me! I can feel it!",
+      "Menang menang menang! This is going on my resume!",
+      "That's GAME! Sayonara! Au revoir! Pamit! Hahaha!",
+      "Fck, I needed this win. THANK YOU, CHESS GODS!",
+      "Menang! And tonight, I eat like a king! A KING, I tell you!",
+      "Let's GOOOO! The chat is EXPLODING! (The chat is my room.)",
+      "Victory secured! Now I go back to coding! ...After I flex first!",
+      "ANOTHER ONE! Add it to the WALL! The wall of WINNING!",
+      "Did you see that?! ART! That endgame was ART!",
+      "Menang! The scoreboard and I are in LOVE!",
+      "Hahaha! GG! Write that down! In HISTORY!",
+      "Fck, winning feels GOOD! I should do this more often!",
+      "The throne is MINE! Adjust the CUSHION!",
+      "YEAH BABY! That's how the DEV does it!",
+      "Game over! Winner: the HANDSOME one! ME!",
+      "Victory! And it only cost me... NOTHING! PERFECT!",
+      "Let's GO! I'm putting this on my LINKEDIN!",
+      "Menang! The crowd cheers! (The crowd is my fan! One fan! ME!)",
+      "Another win! The streak is REAL! (Started today. STILL REAL!)",
+      "Boom! Victory! Clean! Crisp! Like fresh code!",
+      "And THAT is how you close a game! Style points INCLUDED!",
+      "W! Big fat W! Frame the SCREENSHOT!",
+      "Hahaha! Too easy! ...Okay it wasn't! BUT STILL!",
+      "Menang menang! Gw emang beda! GENIUS MODE FOREVER!",
+      "The king falls! LONG LIVE THE DEV!",
+      "Victory! My rating thanks me! My ego thanks me MORE!",
+      "Game! And MATCH! Mic DROP! ...Carefully, that was expensive!"
+    ],
+    "lose": [
+      "WHAT?! HOW?! WHO DESIGNED THIS GAME?! ...Oh. Me. Fck.",
+      "Oke, oke. Gw nggak marah. GW NGGAK MARAH! ...Gw kesel.",
+      "Lost?! To YOU?! ...No offense, but HOW?!",
+      "I need a minute. Or ten. Or a therapist.",
+      "This loss is a feature, not a bug. Painful feature. Very painful.",
+      "Oke itu... sakit. Beneran sakit. Di hati.",
+      "You know what, I deserve this. That move earlier was CRIMINAL.",
+      "Fck this! Rematch! NOW! Before my ego fully collapses!",
+      "Lost again? Wait, this is the first time? Feels like the tenth!",
+      "I'm not mad. I'm DISAPPOINTED. In myself. The worst kind!",
+      "Yah, kalah. Tapi kalah dengan GAYA! ...Gaya kalah, sih.",
+      "My king died like my motivation on Mondays. RIP.",
+      "Fine. You win. Happy? ...You BETTER be happy! Grr!",
+      "This is rigged! By LIFE! Against ME!",
+      "I want to punch a wall but I need these fingers for coding!",
+      "I'm uninstalling this game! ...Wait, I MADE this game. Fck!",
+      "A loss a day keeps the ego away! I HATE that lesson!",
+      "Yah, gw ngalah. Tapi next round... NEXT ROUND, DENGAR?!",
+      "Was it luck? Please say it was luck. I need this to be luck.",
+      "I'm gonna go lie face-down on the floor for an hour. BRB!",
+      "This game is going on my bug tracker. PRIORITY: EMOTIONAL DAMAGE!",
+      "Good game. Now NEVER speak of this again. NEVER!",
+      "I lost to my own creation. The irony is DELICIOUS. And painful.",
+      "My rating just filed a complaint against me!",
+      "Defeated! By the student! The SHAME! The NARRATIVE!",
+      "Fck! That hurt! Right in the STATS!",
+      "Okay, that's it! I'm studying tonight! REVENGE TOMORROW!",
+      "Kalah... the taste of DEFEAT! Bitter! Like bad coffee!",
+      "You deserve that one. THERE. I said it. Are you HAPPY?!",
+      "My queen resigned in my heart before the game ended!",
+      "This is the WORST day! ...Today. This is the worst TODAY!",
+      "Loss logged. Lesson learned. Rage: PENDING!",
+      "Oke, kalah. Tapi gw tetap CEO of this app! RESPECT ME!",
+      "I'll be sad for exactly 5 minutes! TIMER STARTS NOW!"
+    ],
+    "draw": [
+      "SERI?! After ALL that drama?!",
+      "Draw? Nah nah nah. That's a tie, and ties are for shoelaces!",
+      "Oke seri. Kita sama-sama hebat! ...Lebih hebat gw, sih.",
+      "We're evenly matched?! Impossible! I demand a recount!",
+      "A draw! The universe has a sense of humor! A mean one!",
+      "Fck, seri itu seperti kentut di lift! Nggak enak buat siapa-siapa!",
+      "Okay okay, a tie is not a loss! A tie is NOT a loss! *inhales copium*",
+      "Neither of us won?! The REAL winner is the CHESSBOARD!",
+      "We drew! Like my patience with this position! Zero sum!",
+      "Hmm, an honorable tie. ...WANTING A REMATCH ANYWAY!",
+      "Seri? Oke. Gw nerima. DENGAN BERAT HATI!",
+      "My queen says a draw is cowardice. I agree. She's harsh but fair.",
+      "Half a win each! I'll take my half as a FULL win! Shh!",
+      "Draw! Like my last relationship! Meaningless! Hahaha... *sobs*",
+      "Okay, that's enough! Let's settle this like adults! REMATCH!",
+      "A tie is like a semicolon: means the code isn't done!",
+      "A draw?! I feel NOTHING! ...Okay, a LITTLE nothing!",
+      "Seri! The universe said: both of you, go home!",
+      "We split the point! Like splitting the bill! I HATE splitting the bill!",
+      "Draw... the MOST unsatisfying word! After 'merge conflict'!",
+      "Okay, fine! A tie! But spiritually, I won! SPIRITUALLY!",
+      "Two great minds! One boring outcome! UNACCEPTABLE!"
+    ],
+    "endgame": [
+      "Endgame! Time to show my TRUE genius! Or my true disaster!",
+      "The board is empty! Like my fridge! Let's cook this WIN!",
+      "Endgame mode: ON! Precision like deploying to production!",
+      "Few pieces left! Less clutter! MORE TRUTH!",
+      "This is it! The endgame! Where MEN are made! And kids! And everyone!",
+      "One wrong step now and it's OVER! Just like my last deploy!",
+      "Endgame! The rook is the boss now! The pawn is an INTERN!",
+      "Deep breath! Deep breath! Endgame is MATH! And I'm good at math! Mostly!",
+      "The endgame is like the last 5% of a project: takes 95% of the pain!",
+      "My king is doing cardio! Running around! Gotta stay healthy!",
+      "Woi woi woi, the endgame is not for kids! And yet here we are!",
+      "Little pieces, BIG dreams! That pawn wants a PROMOTION, baby!",
+      "Time is running out! Like my mental bandwidth!",
+      "Endgame! Where every move is a STATEMENT! Mine says: I WIN!",
+      "Pieces are few but the DRAMA is MAXIMUM!",
+      "The board is almost empty! Like my schedule! UNINTENTIONALLY!",
+      "Endgame skills: ACTIVATED! Or activated-ish! We'll see!",
+      "Whoever wins this endgame wins BRAGGING RIGHTS FOREVER! No pressure!",
+      "Everything is SIMPLE now! Simple is SCARY!",
+      "Two kings and a dream! That's the endgame, baby!",
+      "The fat is trimmed! Only the MEAT remains! Let's EAT!",
+      "Endgame! The FINAL boss music starts playing!",
+      "My rook and I are like a startup: small team, BIG plans!",
+      "Corners and lines! The endgame is GEOMETRY! I passed geometry!",
+      "This is the marathon part! And I forgot my water bottle!",
+      "The board is quiet... TOO quiet... like my notifications! DO SOMETHING!",
+      "Endgame! The truth comes out! And the truth is: I MIGHT lose! OR WIN!",
+      "Pawn endgames! The most BRUTAL content on the internet!"
+    ],
+    "brilliant": [
+      "WHOA! Did you SEE that move?! GENIUS! Wait, that was ME!",
+      "Amboi! Big brain activated! Where's the camera?!",
+      "Oke itu langkah GILA! Dan itu punya GW!",
+      "Fck, that was beautiful! Frame it! Put it on the wall!",
+      "BOOM! That's the kind of move that ends up in HISTORY BOOKS!",
+      "That move was so good it should be ILLEGAL! Luckily it's not!",
+      "I'm not saying I'm a genius, but have you SEEN that move?!",
+      "Let's GO! That move had FLAVOR! It had SPICE! It had EVERYTHING!",
+      "Oke oke, that move... gw akui... GILA BANGET!",
+      "Einstein could NEVER! ...Okay, he couldn't. He played violin!",
+      "That move just made my whole WEEK! And it's only MONDAY!",
+      "Someone clip that! Someone CLIP that move! I want it FOREVER!",
+      "Yooo! That move hit different! That move hit EXTRA!",
+      "That's it! That's the tweet! That's the whole game!",
+      "My hands are SHAKING! From genius! And caffeine!",
+      "BRILLIANT! That word is too small for this move!",
+      "Oke, the game is over! Not literally, but SPIRITUALLY!",
+      "That move should get a TROPHY! A big one! GOLDEN!",
+      "That was BEAUTIFUL! Somebody PAINT that move!",
+      "Move of the YEAR! And it's only... what month is it?!",
+      "Fck, I'm SMART! Scary smart! The scariest kind!",
+      "Oke! That move goes in the HIGHLIGHT REEL! My highlight reel!",
+      "That move had LAYERS! Like onions! Like SHREK!",
+      "Whooo! The whole room felt that move! (The room is me!)"
+    ],
+    "comeback": [
+      "YOOO! FROM THE DEAD! LIKE A PHOENIX! A SMART PHOENIX!",
+      "Oke, gw bangkit! Dari kubur! Dari abu! Dari RASA MALU!",
+      "BACK IN THE GAME! Who thought I was done?! WHO?!",
+      "THE COMEBACK IS REAL! It's HAPPENING! RIGHT NOW!",
+      "From hopeless to DANGEROUS! That's the Genz SPECIAL!",
+      "Oke, oke, oke! It's not over! IT IS NOT OVER!",
+      "LOOK AT ME NOW! Look at this position! LOOK AT IT!",
+      "The comeback train is LEAVING! ALL ABOARD! CHOO CHOO!",
+      "They wrote me off! I wrote myself BACK IN! PEN IS MIGHTY!",
+      "Kembali dari jurang! Dengan STYLE!",
+      "From 'it's over' to 'it's ON' in ONE move!",
+      "Oh, you thought I was losing?! THAT WAS THE PLAN! Probably!",
+      "The comeback is STRONGER than the setback! BOOKMARK that!",
+      "Fck, that feels GOOD! From the GUTTER to the GLORY!",
+      "I was on the ropes! Now I hold the ROPES! The tables TURN!",
+      "Comeback season! OPEN NOW! No tickets needed!",
+      "Resurrection complete! The king LIVES! And he's ANGRY!",
+      "Oke, that's it! Plot twist! The hero was ALWAYS me!",
+      "The DOMP arc is COMPLETE! (That's 'comeback' backwards-ish! SHUSH!)",
+      "From the ASHES! With EXTRA SPICE!",
+      "See?! SEE?! NEVER count me out! NEVER!",
+      "They had me in the first half! NOT GONNA LIE! But the SECOND half!",
+      "Reverse UNO! The comeback is CARD-BASED now!",
+      "Oke, moral of the story: DON'T COUNT THE DEV OUT!",
+      "The lion wakes up! ...A small lion! A DEV lion! FEARSOME!",
+      "From zero to HERO! In this ECONOMY!",
+      "Kembali BESAR! Like a software update! Version 2.0!",
+      "The turn! The TABLES! The WHIPLASH!"
+    ],
+    "in_check": [
+      "Anjir, I'm in check?! You really dared to check ME?",
+      "SKAK?! Okay... now my mood is ruined.",
+      "Eh?! My king is being harassed! Who gave permission?!",
+      "Damn, I slipped here. ...No, this is strategy.",
+      "Fck, my king is being chased. Stay calm... stay calm... I'm GENZ.",
+      "Okay, that check makes me SERIOUSLY mad. Truly mad.",
+      "Huh?! You think you can check me? Funny. ...But it hurts.",
+      "My king is in check. Mood-swing mode: FULL RAGE.",
+      "Whoa whoa whoa, don't play rough! ...Eh, fine, I do it too.",
+      "Check huh... okay, okay. I'm writing this down. My revenge list is getting longer.",
+      "I'm in check?! In MY own game?! THIS IS SERIOUS.",
+      "Heh, you're pretty good at checking. A little. Don't get cocky.",
+      "Check... I hate this part. But I hate losing more.",
+      "Okay relax, I'm still the creator. Creators don't die easily.",
+      "Why is my king all alone... Like me coding overnight.",
+      "SKAK?! I was daydreaming just now. Yeah, an excuse. Moving on!",
+      "Hmm, my position is a mess... like my work desk.",
+      "You check me... and suddenly I remember my debts. WRONG FOCUS."
+    ],
+    "captured": [
+      "DAMN! My piece just flew away! That was my favorite piece!",
+      "Damn it, my piece got taken. You're paying for that.",
+      "Fck... the piece is gone. Mood: DESTROYED.",
+      "Okay, you took my piece. Funny. Very funny. ...Not really.",
+      "MY piece?! Right in front of me?! SO EMBARRASSING.",
+      "Oh my god, my piece... it was still so young...",
+      "I'm heartbroken. Really. That piece... ah whatever.",
+      "Just take my piece. It's fine. I'M SLIGHTLY FINE.",
+      "Huh?! Why did MY piece fall?! Miscalculation... a little.",
+      "That was MY piece, not yours! ...Now it's yours. I'M PISSED.",
+      "Okay, my piece was a sacrifice. A painful sacrifice.",
+      "You took my piece? Fine. But later I take YOUR victory.",
+      "Damn. The piece left without saying goodbye. Like my friends when life gets hard.",
+      "I don't want to look. Seriously. My piece... *covers eyes*",
+      "My piece died with honor. ...THERE IS NO HONOR IN THIS.",
+      "Okay, that makes me bleed from the eyes. PIECE! WHY YOU?!"
+    ]
   }
 }

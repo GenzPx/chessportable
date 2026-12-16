@@ -5,6 +5,7 @@ from typing import Dict, List, Optional
 
 from .board import BISHOP, KNIGHT, PAWN, QUEEN, ROOK
 from .bots import BotProfile
+from .charlines import pick_line, piece_name
 from .i18n import get_language
 
 FIRST_MOVE_QUOTES: Dict[str, List[str]] = {
@@ -254,16 +255,19 @@ def react_to_player_move(
     opening_just_changed: bool,
     from_arc: bool,
     pieces_left: int,
+    best_san: str = "",
 ) -> Optional[str]:
     if get_language() != "id":
         if grade_code == "brilliant":
             return bot.say("good_player")
         if grade_code == "blunder":
-            return bot.say("blunder_player")
+            line = pick_line(bot.bot_id, "blunder_player", ctx={"best": best_san or "..."})
+            return line if line else bot.say("blunder_player")
         if gave_check:
             return bot.say("in_check")
         if captured_piece and abs(captured_piece) >= KNIGHT:
-            return bot.say("captured")
+            line = pick_line(bot.bot_id, "captured", ctx={"piece": piece_name(abs(captured_piece))})
+            return line if line else bot.say("captured")
         if ply == 1:
             return f"{san}! {bot.say('intro')}"
         if opening_just_changed and opening_name and ply <= 10:
@@ -282,13 +286,15 @@ def react_to_player_move(
         return random.choice(PROMO_QUEEN_QUOTES if promo_piece == QUEEN else PROMO_UNDER_QUOTES)
 
     if grade_code == "brilliant":
-        return random.choice(BRILLIANT_QUOTES)
+        line = pick_line(bot.bot_id, "good_player", local=True)
+        return line if line else random.choice(BRILLIANT_QUOTES)
 
     if grade_code == "miss":
         return random.choice(MISS_QUOTES)
 
     if grade_code == "blunder":
-        return bot.say("blunder_player")
+        line = pick_line(bot.bot_id, "blunder_player", local=True, ctx={"best": best_san or "..."})
+        return line if line else bot.say("blunder_player")
 
     if opening_just_changed and opening_name:
         for kw, quotes in OPENING_REACTION_BY_KEYWORD:
@@ -303,11 +309,15 @@ def react_to_player_move(
         return random.choice(CASTLE_K_QUOTES)
 
     if gave_check:
-        return bot.say("in_check")
+        line = pick_line(bot.bot_id, "in_check", local=True)
+        return line if line else bot.say("in_check")
 
     if captured_piece:
         pt = abs(captured_piece)
         if pt >= KNIGHT or random.random() < 0.45:
+            line = pick_line(bot.bot_id, "captured", local=True, ctx={"piece": piece_name(pt)})
+            if line:
+                return line
             pool = PLAYER_CAPTURES_BOT.get(pt)
             if pool and random.random() < 0.75:
                 return random.choice(pool)
@@ -317,10 +327,12 @@ def react_to_player_move(
         return random.choice(ARC_QUOTES)
 
     if grade_code == "great" and ply >= 8 and random.random() < 0.45:
-        return bot.say("good_player")
+        line = pick_line(bot.bot_id, "good_player", local=True)
+        return line if line else bot.say("good_player")
 
     if pieces_left <= 10 and ply >= 30 and random.random() < 0.35:
-        return random.choice(ENDGAME_QUOTES)
+        line = pick_line(bot.bot_id, "endgame", local=True)
+        return line if line else random.choice(ENDGAME_QUOTES)
 
     return None
 
@@ -374,14 +386,31 @@ def react_to_bot_move(
     opening_name: str,
     opening_just_changed: bool,
     pieces_left: int,
+    swing_cp: int = 0,
+    comeback: bool = False,
+    adv_cp: int = 0,
 ) -> Optional[str]:
+    if comeback:
+        line = pick_line(bot.bot_id, "comeback")
+        if line:
+            return line
+    if swing_cp >= 250:
+        line = pick_line(bot.bot_id, "brilliant")
+        if line:
+            return line
+    if adv_cp >= 400 and ply >= 12 and random.random() < 0.3:
+        line = pick_line(bot.bot_id, "taunt")
+        if line:
+            return line
+
     if get_language() != "id":
         if gave_check:
             return bot.say("check")
         if captured_piece and abs(captured_piece) >= KNIGHT:
-            return bot.say("capture")
+            line = pick_line(bot.bot_id, "capture", ctx={"piece": piece_name(abs(captured_piece))})
+            return line if line else bot.say("capture")
         if random.random() < 0.25:
-            return bot.say("idle")
+            return bot.say("think") if random.random() < 0.35 else bot.say("idle")
         return None
 
     if memory_note == "avoided":
@@ -398,6 +427,9 @@ def react_to_bot_move(
     if captured_piece:
         pt = abs(captured_piece)
         if pt >= KNIGHT:
+            line = pick_line(bot.bot_id, "capture", ctx={"piece": piece_name(pt)})
+            if line and random.random() < 0.8:
+                return line
             pool = BOT_CAPTURES_PLAYER.get(pt)
             if pool and random.random() < 0.75:
                 return random.choice(pool)
@@ -414,9 +446,10 @@ def react_to_bot_move(
         return random.choice(BOT_VOICE_OPENING[bot.bot_id])
 
     if pieces_left <= 10 and ply >= 30 and random.random() < 0.3:
-        return random.choice(ENDGAME_QUOTES)
+        line = pick_line(bot.bot_id, "endgame", local=True)
+        return line if line else random.choice(ENDGAME_QUOTES)
 
     if random.random() < 0.24:
-        return bot.say("idle")
+        return bot.say("think") if random.random() < 0.35 else bot.say("idle")
 
     return None

@@ -19,8 +19,6 @@ _DATA_DIR = os.path.join(os.path.dirname(__file__), "data", "charlines")
 _cache: Dict[str, Dict[str, Dict[str, List[str]]]] = {}
 
 ALIASES: Dict[str, str] = {
-    "captured": "capture",
-    "in_check": "check",
     "blunder": "blunder_player",
     "good": "good_player",
     "greeting": "intro",
@@ -54,19 +52,45 @@ def _candidate_ids(bot_id: str) -> List[str]:
     return ids
 
 
-def pick_line(bot_id: str, event: str, lang: Optional[str] = None) -> Optional[str]:
-    """Return a random dialogue line for ``bot_id``/``event`` or None."""
+def piece_name(piece_type: int, lang: Optional[str] = None) -> str:
+    """Nama buah catur terlokalisasi (untuk placeholder {piece})."""
+    if lang is None:
+        from .i18n import get_language
+        lang = get_language()
+    names = {
+        "id": {1: "pion", 2: "kuda", 3: "gajah", 4: "benteng", 5: "menteri"},
+        "en": {1: "pawn", 2: "knight", 3: "bishop", 4: "rook", 5: "queen"},
+    }
+    table = names.get(lang) or names["en"]
+    return table.get(abs(piece_type), "bidak" if lang == "id" else "piece")
+
+
+def pick_line(bot_id: str, event: str, lang: Optional[str] = None, ctx: Optional[dict] = None,
+              local: bool = False) -> Optional[str]:
+    """Return a random dialogue line for ``bot_id``/``event`` or None.
+
+    local=True: hanya pakai bahasa aktif (tanpa fallback en) -> generic pool
+    bahasa lokal tetap jadi cadangan di pemanggil.
+    ctx: placeholder seperti {piece} / {best} dalam baris dialog.
+    """
     if not bot_id:
         return None
     event = ALIASES.get(event, event)
     if lang is None:
         from .i18n import get_language
         lang = get_language()
+    langs = (lang,) if local else (lang, "en")
     for bid in _candidate_ids(bot_id):
-        for lng in (lang, "en"):
+        for lng in langs:
             pool = _load(lng).get(bid, {}).get(event)
             if pool:
-                return random.choice(pool)
+                line = random.choice(pool)
+                if ctx:
+                    try:
+                        line = line.format(**ctx)
+                    except (KeyError, IndexError):
+                        pass
+                return line
     return None
 
 

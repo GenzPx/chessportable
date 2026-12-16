@@ -2455,6 +2455,8 @@ def play_match(
                 tracker.memory_hits += 1
 
             pieces_left_ai = sum(1 for sq in board.squares if sq != EMPTY)
+            swing_cp = res.score_cp + (last_eval_cp if last_eval_side == player_color else -last_eval_cp)
+            comeback_flag = (last_eval_side == player_color and last_eval_cp >= 250 and -res.score_cp >= 50)
             ai_line = react_to_bot_move(
                 bot=active_bot,
                 san=bot_san,
@@ -2466,6 +2468,9 @@ def play_match(
                 opening_name=opening_name,
                 opening_just_changed=(opening_name != prev_op_name),
                 pieces_left=pieces_left_ai,
+                swing_cp=swing_cp,
+                comeback=comeback_flag,
+                adv_cp=res.score_cp,
             )
             if ai_line is not None:
                 bot_message = ai_line
@@ -3021,6 +3026,7 @@ def play_match(
             opening_just_changed=(opening_name != prev_op_name),
             from_arc=from_arc,
             pieces_left=pieces_left_pl,
+            best_san=best_san,
         )
         if p_line is not None:
             bot_message = p_line
