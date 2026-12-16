@@ -6,7 +6,7 @@ Homepage: https://github.com/GenzPx/chessportable
 Depends: python
 Section: games
 Priority: optional
-Installed-Size: 644
+Installed-Size: 688
 Description: ChessPortable CLI chess for Termux by GenzPX
  ChessPortable v9.1.1 by GenzPX is a 12-language
  pure-Python terminal chess suite for Termux with phone locale auto-detection.
@@ -18,8 +18,8 @@ Description: ChessPortable CLI chess for Termux by GenzPX
  Gym, 16 Opening Drills, 60 puzzles + 3m Blitz,
  Heatmap, Blunder Guard, Blindfold, Knockout Cup, 10 themes, 25 medals & 187 ECO.
 Filename: ./chessportable_9.1.1_all.deb
-Size: 149526
-MD5sum: 7c05ca66ab60bb1a5d0b60723e63ea25
-SHA1: 12cb8b84a0c66fa2c331dc581147a4ea45de91dc
-SHA256: 8b8396aa3fa9abc89f76906e3b41cbab885b6275bbcdc56e4bac029a508bfde0
+Size: 168636
+MD5sum: e2d9e7fd05c8ded41266dbebe530a15c
+SHA1: dcfa16f8fd07e60b917a280c2bfd7784757742d9
+SHA256: 7402d69a6d92cc4d2aa37eb232bca434c38bd1f2f261a4589d35651ce9c32ec0
 
