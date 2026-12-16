@@ -213,8 +213,8 @@ class TestAIAndEvolving(unittest.TestCase):
     def test_all_30_bots_and_tactics(self) -> None:
         self.assertEqual(len(CORE_BOTS), 10)
         self.assertEqual(len(EXTRA_BOTS), 20)
-        self.assertEqual(len(BOTS), 30)
-        self.assertEqual(len(BOT_BY_KEY), 30)
+        self.assertEqual(len(BOTS), 40)
+        self.assertEqual(len(BOT_BY_KEY), 40)
         ai = ChessAI()
 
         m1 = Board("r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4")
@@ -403,7 +403,7 @@ class TestStorageThemesAndCLI(unittest.TestCase):
                 self.assertEqual(get_bot_brain(prof2, "jim", 4000).generation, 1)
 
                 menu_txt = strip_ansi(render_main_menu(prof2))
-                self.assertIn("A 0-29", menu_txt)
+                self.assertIn("A 0-39", menu_txt)
                 self.assertIn("Adaptif 1420", menu_txt)
                 extra_txt = strip_ansi(render_extra_bots_menu(prof2))
                 self.assertIn("Budi", extra_txt)
@@ -1067,6 +1067,103 @@ class TestV40MultilingualWorldChampionship(unittest.TestCase):
             self.assertEqual(p_es.returncode, 0, f"stderr: {p_es.stderr}")
             out_es = strip_ansi(p_es.stdout)
             self.assertIn("ARENA DE VARIANTES", out_es)
+
+
+class TestV911WorldChampionship(unittest.TestCase):
+    def test_version_and_ultra_bots_unc_george(self) -> None:
+        from chessportable import __version__
+        from chessportable.bots import ULTRA_BOTS
+
+        self.assertEqual(__version__, "9.1.1")
+        self.assertEqual(len(ULTRA_BOTS), 10)
+        self.assertEqual(len(BOTS), 40)
+        ug = BOT_BY_KEY["39"]
+        self.assertEqual(ug.name, "UNC. George")
+        self.assertEqual(ug.elo, 9999)
+        self.assertGreaterEqual(ug.max_depth, 12)
+        self.assertEqual(ug.noise_cp, 0)
+        self.assertEqual(ug.blunder_rate, 0.0)
+        self.assertTrue(ug.use_quiescence and ug.use_pruning)
+        elos = [b.elo for b in BOTS]
+        self.assertEqual(sorted(elos)[0], 150)
+        self.assertEqual(max(elos), 9999)
+
+    def test_adaptive_uncapped_growth_and_depth_scaling(self) -> None:
+        from chessportable.bots import AdaptiveController, make_adaptive_profile
+
+        ctrl = AdaptiveController(1000)
+        for _ in range(40):
+            ctrl.update_after_game("win")
+        self.assertGreater(ctrl.elo, 4000, "Elo adaptif harus naik melewati 4000")
+
+        ctrl2 = AdaptiveController(1000)
+        for _ in range(30):
+            ctrl2.update_after_game("loss")
+        self.assertGreater(ctrl2.elo, 1000, "Progresi berbasis game harus tetap naik")
+
+        p_mid = make_adaptive_profile(6000)
+        self.assertGreaterEqual(p_mid.max_depth, 8)
+        p_top = make_adaptive_profile(9999)
+        self.assertGreaterEqual(p_top.max_depth, 12)
+        self.assertGreater(p_top.think_time, p_mid.think_time)
+
+        dna = PlayerDNA()
+        dna.games_analyzed = 20
+        brain = EvolvingBrain()
+        evo = EvolvingAdaptiveController(3900, dna, brain)
+        for _ in range(15):
+            evo.update_after_game("win", match_accuracy=80.0)
+        self.assertGreater(evo.elo, 4000, "EvolvingAdaptiveController harus tembus 4000")
+
+    def test_draw_rules_fivefold_seventyfive_claim(self) -> None:
+        b = Board()
+        self.assertIsNone(b.claimable_draw())
+        b.halfmove = 150
+        self.assertTrue(b.is_seventyfive_moves())
+        self.assertEqual(b.game_result()[0], "1/2-1/2")
+        self.assertIn("75", b.game_result()[1])
+
+        b = Board()
+        seq = ["g1f3", "g8f6", "f3g1", "f6g8"] * 2
+        for uci in seq:
+            leg = {move_to_uci(m): m for m in b.legal_moves()}
+            b.make_move(leg[uci], record_san=True)
+        self.assertTrue(b.is_threefold_repetition())
+        self.assertFalse(b.is_fivefold_repetition())
+        self.assertIsNotNone(b.claimable_draw())
+        self.assertEqual(b.game_result()[0], "1/2-1/2")
+
+    def test_bugfix_evaluate_player_move_think_time(self) -> None:
+        ai = ChessAI()
+        b = Board()
+        mv = b.legal_moves()[0]
+        cp_loss, score, best, book = ai.evaluate_player_move(b, mv, think_time=0.05)
+        self.assertIsInstance(cp_loss, int)
+
+    def test_aggressive_book_and_pgn_sanitization(self) -> None:
+        from chessportable.ai import lookup_book_move
+
+        b = Board()
+        self.assertIsNotNone(lookup_book_move(b, "aggressive"))
+
+        pgn = Board().to_pgn(
+            white_name='Bob "\x1b[31mHACK',
+            black_name="Ann\\evil",
+            white_elo="1500",
+            black_elo="1600",
+        )
+        self.assertNotIn("\x1b", pgn)
+        self.assertNotIn('"[31m', pgn)
+        self.assertIn("'[31m", pgn)
+
+    def test_cli_range_and_klaim_parse(self) -> None:
+        prof = {"adaptive_elo": 1000}
+        self.assertEqual(_parse_menu_selection("A 5000", prof), ("adaptive_global", 5000))
+        self.assertEqual(_parse_menu_selection("A 39", prof), ("adaptive_bot", (BOT_BY_KEY["39"], False)))
+        self.assertEqual(_parse_menu_selection("a30", prof), ("adaptive_bot", (BOT_BY_KEY["30"], False)))
+        act, _ = _parse_menu_selection("A 20000", prof)
+        self.assertEqual(act, "invalid")
+        self.assertEqual(_parse_menu_selection("unc george", prof), ("bot", BOT_BY_KEY["39"]))
 
 
 if __name__ == "__main__":

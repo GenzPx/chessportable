@@ -1,10 +1,21 @@
-# ♟ ChessPortable v4.0.0 ("World Championship")
+# ♟ ChessPortable v9.1.1
 
 **12-Language Cross-Platform Pure-Python CLI Chess Suite** by **GenzPX** — zero external dependencies, zero Stockfish required, built for **Termux (Android), Linux, macOS, and Windows**.
 
-Automatically detects your **phone / OS language** on launch (including Android `getprop` locale on Termux!) across **12 world languages**, packed with **30 Bots + Custom Bot Builder**, **6 Chess Variants (incl. Atomic & Horde)**, **WiFi/Hotspot LAN 2P Multiplayer + Chat**, **UCI Engine Mode (`--uci`)**, **Mistake Retake Analyzer**, **Board Vision Gym & Endgame Lab**, **16 Opening Drills**, **60 Tactical Puzzles + 3m Blitz**, **Control Heatmap**, **Blunder Guard**, **Blindfold Mode**, **8-Player Knockout Cup**, and **10 Board Themes**!
+Automatically detects your **phone / OS language** on launch (including Android `getprop` locale on Termux!) across **12 world languages**, packed with **40 Bots (150–9999 Elo) incl. UNC. George**, **Adaptive AI (Elo naik terus hingga 9999)**, **Coach + Game Review + Lesson**, **6 Chess Variants (incl. Atomic & Horde)**, **WiFi/Hotspot LAN 2P Multiplayer + Chat**, **UCI Engine Mode (`--uci`)**, **Mistake Retake Analyzer**, **Board Vision Gym & Endgame Lab**, **16 Opening Drills**, **60 Tactical Puzzles + 3m Blitz**, **Control Heatmap**, **Blunder Guard**, **Blindfold Mode**, **8-Player Knockout Cup**, and **10 Board Themes**!
 
-![ChessPortable v4.0.0 Showcase](screenshots/all_screens_showcase.png)
+![ChessPortable v9.1.1 Showcase](screenshots/all_screens_showcase.png)
+
+---
+
+## 🚀 What's New in v9.1.1
+
+- **🤖 UNC. George (Elo 9999) + 10 Bot Ultra baru** (30–39): Seraphina, Ragnarok, Zephyr, Titan, Nemesis, Apex, Eclipse, Valhalla, Omnipotent, dan **UNC. George** — engine internal dimaksimalkan (depth 12, waktu berpikir panjang, opening book penuh, tanpa noise) yang dirancang **melampaui batas Stockfish 19** dalam dunia ChessPortable.
+- **📈 Adaptif Tanpa Batas (Elo 9999)**: Elo adaptif sekarang **naik terus seiring jumlah game yang dimainkan** (bukan cuma reaksi blunder) — depth & waktu berpikir ikut naik otomatis. Cap 4000 sudah dihapus!
+- **🎓 Coach Full Suite**: sesi **Pelatih** pasca-game (`[C]`) dengan rencana latihan adaptif berdasarkan DNA gaya mainmu, plus `coach`/`hint`/`ancaman` in-game.
+- **🤝 Aturan Remis Lengkap**: stalemate, pengulangan 3x **dan 5x**, aturan 50 **dan 75 langkah**, materi tidak cukup, **klaim remis manual** (`klaim`), tawaran remis berdasarkan **kesepakatan** (`draw`/`remis`), dan bot yang **menawarkan remis** saat posisi seimbang (balas `ya`/`tidak`).
+- **🛡 Hardening Keamanan**: sanitasi teks LAN (anti ANSI-injection), header PGN aman dari injeksi, tanpa `os.system`.
+- **🎮 Peningkatan UX**: 2P kini punya `draw`/`resign`, help diperbarui, bot custom bisa dibuat sampai **Elo 9999**.
 
 ---
 
@@ -34,7 +45,7 @@ Automatically detects your **phone / OS language** on launch (including Android 
 | **Python (`pip` / `pipx` / `uv`)** | `pip install chessportable` · `pipx install chessportable` | `pyproject.toml` |
 | **Node.js (`npm` / `npx`)** | `npx chessportable` · `npm install -g chessportable` | `npm-pkg/` |
 | **Termux (`pkg`)** | `pkg install chessportable` *(via APT repo below)* | `termux-pkg/build_deb.sh` |
-| **Debian / Ubuntu / Kali (`apt`)** | `sudo apt install ./chessportable_4.0.0_linux_all.deb` | `packaging/build_linux_deb.sh` |
+| **Debian / Ubuntu / Kali (`apt`)** | `sudo apt install ./chessportable_9.1.1_linux_all.deb` | `packaging/build_linux_deb.sh` |
 | **macOS & Linux (`Homebrew`)** | `brew install ./packaging/homebrew/chessportable.rb` | `packaging/homebrew/chessportable.rb` |
 | **Arch Linux (`AUR`)** | `makepkg -si` | `packaging/aur/PKGBUILD` |
 | **Windows (`Scoop`)** | `scoop install ./packaging/scoop/chessportable.json` | `packaging/scoop/chessportable.json` |
@@ -52,7 +63,7 @@ chessportable
 
 ---
 
-## 🖼️ v4.0.0 Screenshots Gallery
+## 🖼️ v9.1.1 Screenshots Gallery
 
 | Main Menu (`--lang en` Auto-Detect) | 12-Language Picker (`T → L` / `lang`) |
 | :---: | :---: |

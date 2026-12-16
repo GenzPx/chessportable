@@ -783,7 +783,16 @@ class Board:
     def is_fifty_moves(self) -> bool:
         return self.halfmove >= 100
 
+    def is_seventyfive_moves(self) -> bool:
+        return self.halfmove >= 150
+
     def is_threefold_repetition(self) -> bool:
+        return self._repetition_count() >= 3
+
+    def is_fivefold_repetition(self) -> bool:
+        return self._repetition_count() >= 5
+
+    def _repetition_count(self) -> int:
         cur = self.zobrist
         count = 0
 
@@ -791,9 +800,15 @@ class Board:
         for i in range(len(self.hash_history) - 1, start - 1, -2):
             if self.hash_history[i] == cur:
                 count += 1
-                if count >= 3:
-                    return True
-        return False
+        return count
+
+    def claimable_draw(self) -> Optional[str]:
+
+        if self.is_threefold_repetition():
+            return "Pengulangan posisi 3x (Threefold Repetition)"
+        if self.is_fifty_moves():
+            return "Aturan 50 langkah (50-Move Rule)"
+        return None
 
     def is_insufficient_material(self) -> bool:
         minors: List[Tuple[int, int]] = []
@@ -823,6 +838,10 @@ class Board:
                 winner = "0-1" if self.turn == WHITE else "1-0"
                 return (winner, "Skakmat (Checkmate)")
             return ("1/2-1/2", "Remis — Stalemate (Buntu)")
+        if self.is_fivefold_repetition():
+            return ("1/2-1/2", "Remis — Pengulangan posisi 5x (Fivefold Repetition)")
+        if self.is_seventyfive_moves():
+            return ("1/2-1/2", "Remis — Aturan 75 langkah (75-Move Rule)")
         if self.is_threefold_repetition():
             return ("1/2-1/2", "Remis — Pengulangan posisi 3x (Threefold Repetition)")
         if self.is_fifty_moves():
@@ -1152,20 +1171,25 @@ class Board:
         opening: Optional[str] = None,
     ) -> str:
 
+        def _pgn_safe(raw: object) -> str:
+            s = str(raw)
+            s = "".join(ch for ch in s if ch >= " " and ch != "\x7f")
+            return s.replace("\\", "/").replace('"', "'").strip()[:60]
+
         headers = [
-            f'[Event "{event}"]',
+            f'[Event "{_pgn_safe(event)}"]',
             '[Site "Termux ChessPortable"]',
-            f'[Date "{date_str}"]',
-            f'[White "{white_name}"]',
-            f'[Black "{black_name}"]',
-            f'[WhiteElo "{white_elo}"]',
-            f'[BlackElo "{black_elo}"]',
-            f'[Result "{result}"]',
+            f'[Date "{_pgn_safe(date_str)}"]',
+            f'[White "{_pgn_safe(white_name)}"]',
+            f'[Black "{_pgn_safe(black_name)}"]',
+            f'[WhiteElo "{_pgn_safe(white_elo)}"]',
+            f'[BlackElo "{_pgn_safe(black_elo)}"]',
+            f'[Result "{_pgn_safe(result)}"]',
         ]
         if eco:
-            headers.append(f'[ECO "{eco}"]')
+            headers.append(f'[ECO "{_pgn_safe(eco)}"]')
         if opening:
-            headers.append(f'[Opening "{opening}"]')
+            headers.append(f'[Opening "{_pgn_safe(opening)}"]')
         tokens: List[str] = []
         for i in range(0, len(self.san_history), 2):
             mnum = (i // 2) + 1

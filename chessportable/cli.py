@@ -188,12 +188,20 @@ def _safe_input(prompt: str) -> Optional[str]:
         print()
         return None
 
+def _sanitize_net_text(raw: object) -> str:
+    s = str(raw)
+    s = "".join(ch for ch in s if ch >= " " and ch != "\x7f")
+    return s.strip()[:120]
+
+def _norm_name(s: str) -> str:
+    return re.sub(r"[^a-z0-9]", "", s.lower())
+
 def _parse_menu_selection(
     raw: str, profile: Dict[str, Any]
 ) -> Tuple[str, Optional[Any]]:
     cleaned = raw.strip().strip("'\"")
     if not cleaned:
-        return ("invalid", "Pilih 0-29, B (Bot Ekstra), A (Adaptif), V (Varian), O (Akademi), K (Gym Visi), M (WiFi LAN), G (Turnamen), P (Puzzle), 2P, D, T, L, R, atau Q.")
+        return ("invalid", "Pilih 0-39, B (Bot Ekstra), A (Adaptif), V (Varian), O (Akademi), K (Gym Visi), M (WiFi LAN), G (Turnamen), P (Puzzle), 2P, D, T, L, R, atau Q.")
 
     low = cleaned.lower()
     if low in ("q", "quit", "exit"):
@@ -244,8 +252,8 @@ def _parse_menu_selection(
     if re.fullmatch(r"(?:a|adaptive|adaptif)\s+(?:list|roster|all|bots|daftar)", low):
         return ("adaptive_roster", None)
 
-    ad_bot_m = re.fullmatch(r"(?:a|adaptive|adaptif)\s*(2[0-9]|1[0-9]|[0-9])(?:\s+(fresh|reset))?", low)
-    if ad_bot_m:
+    ad_bot_m = re.fullmatch(r"(?:a|adaptive|adaptif)\s*([0-9]{1,2})(?:\s+(fresh|reset))?", low)
+    if ad_bot_m and ad_bot_m.group(1) in BOT_BY_KEY:
         key = ad_bot_m.group(1)
         fresh = ad_bot_m.group(2) is not None
         return ("adaptive_bot", (BOT_BY_KEY[key], fresh))
@@ -256,15 +264,15 @@ def _parse_menu_selection(
         if arg is None:
             return ("adaptive_global", int(profile.get("adaptive_elo", 1000)))
         elo_num = int(arg)
-        if 100 <= elo_num <= 4000:
+        if 100 <= elo_num <= 9999:
             return ("adaptive_global", elo_num)
-        return ("invalid", f"Elo '{arg}' di luar jangkauan. Gunakan A, A 0-29, A list, atau Elo 100-4000.")
+        return ("invalid", f"Elo '{arg}' di luar jangkauan. Gunakan A, A 0-39, A list, atau Elo 100-9999.")
 
     for bot in BOTS:
-        if low == bot.bot_id or low == bot.name.lower():
+        if low == bot.bot_id or low == bot.name.lower() or _norm_name(low) == _norm_name(bot.name):
             return ("bot", bot)
 
-    return ("invalid", f"Pilihan '{cleaned}' tidak dikenal. Ketik 0-29, B, A, A 0-29, V, O, K, M, G, P, 2P, D, T, L, atau R.")
+    return ("invalid", f"Pilihan '{cleaned}' tidak dikenal. Ketik 0-39, B, A, A 0-39, V, O, K, M, G, P, 2P, D, T, L, atau R.")
 
 def _choose_player_color() -> Optional[int]:
     print(f"\n{BOLD}{t('choose_side')}{RESET}")
@@ -556,6 +564,59 @@ def run_dna_lab(profile: Dict[str, Any]) -> None:
             time.sleep(0.6)
             continue
         return
+
+def run_coach_session(
+    profile: Dict[str, Any],
+    tracker: MatchTracker,
+    dna: PlayerDNA,
+    outcome: str,
+) -> None:
+    print()
+    print(f"{BOLD}{CYAN}═════════ SESI PELATIH ═════════{RESET}")
+    rank, rank_lbl, rank_color = tracker.match_rank()
+    acc = tracker.accuracy_percent()
+    print(f"  Performa tadi : {rank_color}{BOLD}[ {rank} ] {rank_lbl}{RESET} · Akurasi {acc}%")
+    counts = tracker.grade_counts()
+    print(
+        f"  Rincian       : {GREEN}! {counts['!']}{RESET}  {CYAN}!! {counts['!!']}{RESET}  "
+        f"{YELLOW}?! {counts['?!']}{RESET}  {RED}? {counts['?']}  ?? {counts['??']}{RESET}  "
+        f"{MAGENTA}✕ {counts['✕']}{RESET}"
+    )
+    weak = dna.weakest_phase()
+    strong = dna.strongest_phase()
+    print(f"\n  {BOLD}{YELLOW}📊 Profil gaya mainmu:{RESET} {dna.archetype()[0]} {DIM}({dna.archetype()[1]}){RESET}")
+    print(f"  Fase terkuat  : {GREEN}{strong}{RESET}  ·  Fase perlu latihan : {RED}{weak}{RESET}")
+
+    plan: List[str] = []
+    if weak == "Pembukaan":
+        plan.append("Buka menu {O} Akademi Pembukaan — kuasai 3-5 jalur favoritmu sampai lancar.")
+        plan.append("Hafalkan 1 rencana per pembukaan (misal: serangan sayap raja / mayoritas pion).")
+    if weak == "Tengah":
+        plan.append("Rutin {P} Puzzle Taktik (minimal 5 soal/hari) untuk tajam membaca kombinasi.")
+        plan.append("Sebelum melangkah, cek 3 ancaman lawan: skak, makan gratis, garpu (fork).")
+    if weak == "Akhir":
+        plan.append("Masuk {K} Gym Visi → Lab Endgame: Raja+Pion, Rook vs Pion, Gajah vs Kuda.")
+        plan.append("Latihan kunci: aktivasi raja di endgame & pion yang lolos (passed pawn).")
+    if counts["??"] + counts["?"] >= 3:
+        plan.append("Aktifkan Pelindung Blunder (ketik 'guard' saat main) supaya langkah berisiko diingatkan.")
+        plan.append("Setelah game, pakai {U} Ulangi Blunder untuk menebus kesalahan tadi.")
+    if counts["✕"] >= 1:
+        plan.append("Kamu sering melewatkan peluang menang — saat posisi unggul, cari langkah paksa (skak/makan).")
+    if not plan:
+        plan.append("Pertahankan ritme ini! Tantang bot 1 level di atas untuk mengukur progresmu.")
+    print(f"\n  {BOLD}{GREEN}🎯 Rencana latihan pelatih:{RESET}")
+    for i, item in enumerate(plan, 1):
+        print(f"   {i}. {item}")
+
+    top_ops = dna.top_openings(limit=3)
+    if top_ops:
+        ops_txt = " · ".join(f"{name} ({cnt}x)" for name, cnt in top_ops)
+        print(f"\n  {DIM}Pembukaan favoritmu: {ops_txt}{RESET}")
+    arch_danger = dna.archetype()[0]
+    print(f"  {DIM}Sesi ini tercatat di DNA-mu ({arch_danger}) — lawan adaptif akan mempelajarinya!{RESET}")
+    print()
+    _safe_input(f"{DIM}Tekan Enter untuk kembali...{RESET}")
+
 
 def _solve_single_puzzle(
     puzzle: Puzzle,
@@ -1027,7 +1088,7 @@ def _pick_bot_prompt(label: str, default_key: str) -> Optional[BotProfile]:
         return BOT_BY_KEY[s]
     low = s.lower()
     for b in BOTS:
-        if low == b.bot_id or low == b.name.lower():
+        if low == b.bot_id or low == b.name.lower() or _norm_name(low) == _norm_name(b.name):
             return b
     print(f"{YELLOW}Bot tidak dikenal, memakai {default_bot.name}.{RESET}")
     return default_bot
@@ -1039,7 +1100,7 @@ def run_watch_bvb_mode(ai: ChessAI, profile: Dict[str, Any]) -> None:
     print(f"{BOLD}{MAGENTA}║{RESET}         {BOLD}{WHITE_FG}♟  MEJA PENONTON: BOT VS BOT{RESET}             {BOLD}{MAGENTA}║{RESET}")
     print(f"{BOLD}{MAGENTA}╚══════════════════════════════════════════════════╝{RESET}")
     print()
-    print(f"{DIM}Pilih 2 bot mana saja dari 30 bot (0-29 atau nama, mis: 4, 21, 27, 29, alien, chronos).{RESET}")
+    print(f"{DIM}Pilih 2 bot mana saja dari 40 bot (0-39 atau nama, mis: 4, 21, 29, 39, alien, unc george).{RESET}")
     w_bot = _pick_bot_prompt("Bot Putih (♔)", "4")
     if w_bot is None:
         return
@@ -1415,10 +1476,10 @@ def run_custom_bot_builder(profile: Dict[str, Any]) -> Optional[BotProfile]:
     name = _safe_input(f"  Nama Bot {DIM}(mis: Garuda / Bro Andi){RESET}: ")
     if not name or not name.strip():
         return None
-    elo_raw = _safe_input(f"  Rating Elo [150-4000] {DIM}(Enter=1500){RESET}: ")
+    elo_raw = _safe_input(f"  Rating Elo [150-9999] {DIM}(Enter=1500){RESET}: ")
     elo = 1500
     if elo_raw and elo_raw.strip().isdigit():
-        elo = max(150, min(4000, int(elo_raw.strip())))
+        elo = max(150, min(9999, int(elo_raw.strip())))
     style_raw = _safe_input(
         f"  Gaya Main [{BOLD}1{RESET}=Agresif / {BOLD}2{RESET}=Seimbang / {BOLD}3{RESET}=Posisional] {DIM}(Enter=2){RESET}: "
     )
@@ -1470,6 +1531,7 @@ def run_lan_mode(profile: Dict[str, Any]) -> None:
         if pl in ("1", "host"):
             print(f"\n{CYAN}📡 Menunggu lawan bergabung ke {BOLD}{local_ip}:{port}{RESET}" + (f" (PIN: {pin})" if pin else "") + "...")
             sess, opp_name = host_lan_game(port=port, host_name=my_name, pin=pin)
+            opp_name = _sanitize_net_text(opp_name) or "Lawan"
             my_color = WHITE
             print(f"{GREEN}✔ {opp_name} berhasil bergabung! Kamu bermain PUTIH.{RESET}")
         else:
@@ -1478,6 +1540,7 @@ def run_lan_mode(profile: Dict[str, Any]) -> None:
                 return
             print(f"{CYAN}🔗 Menyambung ke {host_ip}:{port}...{RESET}")
             sess, opp_name = join_lan_game(host_ip=host_ip, port=port, guest_name=my_name, pin=pin)
+            opp_name = _sanitize_net_text(opp_name) or "Lawan"
             my_color = BLACK
             print(f"{GREEN}✔ Tersambung ke meja {opp_name}! Kamu bermain HITAM.{RESET}")
     except Exception as exc:
@@ -1535,7 +1598,7 @@ def run_lan_mode(profile: Dict[str, Any]) -> None:
                     continue
                 low = txt.lower()
                 if low.startswith("chat "):
-                    msg_txt = txt[5:].strip()
+                    msg_txt = _sanitize_net_text(txt[5:])
                     if msg_txt:
                         sess.send({"type": "chat", "text": msg_txt})
                         status_note = f"{CYAN}💬 Kamu: {msg_txt}{RESET}"
@@ -1570,7 +1633,7 @@ def run_lan_mode(profile: Dict[str, Any]) -> None:
                         return
                     ptype = pkt.get("type")
                     if ptype == "chat":
-                        status_note = f"{YELLOW}💬 {opp_name}: {pkt.get('text', '')}{RESET}"
+                        status_note = f"{YELLOW}💬 {opp_name}: {_sanitize_net_text(pkt.get('text', ''))}{RESET}"
                         print(status_note)
                         continue
                     if ptype == "resign":
@@ -1916,6 +1979,43 @@ def play_pvp_match(profile: Dict[str, Any]) -> str:
             status_note = f"{GREEN}✔ PGN diekspor ke: {out}{RESET}"
             continue
 
+        if cmd in ("draw", "remis", "seri"):
+            other_lbl = "Hitam" if board.turn == WHITE else "Putih"
+            conf = _safe_input(f"{YELLOW}{turn_name} menawarkan remis. {other_lbl} setuju? [y/N]: {RESET}")
+            if conf and conf.strip().lower() in ("y", "yes", "ya"):
+                clear_screen()
+                print(
+                    render_board(
+                        board, None, WHITE, style=style, theme_id=theme_id,
+                        flipped=flipped, pvp_mode=True, show_eval=False,
+                        white_clock=white_clock, black_clock=black_clock,
+                        status_note=f"{BOLD}{YELLOW}🤝 HASIL 2P: 1/2-1/2 — Remis berdasarkan kesepakatan{RESET}",
+                    )
+                )
+                ans = _safe_input(f"\n[{BOLD}1{RESET}] Main lagi  [{BOLD}2{RESET}] Menu utama: ")
+                if ans and ans.strip() == "1":
+                    return "rematch"
+                return "menu"
+            status_note = f"{CYAN}Tawaran remis ditolak. Permainan berlanjut!{RESET}"
+            continue
+
+        if cmd in ("resign", "menyerah"):
+            res_code = "0-1" if board.turn == WHITE else "1-0"
+            winner = "Hitam" if board.turn == WHITE else "Putih"
+            clear_screen()
+            print(
+                render_board(
+                    board, None, WHITE, style=style, theme_id=theme_id,
+                    flipped=flipped, pvp_mode=True, show_eval=False,
+                    white_clock=white_clock, black_clock=black_clock,
+                    status_note=f"{BOLD}{YELLOW}🏆 HASIL 2P: {res_code} — {turn_name} menyerah, {winner} menang!{RESET}",
+                )
+            )
+            ans = _safe_input(f"\n[{BOLD}1{RESET}] Main lagi  [{BOLD}2{RESET}] Menu utama: ")
+            if ans and ans.strip() == "1":
+                return "rematch"
+            return "menu"
+
 
         if white_clock is not None and black_clock is not None:
             if board.turn == WHITE:
@@ -2008,6 +2108,7 @@ def play_match(
     opening_name: str = ""
     hot_streak: int = 0
     arc_queue: List[str] = []
+    bot_draw_offer: bool = False
     needs_render = True
 
     if board.move_history:
@@ -2166,11 +2267,14 @@ def play_match(
 
         while True:
             ans = _safe_input(
-                f"[{BOLD}1{RESET}] Rematch  [{BOLD}2{RESET}] Menu  [{BOLD}P{RESET}] Replay  [{BOLD}U{RESET}] Ulangi Blunder  [{BOLD}V{RESET}] Catatan  [{BOLD}E{RESET}] PGN  [{BOLD}3{RESET}] Keluar: "
+                f"[{BOLD}1{RESET}] Rematch  [{BOLD}2{RESET}] Menu  [{BOLD}C{RESET}] Pelatih  [{BOLD}P{RESET}] Replay  [{BOLD}U{RESET}] Ulangi Blunder  [{BOLD}V{RESET}] Catatan  [{BOLD}E{RESET}] PGN  [{BOLD}3{RESET}] Keluar: "
             )
             if ans is None:
                 return ("quit", outcome)
             low = ans.strip().lower()
+            if low in ("c", "coach", "pelatih"):
+                run_coach_session(profile, tracker, dna, outcome)
+                continue
             if low in ("p", "replay", "putar"):
                 run_replay_viewer(saved_entry, profile, ai=ai)
                 continue
@@ -2374,6 +2478,21 @@ def play_match(
             elif res.from_book:
                 extra_tag = f" {DIM}· langkah buku{RESET}"
             status_note = f"{CYAN}{t('bot_moved', name=active_bot.name, san=f'{BOLD}{bot_san}{RESET}')}{extra_tag}{bot_blast_note}"
+
+            if (
+                variant == "standard"
+                and not bot_draw_offer
+                and len(board.move_history) >= 30
+                and random.random() < 0.10
+            ):
+                ev_offer = ai.evaluate(board)
+                if abs(ev_offer) <= 35 and abs(board.material_balance()) <= 2:
+                    bot_draw_offer = True
+                    bot_message = (
+                        f"Posisi ini seimbang. {active_bot.name} menawarkan remis — "
+                        f"ketik 'ya' untuk setuju, 'tidak' untuk lanjut!"
+                    )
+                    status_note += f"\n  {YELLOW}🤝 Tawaran remis dari {active_bot.name}! (ya / tidak){RESET}"
             needs_render = True
             continue
 
@@ -2409,6 +2528,16 @@ def play_match(
             parts = cmd_raw.split()
             cmd = parts[0].lower()
             arg = " ".join(parts[1:]).strip()
+
+            if bot_draw_offer:
+                if cmd in ("ya", "yes", "y", "ok", "oke", "terima", "setuju", "agree", "draw", "remis", "seri"):
+                    return _finish_game("draw", f"{active_bot.name} menawarkan remis — kesepakatan bersama", "1/2-1/2")
+                if cmd in ("tidak", "no", "n", "tolak", "decline", "lanjut"):
+                    bot_draw_offer = False
+                    status_note = f"{CYAN}Tawaran remis dari {active_bot.name} ditolak. Ayo lanjut bertarung!{RESET}"
+                    needs_render = True
+                    continue
+                bot_draw_offer = False
 
             if cmd in ("lang", "language", "bahasa"):
                 run_language_picker(profile, direct_arg=arg)
@@ -2741,12 +2870,21 @@ def play_match(
                 needs_render = True
             continue
 
-        if cmd == "draw":
+        if cmd in ("draw", "remis", "seri"):
+            if bot_draw_offer:
+                return _finish_game("draw", f"{active_bot.name} menawarkan remis — kesepakatan bersama", "1/2-1/2")
             ev = ai.evaluate(board)
             ai_score = -ev
-            if ai_score <= -30 or (len(board.move_history) >= 30 and ai_score <= 25):
+            if ai_score <= -50 or (len(board.move_history) >= 30 and ai_score <= 30):
                 return _finish_game("draw", f"{active_bot.name} menerima tawaran remis", "1/2-1/2")
             print(f'{active_bot.color_code}{active_bot.name}:{RESET} "Belum saatnya remis! Ayo lanjut tanding!"')
+            continue
+
+        if cmd in ("klaim", "claim"):
+            reason = board.claimable_draw()
+            if reason:
+                return _finish_game("draw", f"Klaim remis diterima — {reason}", "1/2-1/2")
+            print(f"{YELLOW}Belum bisa klaim remis: butuh pengulangan posisi 3x atau aturan 50 langkah.{RESET}")
             continue
 
         if cmd == "resign":
@@ -3112,7 +3250,7 @@ def _build_arg_parser() -> argparse.ArgumentParser:
     p.add_argument("--ascii", action="store_true", help="Gunakan tampilan papan ASCII berwarna.")
     p.add_argument("--plain", action="store_true", help="Gunakan tampilan papan ASCII klasik.")
     p.add_argument("--theme", choices=tuple(THEME_BY_ID.keys()), default=None, help="Pilih tema warna papan.")
-    p.add_argument("--bot", type=str, default=None, help="Langsung lawan bot nomor 0-29 (misal: --bot 4 atau --bot 27).")
+    p.add_argument("--bot", type=str, default=None, help="Langsung lawan bot nomor 0-39 (misal: --bot 4 atau --bot 39).")
     p.add_argument("--adaptive", nargs="?", const="default", default=None, help="Langsung main Adaptif (utama atau per-bot 0-29, mis: --adaptive 4).")
     p.add_argument("--puzzles", action="store_true", help="Langsung masuk mode Tactical Puzzles.")
     p.add_argument("--gauntlet", action="store_true", help="Langsung masuk mode Turnamen / Piala Eliminasi.")
@@ -3185,7 +3323,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         elif args.adaptive in BOT_BY_KEY:
             pending_selection = ("adaptive_bot", (BOT_BY_KEY[args.adaptive], False))
         elif args.adaptive.isdigit():
-            pending_selection = ("adaptive_global", max(100, min(4000, int(args.adaptive))))
+            pending_selection = ("adaptive_global", max(100, min(9999, int(args.adaptive))))
     elif args.bot is not None and args.bot in BOT_BY_KEY:
         pending_selection = ("bot", BOT_BY_KEY[args.bot])
 
@@ -3235,7 +3373,7 @@ def main(argv: Optional[List[str]] = None) -> int:
                     clear_screen()
                     print(render_extra_bots_menu(profile))
                     print()
-                    sub_raw = _safe_input(f"{BOLD}{YELLOW}Pilih Bot Ekstra (10-29 / C1.. / '+' Buat Custom / A 10-29 / Enter=Kembali): {RESET}")
+                    sub_raw = _safe_input(f"{BOLD}{YELLOW}Pilih Bot Ekstra/Ultra (10-39 / C1.. / '+' Buat Custom / A 10-39 / Enter=Kembali): {RESET}")
                     if sub_raw is None:
                         print(f"{DIM}Sampai jumpa di papan catur!{RESET}")
                         return 0

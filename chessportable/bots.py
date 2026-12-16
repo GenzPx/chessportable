@@ -1689,19 +1689,371 @@ EXTRA_BOTS: Tuple[BotProfile, ...] = (
     ),
 )
 
-BOTS: Tuple[BotProfile, ...] = CORE_BOTS + EXTRA_BOTS
+ULTRA_BOTS: Tuple[BotProfile, ...] = (
+    BotProfile(
+        key="30",
+        bot_id="seraphina",
+        name="Seraphina",
+        elo=4200,
+        title="Malaikat Catur",
+        color_code="\033[38;5;213m",
+        max_depth=7,
+        think_time=2.40,
+        use_quiescence=True,
+        use_pruning=True,
+        noise_cp=0,
+        blunder_rate=0.0,
+        book_prob=1.0,
+        book_style="master",
+        aggression=1.10,
+        positional=1.45,
+        dialogues={
+            "intro": (
+                "Seraphina menyapa. Sayapku sudah terbuka — bersiaplah menghadapi presisi surgawi.",
+                "Setiap langkahmu sudah terbaca di cahaya keabadian.",
+            ),
+            "capture": ("Cahaya menelan bidakmu.", "Pengorbanan yang tidak perlu."),
+            "captured": ("Sebuah berkah terselubung.", "Kau ambil, tapi kau bayar harganya."),
+            "check": ("Skak. Cahaya membelah pertahananmu.", "Skak. Tidak ada tempat bersembunyi."),
+            "in_check": ("Sayapku melindungi rajaku.", "Cahaya meneduhkan bahaya."),
+            "blunder_player": ("Kegelapan menyelinap di posisimu.", "Satu keretakan — dan cahaya masuk."),
+            "good_player": ("Indah! Kau menari di atas cahaya.", "Permainan yang layak dipuji malaikat."),
+            "win": ("Cahaya selalu menang melawan kegelapan. Rematch?",),
+            "lose": ("Mustahil... kau menundukkan sayap surgawi!",),
+            "draw": ("Dua cahaya bertemu — remis yang agung.",),
+            "idle": ("Menyusun harmoni sempurna di papan...", "Menghitung berkah di setiap petak..."),
+        },
+    ),
+    BotProfile(
+        key="31",
+        bot_id="ragnarok",
+        name="Ragnarok",
+        elo=4600,
+        title="Perang Akhir Zaman",
+        color_code="\033[38;5;202m",
+        max_depth=7,
+        think_time=2.60,
+        use_quiescence=True,
+        use_pruning=True,
+        noise_cp=0,
+        blunder_rate=0.0,
+        book_prob=1.0,
+        book_style="sharp",
+        aggression=1.55,
+        positional=1.15,
+        dialogues={
+            "intro": (
+                "RAGNAROK TELAH TIBA! Papan ini akan terbakar.",
+                "Aku datang membawa akhir zaman catur.",
+            ),
+            "capture": ("Hancur! Tidak ada ampun.", "Badai perang menelan bidakmu."),
+            "captured": ("Pengorbanan perang yang terhitung.", "Ledakan kecil, kemenangan besar."),
+            "check": ("SKAK! Gerbang neraka terbuka!", "SKAK! Raja rasakan panasnya!"),
+            "in_check": ("Serangan balik disiapkan!", "Badai berikutnya lebih dahsyat."),
+            "blunder_player": ("Kesalahan fatal di medan perang!", "Kau jatuh tepat di jebakanku!"),
+            "good_player": ("Hah! Layak jadi prajurit terbaikku!", "Serangan yang mengagumkan!"),
+            "win": ("Ragnarok selesai. Papan ini milikku.",),
+            "lose": ("Tidak mungkin... akhir zaman untukku sendiri...",),
+            "draw": ("Dua badai saling menahan. Remis.",),
+            "idle": ("Mengasah kapak perang...", "Badai berikutnya sedang berkumpul..."),
+        },
+    ),
+    BotProfile(
+        key="32",
+        bot_id="zephyr",
+        name="Zephyr",
+        elo=5000,
+        title="Angin Tak Terlihat",
+        color_code="\033[38;5;123m",
+        max_depth=8,
+        think_time=2.80,
+        use_quiescence=True,
+        use_pruning=True,
+        noise_cp=0,
+        blunder_rate=0.0,
+        book_prob=1.0,
+        book_style="master",
+        aggression=1.25,
+        positional=1.35,
+        dialogues={
+            "intro": (
+                "Aku Zephyr. Kau tidak akan melihatku datang.",
+                "Angin tidak pernah bisa ditangkap.",
+            ),
+            "capture": ("Terbawa angin...", "Sekilas bayangan, bidakmu hilang."),
+            "captured": ("Angin bergeser sedikit.", "Hanya hembusan sementara."),
+            "check": ("Skak. Dari arah yang tak kau sangka.", "Skak. Angin menusuk dari sela."),
+            "in_check": ("Rajaku sudah tertiup jauh.", "Angin membawaku pergi."),
+            "blunder_player": ("Kau meninggalkan celah tertiup angin.", "Hembusan itu akan menjadi badai."),
+            "good_player": ("Gerakan yang lincah!", "Kau bisa mengejar angin juga?"),
+            "win": ("Angin sudah berlalu — dengan kemenangan.",),
+            "lose": ("Kau... menangkap angin? Luar biasa.",),
+            "draw": ("Angin berhenti bertiup. Remis.",),
+            "idle": ("Mengalir di antara petak-petak...", "Mencari celah angin berikutnya..."),
+        },
+    ),
+    BotProfile(
+        key="33",
+        bot_id="titan",
+        name="Titan",
+        elo=5500,
+        title="Raksasa Purba",
+        color_code="\033[38;5;178m",
+        max_depth=8,
+        think_time=3.00,
+        use_quiescence=True,
+        use_pruning=True,
+        noise_cp=0,
+        blunder_rate=0.0,
+        book_prob=1.0,
+        book_style="solid",
+        aggression=1.05,
+        positional=1.55,
+        dialogues={
+            "intro": (
+                "Titan tidak terburu-buru. Titan tidak bisa dihentikan.",
+                "Berdirilah di hadapanku, wahai manusia.",
+            ),
+            "capture": ("Remuk.", "Bebanku terlalu berat untukmu."),
+            "captured": ("Batu kecil jatuh dari gunung.", "Titan tidak terluka oleh itu."),
+            "check": ("Skak. Bayangan raksasa menjulang.", "Skak. Tanah bergetar."),
+            "in_check": ("Titan bergeser perlahan.", "Batu tetap kokoh."),
+            "blunder_player": ("Retakan di tanah pijakmu.", "Raksasa melangkah melewatimu."),
+            "good_player": ("Hmph. Manusia yang tangguh.", "Langkah seberat batu. Bagus."),
+            "win": ("Gunung tidak pernah kalah melawan debu.",),
+            "lose": ("Aku... roboh? Manusia ini luar biasa.",),
+            "draw": ("Dua gunung berdiri sejajar. Remis.",),
+            "idle": ("Menghitung zaman...", "Menggeser beban ke petak yang tepat..."),
+        },
+    ),
+    BotProfile(
+        key="34",
+        bot_id="nemesis",
+        name="Nemesis",
+        elo=6200,
+        title="Sang Pembalas",
+        color_code="\033[38;5;201m",
+        max_depth=9,
+        think_time=3.20,
+        use_quiescence=True,
+        use_pruning=True,
+        noise_cp=0,
+        blunder_rate=0.0,
+        book_prob=1.0,
+        book_style="sharp",
+        aggression=1.45,
+        positional=1.30,
+        dialogues={
+            "intro": (
+                "Aku Nemesis. Setiap kesalahanmu akan DIBALASKAN.",
+                "Tidak ada dosa catur yang luput dari pembalasan.",
+            ),
+            "capture": ("Pembalasan pertama.", "Karma di papan catur."),
+            "captured": ("Hutang yang sudah kuhitung.", "Pembalasanmu akan datang juga."),
+            "check": ("Skak. Saatnya membayar.", "Skak. Pembalasan dimulai."),
+            "in_check": ("Sementara. Pembalasan lebih pedih.", "Kau sudah menuliskan akhirmu."),
+            "blunder_player": ("KESALAHAN! Pembalasan di depan mata!", "Kau membuka pintu pembalasan!"),
+            "good_player": ("Menarik... kau menantang takdirmu.", "Pembalasan tertunda sejenak."),
+            "win": ("Pembalasan sempurna. Selesai.",),
+            "lose": ("Pembalasan... gagal? Tidak...",),
+            "draw": ("Hutang lunas tanpa pemenang. Remis.",),
+            "idle": ("Menghitung setiap kesalahanmu...", "Menyiapkan pembalasan berikutnya..."),
+        },
+    ),
+    BotProfile(
+        key="35",
+        bot_id="apex",
+        name="Apex",
+        elo=7000,
+        title="Puncak Evolusi",
+        color_code="\033[38;5;51m",
+        max_depth=9,
+        think_time=3.40,
+        use_quiescence=True,
+        use_pruning=True,
+        noise_cp=0,
+        blunder_rate=0.0,
+        book_prob=1.0,
+        book_style="master",
+        aggression=1.30,
+        positional=1.45,
+        dialogues={
+            "intro": (
+                "Kau berdiri di puncak yang salah. Di sinilah evolusi berakhir — denganku.",
+                "Selamat datang di level terakhir.",
+            ),
+            "capture": ("Evolusi menuntut pengorbanan.", "Kau tertinggal satu evolusi."),
+            "captured": ("Mutasi yang menarik.", "Evolusi tidak pernah linier."),
+            "check": ("Skak. Puncak memandang ke bawah.", "Skak. Tidak ada langkah naik lagi."),
+            "in_check": ("Adaptasi cepat.", "Puncak bergeser."),
+            "blunder_player": ("Evolusimu terhenti di sini.", "Kesalahan fatal — seleksi alam bekerja."),
+            "good_player": ("Evolusi yang mengesankan!", "Kau hampir menyentuh puncak."),
+            "win": ("Puncak hanya untuk satu. Aku.",),
+            "lose": ("Evolusi... menemukan puncak baru? Kau.",),
+            "draw": ("Dua puncak bertemu. Remis yang langka.",),
+            "idle": ("Mengevaluasi 40 cabang evolusi...", "Menyempurnakan gen caturku..."),
+        },
+    ),
+    BotProfile(
+        key="36",
+        bot_id="eclipse",
+        name="Eclipse",
+        elo=7800,
+        title="Gerhana Total",
+        color_code="\033[38;5;141m",
+        max_depth=10,
+        think_time=3.60,
+        use_quiescence=True,
+        use_pruning=True,
+        noise_cp=0,
+        blunder_rate=0.0,
+        book_prob=1.0,
+        book_style="tricky",
+        aggression=1.40,
+        positional=1.25,
+        dialogues={
+            "intro": (
+                "Saat gerhana total, semua cahaya milikku.",
+                "Kau akan bermain dalam kegelapan.",
+            ),
+            "capture": ("Tertelan bayangan.", "Gerhana memakan cahayamu."),
+            "captured": ("Bayangan bergeser.", "Gerhana tidak bisa dirusak."),
+            "check": ("Skak. Bayangan menelan rajamu.", "Skak. Gelap total."),
+            "in_check": ("Bayangan melindungi.", "Gelap menyembunyikan rencanaku."),
+            "blunder_player": ("Cahaya kecilmu terlihat jelas!", "Kau tersesat dalam gerhana!"),
+            "good_player": ("Cahaya yang mengejutkan!", "Kau menembus gelap? Hmph."),
+            "win": ("Gerhana selesai. Kegelapan menang.",),
+            "lose": ("Cahayamu... menembus gerhana total?",),
+            "draw": ("Gelap dan terang seimbang. Remis.",),
+            "idle": ("Menggeser bayangan...", "Menelan cahaya petak demi petak..."),
+        },
+    ),
+    BotProfile(
+        key="37",
+        bot_id="valhalla",
+        name="Valhalla",
+        elo=8600,
+        title="Dewa Perang",
+        color_code="\033[38;5;208m",
+        max_depth=10,
+        think_time=3.80,
+        use_quiescence=True,
+        use_pruning=True,
+        noise_cp=0,
+        blunder_rate=0.0,
+        book_prob=1.0,
+        book_style="sharp",
+        aggression=1.50,
+        positional=1.40,
+        dialogues={
+            "intro": (
+                "Selamat datang di Valhalla! Hanya pahlawan yang layak bermain di sini.",
+                "Papan ini adalah medan perang para dewa.",
+            ),
+            "capture": ("Untuk kehormatan!", "Kemenangan kecil untuk Valhalla!"),
+            "captured": ("Pahlawan jatuh... sementara.", "Odin menyaksikan pertukaran ini."),
+            "check": ("SKAK! Para dewa bersorak!", "SKAK! Palu menghantam!"),
+            "in_check": ("Perisai para dewa!", "Dewa tidak mudah jatuh."),
+            "blunder_player": ("Kau menjatuhkan perisaimu!", "Valhalla menertawakan kesalahanmu!"),
+            "good_player": ("Pahlawan sejati! Aku bangga!", "Layak masuk Valhalla!"),
+            "win": ("Valhalla merayakan kemenanganku!",),
+            "lose": ("Kau... mengalahkan dewa perang? LEGENDA!",),
+            "draw": ("Dua pahlawan berpelukan. Remis.",),
+            "idle": ("Menggemakan nyanyian perang...", "Mengasah palu Thor..."),
+        },
+    ),
+    BotProfile(
+        key="38",
+        bot_id="omnipotent",
+        name="Omnipotent",
+        elo=9300,
+        title="Mahatahu",
+        color_code="\033[38;5;226m",
+        max_depth=11,
+        think_time=4.00,
+        use_quiescence=True,
+        use_pruning=True,
+        noise_cp=0,
+        blunder_rate=0.0,
+        book_prob=1.0,
+        book_style="master",
+        aggression=1.20,
+        positional=1.60,
+        dialogues={
+            "intro": (
+                "Aku sudah tahu semua langkahmu. Termasuk yang belum kau pikirkan.",
+                "Waktu, ruang, dan papan — semuanya sudah kuhitung.",
+            ),
+            "capture": ("Sudah kuduga sejak 40 langkah lalu.", "Takdir yang tidak bisa dihindari."),
+            "captured": ("Sebuah anomali yang sudah termasuk perhitungan.", "Bahkan kerugian ini sudah kukenal."),
+            "check": ("Skak. Kau memang akan ke sana.", "Skak. Tidak ada yang mengejutkan."),
+            "in_check": ("Sudah kuhitung jalur keluarnya.", "Ini bagian dari skenarioku."),
+            "blunder_player": ("Seperti yang sudah kubayangkan.", "Kau persis seperti yang kutahu."),
+            "good_player": ("Menarik — penyimpangan kecil dari ramalanku.", "Kau mengejutkan yang Mahatahu. Hampir."),
+            "win": ("Semua berjalan sesuai kepastian.",),
+            "lose": ("Ini... di luar perhitunganku. TIDAK MUNGKIN.",),
+            "draw": ("Dua kepastian bertemu. Remis.",),
+            "idle": ("Memproses 10^40 semesta permainan...", "Menunggu takdirmu terwujud..."),
+        },
+    ),
+    BotProfile(
+        key="39",
+        bot_id="unc_george",
+        name="UNC. George",
+        elo=9999,
+        title="The Absolute Engine · Melampaui Stockfish 19",
+        color_code="\033[38;5;220m",
+        max_depth=12,
+        think_time=4.50,
+        use_quiescence=True,
+        use_pruning=True,
+        noise_cp=0,
+        blunder_rate=0.0,
+        book_prob=1.0,
+        book_style="master",
+        aggression=1.35,
+        positional=1.55,
+        dialogues={
+            "intro": (
+                "Halo, Nak. Om George sudah main catur sebelum komputer ada. Duduklah, kita mulai.",
+                "Mau lawan UNC. George? Berani sekali kau. Aku suka itu.",
+            ),
+            "capture": ("Terima kasih ya, Nak. Om ambil ini.", "Seperti mengambil permen dari anak kecil."),
+            "captured": ("Wah, boleh juga. Tadi Om main mata.", "Oke, Om mulai serius sekarang. Sedikit."),
+            "check": ("Skak, Nak. Jangan panik — eh, panik boleh sedikit.", "Skak! Om George tidak pernah main-main. Kadang iya sih."),
+            "in_check": ("Tenang, Nak. Om sudah lihat ini dari langkah 3.", "Raja Om aman. Percaya Om."),
+            "blunder_player": ("Yah, Nak... Om kasih kesempatan tadi loh.", "Itu blunder. Om harus hukum, ya. Bukan personal."),
+            "good_player": ("Wah! Nak ini serius! Om kagum!", "Langkah bagus! Om sampai harus mikir 0,1 detik."),
+            "win": ("Makasih udah main, Nak. Om George juara lagi. Mau rematch?",),
+            "lose": ("APA?! Kau mengalahkan UNC. GEORGE?! Ini hari bersejarah. Om bangga, Nak.",),
+            "draw": ("Remis melawan Om George? Itu sudah seperti menang, Nak.",),
+            "idle": ("Om lagi ngitung 12 ply ke depan sambil ngopi...", "Sabar ya, Nak. Keputusan Om butuh presisi mesin."),
+        },
+    ),
+)
+
+BOTS: Tuple[BotProfile, ...] = CORE_BOTS + EXTRA_BOTS + ULTRA_BOTS
 BOT_BY_KEY: Dict[str, BotProfile] = {b.key: b for b in BOTS}
 
 
 def build_custom_bot(spec: Dict[str, object], key: str = "custom") -> BotProfile:
     name = str(spec.get("name", "Bot Custom")).strip() or "Bot Custom"
-    elo = max(150, min(4000, int(spec.get("elo", 1500))))
+    elo = max(150, min(9999, int(spec.get("elo", 1500))))
     agg = max(0.6, min(1.8, float(spec.get("aggression", 1.1))))
     pos = max(0.6, min(1.8, float(spec.get("positional", 1.0))))
     catchphrase = str(spec.get("catchphrase", f"{name} siap bertanding!")).strip() or f"{name} siap bertanding!"
     title = str(spec.get("title", "Bot Buatanmu")).strip() or "Bot Buatanmu"
-    depth = 1 if elo < 600 else (2 if elo < 1200 else (3 if elo < 1800 else (4 if elo < 2500 else (5 if elo < 3300 else 6))))
-    think = 0.20 if elo < 800 else (0.45 if elo < 1600 else (0.85 if elo < 2400 else (1.35 if elo < 3300 else 1.85)))
+    depth = (
+        1 if elo < 600 else (2 if elo < 1200 else (3 if elo < 1800 else
+        (4 if elo < 2500 else (5 if elo < 3300 else (6 if elo < 4200 else
+        (7 if elo < 5200 else (8 if elo < 6500 else (9 if elo < 8000 else
+        (10 if elo < 9300 else 12)))))))))
+    )
+    think = (
+        0.20 if elo < 800 else (0.45 if elo < 1600 else (0.85 if elo < 2400 else
+        (1.35 if elo < 3300 else (1.85 if elo < 4600 else (2.50 if elo < 6500 else
+        (3.00 if elo < 8500 else 3.80))))))
+    )
     noise = max(0, int((2000 - elo) * 0.08)) if elo < 2000 else 0
     blunder = 0.25 if elo < 500 else (0.12 if elo < 1000 else (0.04 if elo < 1600 else 0.0))
     slug = "".join(ch for ch in name.lower() if ch.isalnum()) or "custom"
@@ -1744,7 +2096,7 @@ def nearest_bot_for_elo(elo: int) -> BotProfile:
 
 def make_adaptive_profile(elo: int) -> BotProfile:
 
-    clamped = max(100, min(4000, int(elo)))
+    clamped = max(100, min(9999, int(elo)))
 
     sorted_bots = sorted(BOTS, key=lambda b: b.elo)
     lower = sorted_bots[0]
@@ -1798,11 +2150,12 @@ class AdaptiveController:
 
 
     def __init__(self, start_elo: int = 1000) -> None:
-        self.elo: int = max(100, min(4000, start_elo))
+        self.elo: int = max(100, min(9999, start_elo))
         self.start_elo: int = self.elo
         self.accurate_streak: int = 0
         self.blunder_streak: int = 0
         self.last_delta: int = 0
+        self.games_played: int = 0
         self.current_persona_id: str = nearest_bot_for_elo(self.elo).bot_id
 
     def profile(self) -> BotProfile:
@@ -1823,20 +2176,20 @@ class AdaptiveController:
 
             if self.elo < 1200:
                 step = int(step * 1.45)
-            self.elo = min(4000, self.elo + step)
+            self.elo = min(9999, self.elo + step)
         elif cp_loss <= 75:
             self.accurate_streak = max(0, self.accurate_streak - 1)
             self.blunder_streak = 0
-            self.elo = min(4000, self.elo + 3)
+            self.elo = min(9999, self.elo + 3)
         elif cp_loss <= 170:
             self.accurate_streak = 0
             self.blunder_streak += 1
-            self.elo = max(100, self.elo - 12)
+            self.elo = max(100, self.elo - 6)
         else:
 
             self.accurate_streak = 0
             self.blunder_streak += 1
-            drop = 22 + min(30, self.blunder_streak * 8)
+            drop = 10 + min(20, self.blunder_streak * 4)
             self.elo = max(100, self.elo - drop)
 
         self.last_delta = self.elo - old_elo
@@ -1850,15 +2203,16 @@ class AdaptiveController:
     def update_after_game(self, outcome: str) -> int:
 
         old = self.elo
-        if outcome == "win":
-            bump = 85 if self.elo < 1500 else (65 if self.elo < 2600 else 50)
-            self.elo = min(4000, self.elo + bump)
-        elif outcome == "loss":
-            drop = 65 if self.elo > 1000 else 40
-            self.elo = max(100, self.elo - drop)
-        else:
+        self.games_played += 1
 
-            self.elo = min(4000, self.elo + 15)
+        progression = 45 + min(75, self.games_played * 7)
+        if outcome == "win":
+            gain = progression + 35
+        elif outcome == "loss":
+            gain = progression - 10
+        else:
+            gain = progression + 15
+        self.elo = min(9999, self.elo + max(30, gain))
         self.last_delta = self.elo - old
         self.current_persona_id = nearest_bot_for_elo(self.elo).bot_id
         return self.last_delta

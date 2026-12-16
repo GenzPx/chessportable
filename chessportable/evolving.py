@@ -263,7 +263,7 @@ class MatchTracker:
         outcome_bonus = 240 if outcome == "win" else (-210 if outcome == "loss" else 15)
         acc_elo = int(200 + (acc / 100.0) ** 1.45 * 2900)
         blended = int(0.55 * (opponent_elo + outcome_bonus) + 0.45 * acc_elo)
-        return max(150, min(3800, blended))
+        return max(150, min(9999, blended))
 
 
 DEFAULT_DNA: Dict[str, Any] = {
@@ -527,7 +527,7 @@ class EvolvingAdaptiveController:
         brain: EvolvingBrain,
         anchor_bot: Optional[BotProfile] = None,
     ) -> None:
-        self.elo: int = max(100, min(4000, int(start_elo)))
+        self.elo: int = max(100, min(9999, int(start_elo)))
         self.start_elo: int = self.elo
         self.dna: PlayerDNA = dna
         self.brain: EvolvingBrain = brain
@@ -616,19 +616,19 @@ class EvolvingAdaptiveController:
             step = 12 + min(26, self.accurate_streak * 4)
             if self.elo < 1200:
                 step = int(step * 1.45)
-            self.elo = min(4000, self.elo + step)
+            self.elo = min(9999, self.elo + step)
         elif cp_loss <= 65:
             self.accurate_streak = max(0, self.accurate_streak - 1)
             self.blunder_streak = 0
-            self.elo = min(4000, self.elo + 4)
+            self.elo = min(9999, self.elo + 4)
         elif cp_loss <= 165:
             self.accurate_streak = 0
             self.blunder_streak += 1
-            self.elo = max(100, self.elo - 12)
+            self.elo = max(100, self.elo - 6)
         else:
             self.accurate_streak = 0
             self.blunder_streak += 1
-            drop = 24 + min(34, self.blunder_streak * 8)
+            drop = 10 + min(22, self.blunder_streak * 4)
             self.elo = max(100, self.elo - drop)
 
         self.last_delta = self.elo - old_elo
@@ -645,15 +645,16 @@ class EvolvingAdaptiveController:
 
     def update_after_game(self, outcome: str, match_accuracy: float = 65.0) -> int:
         old = self.elo
-        acc_bonus = int((match_accuracy - 60.0) * 0.6)
+        acc_bonus = int((match_accuracy - 60.0) * 0.5)
+        games_seen = max(1, int(self.dna.games_analyzed))
+        progression = 45 + min(75, games_seen * 7)
         if outcome == "win":
-            base_bump = 90 if self.elo < 1500 else (70 if self.elo < 2600 else 55)
-            self.elo = min(4000, self.elo + max(30, base_bump + max(0, acc_bonus)))
+            gain = progression + 35 + max(0, acc_bonus)
         elif outcome == "loss":
-            base_drop = 65 if self.elo > 1000 else 40
-            self.elo = max(100, self.elo - max(15, base_drop - max(0, acc_bonus // 2)))
+            gain = progression - 10 + max(0, acc_bonus // 2)
         else:
-            self.elo = min(4000, max(100, self.elo + 18 + acc_bonus // 2))
+            gain = progression + 15 + max(0, acc_bonus // 2)
+        self.elo = min(9999, self.elo + max(30, gain))
 
         self.last_delta = self.elo - old
         if self.anchor_bot is None:

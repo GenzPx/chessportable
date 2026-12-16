@@ -10,12 +10,15 @@ from .bots import BOT_BY_KEY, BOTS, BotProfile
 
 
 def _resolve_uci_bot(value: str) -> BotProfile:
+    import re as _re
+
     v = value.strip()
     if v in BOT_BY_KEY:
         return BOT_BY_KEY[v]
     low = v.lower()
+    norm = _re.sub(r"[^a-z0-9]", "", low)
     for b in BOTS:
-        if low == b.bot_id or low == b.name.lower():
+        if low == b.bot_id or low == b.name.lower() or norm == _re.sub(r"[^a-z0-9]", "", b.name.lower()):
             return b
     return BOT_BY_KEY["0"]
 

@@ -306,6 +306,8 @@ def lookup_book_move(
     avoid_ucis: Optional[Set[str]] = None,
 ) -> Optional[int]:
 
+    if style == "aggressive":
+        style = "sharp"
     if board.fullmove > 12:
         return None
     zkey = board.zobrist
@@ -921,6 +923,7 @@ class ChessAI:
         think_time: float,
         noise_cp: int = 0,
         uci_biases: Optional[Dict[str, int]] = None,
+        time_soft: float = 0.55,
     ) -> SearchResult:
         t0 = time.perf_counter()
         self.nodes = 0
@@ -1006,7 +1009,7 @@ class ChessAI:
 
                 if best_score > MATE_THRESHOLD:
                     break
-                if depth >= 2 and (time.perf_counter() - t0) > think_time * 0.55:
+                if depth >= 2 and (time.perf_counter() - t0) > think_time * time_soft:
                     break
             except SearchTimeout:
                 break
@@ -1158,12 +1161,14 @@ class ChessAI:
 
 
         think = time_override if time_override is not None else profile.think_time
+        time_soft = 0.55 if profile.max_depth <= 7 else 0.88
         return self._search_root(
             board,
             max_depth=profile.max_depth,
             think_time=think,
             noise_cp=profile.noise_cp,
             uci_biases=uci_biases if uci_biases else None,
+            time_soft=time_soft,
         )
 
     def get_hint(self, board: Board, think_time: float = 0.85) -> SearchResult:
@@ -1177,7 +1182,9 @@ class ChessAI:
             return SearchResult(bm, self.evaluate(board), 0, 1, 0.01, from_book=True)
         return self._search_root(board, max_depth=5, think_time=think_time, noise_cp=0)
 
-    def evaluate_player_move(self, board_before: Board, player_move: int) -> Tuple[int, int, int, bool]:
+    def evaluate_player_move(
+        self, board_before: Board, player_move: int, think_time: float = 0.07
+    ) -> Tuple[int, int, int, bool]:
 
 
         uci = move_to_uci(player_move)
@@ -1189,7 +1196,7 @@ class ChessAI:
         self.aggression = 1.0
         self.positional = 1.0
         try:
-            best_res = self._search_root(board_before, max_depth=2, think_time=0.07, noise_cp=0)
+            best_res = self._search_root(board_before, max_depth=2, think_time=think_time, noise_cp=0)
             best_score = best_res.score_cp
             best_move = best_res.move
 

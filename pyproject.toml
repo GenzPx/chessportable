@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "chessportable"
-version = "4.0.0"
-description = "ChessPortable v4.0 ('World Championship') by GenzPX - 12-Language Auto-Detect Pure-Python CLI Chess Suite (30 Bots + Custom Bot Builder, 6 Variants incl. Chess960/Atomic/Horde, 16 Opening Drills, 60 Puzzles, WiFi LAN 2P, UCI Engine, Vision Gym, Heatmap & Blunder Guard)"
+version = "9.1.1"
+description = "ChessPortable v9.1.1 by GenzPX - 12-Language Auto-Detect Pure-Python CLI Chess Suite (40 Bots incl. UNC. George 9999 + Custom Bot Builder, Adaptive Elo 9999, Coach & Game Review, 6 Variants incl. Chess960/Atomic/Horde, 16 Opening Drills, 60 Puzzles, WiFi LAN 2P, UCI Engine, Vision Gym, Heatmap & Blunder Guard)"
 readme = "README.md"
 requires-python = ">=3.8"
 authors = [{name = "GenzPX"}]

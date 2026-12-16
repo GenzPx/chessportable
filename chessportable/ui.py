@@ -23,7 +23,7 @@ from .board import (
     move_from,
     move_to,
 )
-from .bots import BOTS, CORE_BOTS, EXTRA_BOTS, BotProfile
+from .bots import BOTS, CORE_BOTS, EXTRA_BOTS, ULTRA_BOTS, BotProfile
 from .evolving import EvolvingBrain, MatchTracker, PlayerDNA
 from .i18n import (
     LANG_INFO,
@@ -81,7 +81,7 @@ UNICODE_OUTLINE = {
 
 def clear_screen() -> None:
     if sys.stdout.isatty():
-        os.system("clear" if os.name != "nt" else "cls")
+        print("\033[2J\033[H", end="")
 
 
 def terminal_width() -> int:
@@ -191,7 +191,7 @@ def render_main_menu(profile: Dict[str, Any]) -> str:
     )
     lines.append(
         f"{DIM}{t('adaptive_lbl')}: {RESET}{BOLD}{CYAN}A{RESET}{DIM} (Elo {adaptive_elo} · {stage})  |  "
-        f"{RESET}{BOLD}{CYAN}A 0-29{RESET}{DIM} ({t('adaptive_per_bot')})  |  {RESET}{BOLD}A list{RESET}"
+        f"{RESET}{BOLD}{CYAN}A 0-39{RESET}{DIM} ({t('adaptive_per_bot')})  |  {RESET}{BOLD}A list{RESET}"
     )
     lang_code = get_language().upper()
     lines.append(
@@ -242,6 +242,16 @@ def render_extra_bots_menu(profile: Dict[str, Any]) -> str:
         lines.append(
             f"({BOLD}{bot.key}{RESET}) {badge} {BOLD}{bot.name:<11}{RESET} - Elo {bot.elo:<4} {DIM}({bot.title}){RESET}{rec_part}{evo_part}"
         )
+    lines.append("")
+    lines.append(f"{BOLD}{RED}═══ BOT ULTRA (30-39) — MELAMPAUI BATAS MANUSIA ═══{RESET}")
+    for bot in ULTRA_BOTS:
+        defeated = is_bot_defeated(profile, bot.bot_id)
+        badge = f"{BOLD}{YELLOW}[★]{RESET}" if defeated else f"{bot.color_code}[✦]{RESET}"
+        rec = get_bot_record_str(profile, bot.bot_id)
+        rec_part = f" {DIM}{rec}{RESET}" if rec else ""
+        lines.append(
+            f"({BOLD}{bot.key}{RESET}) {badge} {BOLD}{bot.name:<11}{RESET} - Elo {bot.elo:<4} {DIM}({bot.title}){RESET}{rec_part}"
+        )
     custom_bots = profile.get("custom_bots", [])
     if custom_bots:
         lines.append("")
@@ -264,7 +274,7 @@ def render_adaptive_roster(profile: Dict[str, Any]) -> str:
     g_peak = int(profile.get("adaptive_peak", 1000))
 
     lines: List[str] = [
-        f"{BOLD}{CYAN}═══ DAFTAR LAWAN ADAPTIF (A & A 0-29) ═══{RESET}",
+        f"{BOLD}{CYAN}═══ DAFTAR LAWAN ADAPTIF (A & A 0-39) ═══{RESET}",
         f"  {BOLD}{CYAN}A{RESET}      Adaptif Utama · Elo {BOLD}{g_elo}{RESET} (Tertinggi {g_peak}) · {stage}",
         "",
     ]
@@ -282,7 +292,7 @@ def render_adaptive_roster(profile: Dict[str, Any]) -> str:
             f"Elo {BOLD}{elo_now:>4}{RESET} ({d_str}) · {b_stage:<12} {rec}"
         )
     lines.append("")
-    lines.append(f"{DIM}Ketik 'A <0-29>' untuk tanding (mis: A 4, A 27, A 0) atau 'A <no> fresh' untuk reset.{RESET}")
+    lines.append(f"{DIM}Ketik 'A <0-39>' untuk tanding (mis: A 4, A 27, A 39) atau 'A <no> fresh' untuk reset.{RESET}")
     return "\n".join(lines)
 
 
@@ -815,7 +825,10 @@ def render_help() -> str:
             f"    {YELLOW}export{RESET} [nama]     Simpan catatan permainan ke file .PGN",
             f"    {YELLOW}gaya{RESET} / {YELLOW}dna{RESET}        Lihat catatan gaya mainmu",
             f"    {YELLOW}history{RESET} / {YELLOW}pgn{RESET}     Lihat daftar langkah lengkap",
-            f"    {YELLOW}draw{RESET} / {YELLOW}resign{RESET}     Tawarkan remis / Menyerah",
+            f"    {YELLOW}draw{RESET}/{YELLOW}remis{RESET}        Tawarkan remis (bot menilai posisi)",
+            f"    {YELLOW}klaim{RESET} / {YELLOW}claim{RESET}     Klaim remis (pengulangan 3x / aturan 50 langkah)",
+            f"    {YELLOW}resign{RESET}          Menyerah",
+            f"    {DIM}Catatan: saat posisi seimbang, bot bisa MENAWARKAN remis — balas 'ya' atau 'tidak'.{RESET}",
             f"    {YELLOW}menu{RESET} / {YELLOW}quit{RESET}       Kembali ke menu utama / Keluar",
         ])
     return "\n".join([
@@ -842,7 +855,10 @@ def render_help() -> str:
         f"    {YELLOW}save{RESET} / {YELLOW}load{RESET}       Save or resume game",
         f"    {YELLOW}export{RESET} [name]     Export PGN file",
         f"    {YELLOW}dna{RESET} / {YELLOW}pgn{RESET}         View Playstyle DNA / move list",
-        f"    {YELLOW}draw{RESET} / {YELLOW}resign{RESET}     Offer draw / Resign",
+        f"    {YELLOW}draw{RESET} / {YELLOW}remis{RESET}       Offer draw (bot judges the position)",
+        f"    {YELLOW}klaim{RESET} / {YELLOW}claim{RESET}     Claim draw (3-fold / 50-move rule)",
+        f"    {YELLOW}resign{RESET}          Resign the game",
+        f"    {DIM}Note: in balanced positions the bot may OFFER a draw — reply 'ya' or 'tidak'.{RESET}",
         f"    {YELLOW}menu{RESET} / {YELLOW}quit{RESET}       Return to main menu / Quit",
     ])
 
