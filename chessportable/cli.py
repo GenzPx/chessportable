@@ -201,7 +201,7 @@ def _parse_menu_selection(
 ) -> Tuple[str, Optional[Any]]:
     cleaned = raw.strip().strip("'\"")
     if not cleaned:
-        return ("invalid", "Pilih 0-39, B (Bot Ekstra), A (Adaptif), V (Varian), O (Akademi), K (Gym Visi), M (WiFi LAN), G (Turnamen), P (Puzzle), 2P, D, T, L, R, atau Q.")
+        return ("invalid", "Pilih 0-40, B (Bot Ekstra), A (Adaptif), V (Varian), O (Akademi), K (Gym Visi), M (WiFi LAN), G (Turnamen), P (Puzzle), 2P, D, T, L, R, atau Q.")
 
     low = cleaned.lower()
     if low in ("q", "quit", "exit"):
@@ -266,13 +266,13 @@ def _parse_menu_selection(
         elo_num = int(arg)
         if 100 <= elo_num <= 9999:
             return ("adaptive_global", elo_num)
-        return ("invalid", f"Elo '{arg}' di luar jangkauan. Gunakan A, A 0-39, A list, atau Elo 100-9999.")
+        return ("invalid", f"Elo '{arg}' di luar jangkauan. Gunakan A, A 0-40, A list, atau Elo 100-9999.")
 
     for bot in BOTS:
         if low == bot.bot_id or low == bot.name.lower() or _norm_name(low) == _norm_name(bot.name):
             return ("bot", bot)
 
-    return ("invalid", f"Pilihan '{cleaned}' tidak dikenal. Ketik 0-39, B, A, A 0-39, V, O, K, M, G, P, 2P, D, T, L, atau R.")
+    return ("invalid", f"Pilihan '{cleaned}' tidak dikenal. Ketik 0-40, B, A, A 0-40, V, O, K, M, G, P, 2P, D, T, L, atau R.")
 
 def _choose_player_color() -> Optional[int]:
     print(f"\n{BOLD}{t('choose_side')}{RESET}")
@@ -1100,7 +1100,7 @@ def run_watch_bvb_mode(ai: ChessAI, profile: Dict[str, Any]) -> None:
     print(f"{BOLD}{MAGENTA}║{RESET}         {BOLD}{WHITE_FG}♟  MEJA PENONTON: BOT VS BOT{RESET}             {BOLD}{MAGENTA}║{RESET}")
     print(f"{BOLD}{MAGENTA}╚══════════════════════════════════════════════════╝{RESET}")
     print()
-    print(f"{DIM}Pilih 2 bot mana saja dari 40 bot (0-39 atau nama, mis: 4, 21, 29, 39, alien, unc george).{RESET}")
+    print(f"{DIM}Pilih 2 bot mana saja dari 41 bot (0-40 atau nama, mis: 4, 21, 39, 40, fangs, unc george).{RESET}")
     w_bot = _pick_bot_prompt("Bot Putih (♔)", "4")
     if w_bot is None:
         return
@@ -3257,7 +3257,7 @@ def _build_arg_parser() -> argparse.ArgumentParser:
     p.add_argument("--ascii", action="store_true", help="Gunakan tampilan papan ASCII berwarna.")
     p.add_argument("--plain", action="store_true", help="Gunakan tampilan papan ASCII klasik.")
     p.add_argument("--theme", choices=tuple(THEME_BY_ID.keys()), default=None, help="Pilih tema warna papan.")
-    p.add_argument("--bot", type=str, default=None, help="Langsung lawan bot nomor 0-39 (misal: --bot 4 atau --bot 39).")
+    p.add_argument("--bot", type=str, default=None, help="Langsung lawan bot nomor 0-40 (misal: --bot 4 atau --bot 40).")
     p.add_argument("--adaptive", nargs="?", const="default", default=None, help="Langsung main Adaptif (utama atau per-bot 0-29, mis: --adaptive 4).")
     p.add_argument("--puzzles", action="store_true", help="Langsung masuk mode Tactical Puzzles.")
     p.add_argument("--gauntlet", action="store_true", help="Langsung masuk mode Turnamen / Piala Eliminasi.")
@@ -3380,7 +3380,7 @@ def main(argv: Optional[List[str]] = None) -> int:
                     clear_screen()
                     print(render_extra_bots_menu(profile))
                     print()
-                    sub_raw = _safe_input(f"{BOLD}{YELLOW}Pilih Bot Ekstra/Ultra (10-39 / C1.. / '+' Buat Custom / A 10-39 / Enter=Kembali): {RESET}")
+                    sub_raw = _safe_input(f"{BOLD}{YELLOW}Pilih Bot Ekstra/Ultra (10-40 / C1.. / '+' Buat Custom / A 10-40 / Enter=Kembali): {RESET}")
                     if sub_raw is None:
                         print(f"{DIM}Sampai jumpa di papan catur!{RESET}")
                         return 0

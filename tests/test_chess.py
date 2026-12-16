@@ -213,8 +213,8 @@ class TestAIAndEvolving(unittest.TestCase):
     def test_all_30_bots_and_tactics(self) -> None:
         self.assertEqual(len(CORE_BOTS), 10)
         self.assertEqual(len(EXTRA_BOTS), 20)
-        self.assertEqual(len(BOTS), 40)
-        self.assertEqual(len(BOT_BY_KEY), 40)
+        self.assertEqual(len(BOTS), 41)
+        self.assertEqual(len(BOT_BY_KEY), 41)
         ai = ChessAI()
 
         m1 = Board("r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4")
@@ -403,7 +403,7 @@ class TestStorageThemesAndCLI(unittest.TestCase):
                 self.assertEqual(get_bot_brain(prof2, "jim", 4000).generation, 1)
 
                 menu_txt = strip_ansi(render_main_menu(prof2))
-                self.assertIn("A 0-39", menu_txt)
+                self.assertIn("A 0-40", menu_txt)
                 self.assertIn("Adaptif 1420", menu_txt)
                 extra_txt = strip_ansi(render_extra_bots_menu(prof2))
                 self.assertIn("Elvin", extra_txt)
@@ -1076,7 +1076,7 @@ class TestV911WorldChampionship(unittest.TestCase):
 
         self.assertEqual(__version__, "9.1.1")
         self.assertEqual(len(ULTRA_BOTS), 10)
-        self.assertEqual(len(BOTS), 40)
+        self.assertEqual(len(BOTS), 41)
         ug = BOT_BY_KEY["39"]
         self.assertEqual(ug.name, "UNC. George")
         self.assertEqual(ug.elo, 9999)
@@ -1085,7 +1085,7 @@ class TestV911WorldChampionship(unittest.TestCase):
         self.assertEqual(ug.blunder_rate, 0.0)
         self.assertTrue(ug.use_quiescence and ug.use_pruning)
         elos = [b.elo for b in BOTS]
-        self.assertEqual(sorted(elos)[0], 150)
+        self.assertEqual(sorted(elos)[0], 100)
         self.assertEqual(max(elos), 9999)
 
     def test_adaptive_uncapped_growth_and_depth_scaling(self) -> None:

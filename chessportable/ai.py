@@ -1279,7 +1279,7 @@ class ChessAI:
                 if near_best:
                     best_move, best_score = random.choice(near_best)
 
-        if root_scores and noise_cp == 0 and abs(best_score) < MATE_THRESHOLD:
+        if root_scores and noise_cp == 0 and abs(best_score) < MATE_THRESHOLD and sum(1 for p in work_board.squares if p) <= 14:
             adj_best = best_score
             for m_t in legal:
                 raw = root_scores.get(m_t)

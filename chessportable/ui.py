@@ -23,7 +23,7 @@ from .board import (
     move_from,
     move_to,
 )
-from .bots import BOTS, CORE_BOTS, EXTRA_BOTS, ULTRA_BOTS, BotProfile
+from .bots import BOTS, CORE_BOTS, CREATOR_BOTS, EXTRA_BOTS, ULTRA_BOTS, BotProfile
 from .evolving import EvolvingBrain, MatchTracker, PlayerDNA
 from .i18n import (
     LANG_INFO,
@@ -191,7 +191,7 @@ def render_main_menu(profile: Dict[str, Any]) -> str:
     )
     lines.append(
         f"{DIM}{t('adaptive_lbl')}: {RESET}{BOLD}{CYAN}A{RESET}{DIM} (Elo {adaptive_elo} · {stage})  |  "
-        f"{RESET}{BOLD}{CYAN}A 0-39{RESET}{DIM} ({t('adaptive_per_bot')})  |  {RESET}{BOLD}A list{RESET}"
+        f"{RESET}{BOLD}{CYAN}A 0-40{RESET}{DIM} ({t('adaptive_per_bot')})  |  {RESET}{BOLD}A list{RESET}"
     )
     lang_code = get_language().upper()
     lines.append(
@@ -252,6 +252,16 @@ def render_extra_bots_menu(profile: Dict[str, Any]) -> str:
         lines.append(
             f"({BOLD}{bot.key}{RESET}) {badge} {BOLD}{bot.name:<11}{RESET} - Elo {bot.elo:<4} {DIM}({bot.title}){RESET}{rec_part}"
         )
+    lines.append("")
+    lines.append(f"{BOLD}{MAGENTA}═══ THE CREATOR ═══{RESET}")
+    for bot in CREATOR_BOTS:
+        defeated = is_bot_defeated(profile, bot.bot_id)
+        badge = f"{BOLD}{YELLOW}[★]{RESET}" if defeated else f"{bot.color_code}[✦]{RESET}"
+        rec = get_bot_record_str(profile, bot.bot_id)
+        rec_part = f" {DIM}{rec}{RESET}" if rec else ""
+        lines.append(
+            f"({BOLD}{bot.key}{RESET}) {badge} {BOLD}{bot.name:<11}{RESET} - Elo {bot.elo:<4} {DIM}({bot.title}){RESET}{rec_part}"
+        )
     custom_bots = profile.get("custom_bots", [])
     if custom_bots:
         lines.append("")
@@ -274,7 +284,7 @@ def render_adaptive_roster(profile: Dict[str, Any]) -> str:
     g_peak = int(profile.get("adaptive_peak", 1000))
 
     lines: List[str] = [
-        f"{BOLD}{CYAN}═══ DAFTAR LAWAN ADAPTIF (A & A 0-39) ═══{RESET}",
+        f"{BOLD}{CYAN}═══ DAFTAR LAWAN ADAPTIF (A & A 0-40) ═══{RESET}",
         f"  {BOLD}{CYAN}A{RESET}      Adaptif Utama · Elo {BOLD}{g_elo}{RESET} (Tertinggi {g_peak}) · {stage}",
         "",
     ]
@@ -292,7 +302,7 @@ def render_adaptive_roster(profile: Dict[str, Any]) -> str:
             f"Elo {BOLD}{elo_now:>4}{RESET} ({d_str}) · {b_stage:<12} {rec}"
         )
     lines.append("")
-    lines.append(f"{DIM}Ketik 'A <0-39>' untuk tanding (mis: A 4, A 27, A 39) atau 'A <no> fresh' untuk reset.{RESET}")
+    lines.append(f"{DIM}Ketik 'A <0-40>' untuk tanding (mis: A 4, A 27, A 40) atau 'A <no> fresh' untuk reset.{RESET}")
     return "\n".join(lines)
 
 

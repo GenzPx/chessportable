@@ -806,7 +806,29 @@ ULTRA_BOTS: Tuple[BotProfile, ...] = (
     ),
 )
 
-BOTS: Tuple[BotProfile, ...] = CORE_BOTS + EXTRA_BOTS + ULTRA_BOTS
+CREATOR_BOTS: Tuple[BotProfile, ...] = (
+    BotProfile(
+        key="40",
+        bot_id="genz",
+        name="Genz",
+        elo=100,
+        title="The Creator",
+        color_code="\033[95m",
+        max_depth=1,
+        think_time=0.15,
+        use_quiescence=False,
+        use_pruning=False,
+        noise_cp=320,
+        blunder_rate=0.32,
+        book_prob=0.0,
+        book_style="none",
+        aggression=1.5,
+        positional=0.85,
+        dialogues={},
+    ),
+)
+
+BOTS: Tuple[BotProfile, ...] = CORE_BOTS + EXTRA_BOTS + ULTRA_BOTS + CREATOR_BOTS
 BOT_BY_KEY: Dict[str, BotProfile] = {b.key: b for b in BOTS}
 
 

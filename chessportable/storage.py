@@ -23,7 +23,7 @@ ACHIEVEMENTS: Dict[str, Tuple[str, str, str]] = {
     "castle_king": ("🏰", "Benteng Kokoh", "Lakukan rokade dan menangkan pertandingan."),
     "puzzle_10": ("🧩", "Ahli Taktik", "Selesaikan 10 puzzle taktik berbeda."),
     "gauntlet_clear": ("🏆", "Juara Turnamen", "Tamatkan Tantangan Beruntun 10 Bot (Scurry -> Victoria)."),
-    "collector_all": ("★", "Kolektor Lengkap", "Kalahkan seluruh 40 bot di ChessPortable!"),
+    "collector_all": ("★", "Kolektor Lengkap", "Kalahkan seluruh 41 bot di ChessPortable!"),
     "daily_3": ("☀", "Rajin Latihan", "Selesaikan Tantangan Harian 3 hari berturut-turut."),
     "rush_10": ("⚡", "Taktik Tanpa Henti", "Capai skor 10+ di Mode Puzzle Bertahan 3 Nyawa."),
     "spectator": ("♟", "Penonton Setia", "Tonton pertandingan seru Bot vs Bot sampai selesai."),
