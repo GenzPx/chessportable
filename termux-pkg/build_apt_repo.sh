@@ -92,7 +92,7 @@ html = f"""<!DOCTYPE html>
 </head>
 <body>
   <h1>♟ ChessPortable <span class="badge">v{version}</span></h1>
-  <p>Full CLI Chess untuk Termux by <strong>GenzPX</strong> — Pure Python · 12 languages with auto-detect · 30 adaptive bots · ECO openings · variants (Atomic/Horde) · puzzles · WiFi LAN 2P</p>
+  <p>Full CLI Chess untuk Termux by <strong>GenzPX</strong> — Pure Python · 12 languages with auto-detect · 40 bots (150–9999 Elo, UNC. George &amp; Bot Ultra) · Adaptive AI 9999 · Coach &amp; draw rules lengkap · ECO openings · variants (Atomic/Horde) · puzzles · WiFi LAN 2P</p>
   <h2>Install via Termux <code>pkg</code></h2>
   <pre><code>echo "deb [trusted=yes] {repo_url} ./" &gt; $PREFIX/etc/apt/sources.list.d/chessportable.list
 pkg update

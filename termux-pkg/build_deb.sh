@@ -46,12 +46,14 @@ Section: games
 Priority: optional
 Installed-Size: ${INSTALLED_SIZE}
 Description: ChessPortable CLI chess for Termux by GenzPX
- ChessPortable v${PKG_VERSION} ("World Championship") by GenzPX is a 12-language
+ ChessPortable v${PKG_VERSION} by GenzPX is a 12-language
  pure-Python terminal chess suite for Termux with phone locale auto-detection.
- Includes 6 variants (Chess960, KOTH, Three-Check,
+ Includes 40 bots (150-9999 Elo, UNC. George & 10 Ultra bots) + Custom Bot
+ Builder, Adaptive AI up to Elo 9999, Coach Sessions, full draw rules
+ (claim/5-fold/75-move/bot draw offers), 6 variants (Chess960, KOTH, Three-Check,
  Odds, Atomic 3x3 Blast, Horde 36 Pawns), WiFi/Hotspot LAN 2P Multiplayer + Chat,
  full UCI engine mode (--uci), Mistake Retake (Retry Blunders), Vision & Endgame
- Gym, 30 bots + Custom Bot Builder, 16 Opening Drills, 60 puzzles + 3m Blitz,
+ Gym, 16 Opening Drills, 60 puzzles + 3m Blitz,
  Heatmap, Blunder Guard, Blindfold, Knockout Cup, 10 themes, 25 medals & 187 ECO.
 EOF
 chmod 0644 "$STAGE_DIR/DEBIAN/control"
