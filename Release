@@ -2,12 +2,12 @@ Origin: GenzPX
 Label: ChessPortable Termux Repo
 Suite: stable
 Codename: stable
-Date: Thu, 03 Dec 2026 23:57:13 UTC
+Date: Wed, 16 Dec 2026 10:32:41 UTC
 Architectures: all
 Description: Termux APT repository for ChessPortable by GenzPX
 MD5Sum:
- 6bd9010aad910cefa1f294bfcf7470de             1027 Packages
- dfaf372b7b54fb0bb3a442ff2a7c1160              698 Packages.gz
+ 2bc34eca0f6499be71cd8ba60e47402c             1150 Packages
+ c6d8da34cbe8b18cc49037dd0da14264              773 Packages.gz
 SHA256:
- 9f416b5567f1a9f748e514816159faa4ebc94aa475f47f895e50edd8e8f1f378             1027 Packages
- 1dd281746204b08be1b72a4d10e81248daf74c24b28d33f1c14ef3270d46d1a7              698 Packages.gz
+ cba60d4946f02d6f9665fd6b186145d4fccaf64dab3de047079f0efb735932a9             1150 Packages
+ 216e30e0011f336dd50c446bd512462fd25906702dd95331ea5ced4ba388e219              773 Packages.gz

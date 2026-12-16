@@ -1,23 +1,25 @@
 Package: chessportable
-Version: 4.0.0
+Version: 9.1.1
 Architecture: all
 Maintainer: GenzPX <GenzPx@users.noreply.github.com>
 Homepage: https://github.com/GenzPx/chessportable
 Depends: python
 Section: games
 Priority: optional
-Installed-Size: 624
+Installed-Size: 644
 Description: ChessPortable CLI chess for Termux by GenzPX
- ChessPortable v4.0.0 ("World Championship") by GenzPX is a 12-language
+ ChessPortable v9.1.1 by GenzPX is a 12-language
  pure-Python terminal chess suite for Termux with phone locale auto-detection.
- Includes 6 variants (Chess960, KOTH, Three-Check,
+ Includes 40 bots (150-9999 Elo, UNC. George & 10 Ultra bots) + Custom Bot
+ Builder, Adaptive AI up to Elo 9999, Coach Sessions, full draw rules
+ (claim/5-fold/75-move/bot draw offers), 6 variants (Chess960, KOTH, Three-Check,
  Odds, Atomic 3x3 Blast, Horde 36 Pawns), WiFi/Hotspot LAN 2P Multiplayer + Chat,
  full UCI engine mode (--uci), Mistake Retake (Retry Blunders), Vision & Endgame
- Gym, 30 bots + Custom Bot Builder, 16 Opening Drills, 60 puzzles + 3m Blitz,
+ Gym, 16 Opening Drills, 60 puzzles + 3m Blitz,
  Heatmap, Blunder Guard, Blindfold, Knockout Cup, 10 themes, 25 medals & 187 ECO.
-Filename: ./chessportable_4.0.0_all.deb
-Size: 143676
-MD5sum: fdaa89ea6e658a66ba0f0e0f9efe48a2
-SHA1: bb64a11ed516954108ac0f9feebdb8d56f11ec4d
-SHA256: b134f7c70f50295df973be5e199762c773f33bad2afc6fec7ecf6cc13806e806
+Filename: ./chessportable_9.1.1_all.deb
+Size: 149526
+MD5sum: 7c05ca66ab60bb1a5d0b60723e63ea25
+SHA1: 12cb8b84a0c66fa2c331dc581147a4ea45de91dc
+SHA256: 8b8396aa3fa9abc89f76906e3b41cbab885b6275bbcdc56e4bac029a508bfde0
 
