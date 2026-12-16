@@ -2248,6 +2248,7 @@ def play_match(
             )
         )
         print()
+        bot_message = None
         if elo_banner:
             print(elo_banner)
         print(
@@ -2383,6 +2384,7 @@ def play_match(
             highlight_targets = set()
             highlight_origin = -1
             needs_render = False
+            bot_message = None
 
         if board.turn != player_color:
             sys.stdout.write(f"{DIM}{t('thinking', name=active_bot.name)}{RESET}")
