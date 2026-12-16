@@ -1175,6 +1175,32 @@ class TestV911WorldChampionship(unittest.TestCase):
         self.assertTrue(res.candidates and len(res.candidates) >= 2, "Harus ada laporan simulasi kandidat")
         self.assertIn(move_to_uci(res.move), [c[0] for c in res.candidates])
 
+    def test_engine_endgame_gradation_fixes(self) -> None:
+        from chessportable.board import Board, name_to_sq
+        from chessportable.ai import ChessAI
+
+        ai = ChessAI()
+
+        base = Board("8/8/8/8/8/2k5/2P2R2/2K5 w - - 0 1")
+        e0 = ai.evaluate(base)
+        base.halfmove = 85
+        e85 = ai.evaluate(base)
+        self.assertLess(abs(e85), abs(e0), "Decay 50-move: skor besar harus mengecil saat halfmove mendekati 100")
+
+        behind = Board("8/2k5/P7/8/1K6/8/8/r3R3 w - - 0 1")
+        far = Board("8/2k5/P7/8/1K6/8/8/4R2r w - - 0 1")
+        self.assertGreater(
+            ai.evaluate(far) - ai.evaluate(behind), 150,
+            "Benteng lawan di belakang pion bebas (remis klasik) harus dinilai jauh lebih kecil",
+        )
+
+        krkp = Board("8/8/8/8/8/2k5/2P5/2KR4 w - - 0 1")
+        self.assertLess(ai._non_pawn_material(krkp), 1500, "KRKP: null-move harus mati (zugzwang)")
+
+        b = Board()
+        mv_pawn = [m for m in b.legal_moves() if (m & 63) == name_to_sq("e2")]
+        self.assertGreater(ai._progress_bonus(b, mv_pawn[0]), 0, "Pion maju harus dapat bonus progres anti-shuffle")
+
     def test_cli_range_and_klaim_parse(self) -> None:
         prof = {"adaptive_elo": 1000}
         self.assertEqual(_parse_menu_selection("A 5000", prof), ("adaptive_global", 5000))

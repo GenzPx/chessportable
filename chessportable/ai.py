@@ -346,7 +346,9 @@ class ChessAI:
 
 
     def __init__(self) -> None:
-        self.tt: Dict[int, Tuple[int, int, int, int]] = {}
+        self.tt: Dict[int, Tuple[int, int, int, int, int]] = {}
+        self.tt_gen: int = 0
+        self._pawn_cache: Dict[tuple, tuple] = {}
         self.killers: List[List[int]] = [[0, 0] for _ in range(64)]
         self.history: Dict[int, List[List[int]]] = {
             WHITE: [[0] * 64 for _ in range(64)],
@@ -362,8 +364,14 @@ class ChessAI:
         self.check_ext_limit: int = 3
 
     def clear_tables(self) -> None:
-        if len(self.tt) > 140000:
-            self.tt.clear()
+        self.tt_gen += 1
+        if len(self.tt) > 200000:
+            cur = self.tt_gen
+            self.tt = {k: v for k, v in self.tt.items() if v[4] >= cur - 1}
+            if len(self.tt) > 300000:
+                self.tt.clear()
+        if len(self._pawn_cache) > 80000:
+            self._pawn_cache.clear()
         self.killers = [[0, 0] for _ in range(64)]
         for side in (WHITE, BLACK):
             h = self.history[side]
@@ -371,6 +379,70 @@ class ChessAI:
                 row = h[i]
                 for j in range(64):
                     row[j] >>= 2
+
+    @staticmethod
+    def _compute_pawn_struct(
+        w_pawns_sq: List[int],
+        b_pawns_sq: List[int],
+        w_pawns_file: List[int],
+        b_pawns_file: List[int],
+        w_pawn_max_rank: List[int],
+        b_pawn_min_rank: List[int],
+    ) -> Tuple[int, int, List[tuple], List[tuple]]:
+        struct_mg = 0
+        struct_eg = 0
+        w_passed: List[tuple] = []
+        b_passed: List[tuple] = []
+        for f in range(8):
+            wc = w_pawns_file[f]
+            if wc > 1:
+                struct_mg -= 13 * (wc - 1)
+                struct_eg -= 19 * (wc - 1)
+            if wc > 0:
+                left = w_pawns_file[f - 1] if f > 0 else 0
+                right = w_pawns_file[f + 1] if f < 7 else 0
+                if left == 0 and right == 0:
+                    struct_mg -= 12 * wc
+                    struct_eg -= 15 * wc
+            bc = b_pawns_file[f]
+            if bc > 1:
+                struct_mg += 13 * (bc - 1)
+                struct_eg += 19 * (bc - 1)
+            if bc > 0:
+                left = b_pawns_file[f - 1] if f > 0 else 0
+                right = b_pawns_file[f + 1] if f < 7 else 0
+                if left == 0 and right == 0:
+                    struct_mg += 12 * bc
+                    struct_eg += 15 * bc
+        for sq in w_pawns_sq:
+            r, f = sq >> 3, sq & 7
+            blocked = False
+            for df in (-1, 0, 1):
+                nf = f + df
+                if 0 <= nf < 8 and b_pawns_file[nf] > 0 and b_pawn_min_rank[nf] > r:
+                    for bsq in b_pawns_sq:
+                        if (bsq & 7) == nf and (bsq >> 3) > r:
+                            blocked = True
+                            break
+                if blocked:
+                    break
+            if not blocked:
+                w_passed.append((r, f))
+        for sq in b_pawns_sq:
+            r, f = sq >> 3, sq & 7
+            blocked = False
+            for df in (-1, 0, 1):
+                nf = f + df
+                if 0 <= nf < 8 and w_pawns_file[nf] > 0 and w_pawn_max_rank[nf] < r:
+                    for wsq in w_pawns_sq:
+                        if (wsq & 7) == nf and (wsq >> 3) < r:
+                            blocked = True
+                            break
+                if blocked:
+                    break
+            if not blocked:
+                b_passed.append((r, f))
+        return struct_mg, struct_eg, w_passed, b_passed
 
     def evaluate(self, board: Board) -> int:
 
@@ -454,6 +526,15 @@ class ChessAI:
         if phase > 6 and king_pressure:
             mg += int(king_pressure * agg_mult)
 
+        if phase > 6:
+            for df in (-1, 0, 1):
+                nf = bkf + df
+                if 0 <= nf < 8 and w_pawns_file[nf] == 0:
+                    mg += 18 if b_pawns_file[nf] == 0 else 8
+                nf2 = wkf + df
+                if 0 <= nf2 < 8 and b_pawns_file[nf2] == 0:
+                    mg -= 18 if w_pawns_file[nf2] == 0 else 8
+
         if w_bishops >= 2:
             mg += int(34 * pos_mult)
             eg += int(52 * pos_mult)
@@ -463,68 +544,76 @@ class ChessAI:
 
         struct_mg = 0
         struct_eg = 0
-        for f in range(8):
-            wc = w_pawns_file[f]
-            if wc > 1:
-                struct_mg -= 13 * (wc - 1)
-                struct_eg -= 19 * (wc - 1)
-            if wc > 0:
-                left = w_pawns_file[f - 1] if f > 0 else 0
-                right = w_pawns_file[f + 1] if f < 7 else 0
-                if left == 0 and right == 0:
-                    struct_mg -= 12 * wc
-                    struct_eg -= 15 * wc
+        w_passed: List[tuple] = []
+        b_passed: List[tuple] = []
+        pawn_key = (tuple(w_pawns_sq), tuple(b_pawns_sq))
+        pcached = self._pawn_cache.get(pawn_key)
+        if pcached is not None:
+            struct_mg, struct_eg, w_passed, b_passed = pcached
+        else:
+            struct_mg, struct_eg, w_passed, b_passed = self._compute_pawn_struct(
+                w_pawns_sq, b_pawns_sq, w_pawns_file, b_pawns_file, w_pawn_max_rank, b_pawn_min_rank
+            )
+            self._pawn_cache[pawn_key] = (struct_mg, struct_eg, w_passed, b_passed)
+            if len(self._pawn_cache) > 80000:
+                self._pawn_cache.clear()
 
-            bc = b_pawns_file[f]
-            if bc > 1:
-                struct_mg += 13 * (bc - 1)
-                struct_eg += 19 * (bc - 1)
-            if bc > 0:
-                left = b_pawns_file[f - 1] if f > 0 else 0
-                right = b_pawns_file[f + 1] if f < 7 else 0
-                if left == 0 and right == 0:
-                    struct_mg += 12 * bc
-                    struct_eg += 15 * bc
-
-
-        for sq in w_pawns_sq:
-            r, f = sq >> 3, sq & 7
-            blocked = False
-            for df in (-1, 0, 1):
-                nf = f + df
-                if 0 <= nf < 8 and b_pawns_file[nf] > 0 and b_pawn_min_rank[nf] > r:
-                    for bsq in b_pawns_sq:
-                        if (bsq & 7) == nf and (bsq >> 3) > r:
-                            blocked = True
-                            break
-                if blocked:
+        rook_on_board = bool(w_rooks_sq) or bool(b_rooks_sq)
+        for (r, f) in w_passed:
+            pb_mg = PASSED_BONUS_MG[r]
+            pb_eg = PASSED_BONUS_EG[r]
+            dist_enemy = abs(bkr - r) + abs(bkf - f)
+            dist_own = abs(wkr - r) + abs(wkf - f)
+            pb_eg += (7 - min(7, dist_enemy)) * 12 - min(7, dist_own) * 8
+            if r >= 5 and rook_on_board:
+                pb_mg = pb_mg * 3 // 2
+                pb_eg = pb_eg * 3 // 2
+            for rsq in w_rooks_sq:
+                if (rsq & 7) == f and (rsq >> 3) < r:
+                    pb_eg += 20
                     break
-            if not blocked:
-                struct_mg += PASSED_BONUS_MG[r]
-                struct_eg += PASSED_BONUS_EG[r]
-                steps = 7 - r
-                if bk >= 0 and max(abs(bkr - 7), abs(bkf - f)) > steps:
-                    struct_eg += 420 + steps * 30
-
-        for sq in b_pawns_sq:
-            r, f = sq >> 3, sq & 7
-            blocked = False
-            for df in (-1, 0, 1):
-                nf = f + df
-                if 0 <= nf < 8 and w_pawns_file[nf] > 0 and w_pawn_max_rank[nf] < r:
-                    for wsq in w_pawns_sq:
-                        if (wsq & 7) == nf and (wsq >> 3) < r:
-                            blocked = True
-                            break
-                if blocked:
+            for rsq in b_rooks_sq:
+                if (rsq & 7) == f and (rsq >> 3) < r:
+                    pb_mg = pb_mg // 2
+                    pb_eg = pb_eg // 2 - 120
                     break
-            if not blocked:
-                struct_mg -= PASSED_BONUS_MG[7 - r]
-                struct_eg -= PASSED_BONUS_EG[7 - r]
-                steps = r
-                if wk >= 0 and max(abs(wkr - 0), abs(wkf - f)) > steps:
-                    struct_eg -= 420 + steps * 30
+            struct_mg += pb_mg
+            struct_eg += pb_eg
+            steps = 7 - r
+            if bk >= 0 and max(abs(bkr - 7), abs(bkf - f)) > steps:
+                struct_eg += 420 + steps * 30
+        for (r, f) in b_passed:
+            pb_mg = PASSED_BONUS_MG[7 - r]
+            pb_eg = PASSED_BONUS_EG[7 - r]
+            dist_enemy = abs(wkr - r) + abs(wkf - f)
+            dist_own = abs(bkr - r) + abs(bkf - f)
+            pb_eg += (7 - min(7, dist_enemy)) * 12 - min(7, dist_own) * 8
+            if r <= 2 and rook_on_board:
+                pb_mg = pb_mg * 3 // 2
+                pb_eg = pb_eg * 3 // 2
+            for rsq in b_rooks_sq:
+                if (rsq & 7) == f and (rsq >> 3) > r:
+                    pb_eg += 20
+                    break
+            for rsq in w_rooks_sq:
+                if (rsq & 7) == f and (rsq >> 3) > r:
+                    pb_mg = pb_mg // 2
+                    pb_eg = pb_eg // 2 - 120
+                    break
+            struct_mg -= pb_mg
+            struct_eg -= pb_eg
+            steps = r
+            if wk >= 0 and max(abs(wkr - 0), abs(wkf - f)) > steps:
+                struct_eg -= 420 + steps * 30
 
+        w_pfiles = sorted({f for _, f in w_passed})
+        b_pfiles = sorted({f for _, f in b_passed})
+        for i in range(len(w_pfiles) - 1):
+            if w_pfiles[i + 1] - w_pfiles[i] == 1:
+                struct_eg += 150
+        for i in range(len(b_pfiles) - 1):
+            if b_pfiles[i + 1] - b_pfiles[i] == 1:
+                struct_eg -= 150
 
         for sq in w_knights_sq:
             r, f = sq >> 3, sq & 7
@@ -599,6 +688,18 @@ class ChessAI:
                     struct_mg -= 16
                     struct_eg -= 12
 
+        if phase <= 12 and (w_rooks_sq or b_rooks_sq or w_knights_sq or b_knights_sq):
+            mob = 0
+            for msq in w_rooks_sq:
+                mob += self._rook_mobility(squares, msq, True)
+            for msq in b_rooks_sq:
+                mob -= self._rook_mobility(squares, msq, False)
+            for msq in w_knights_sq:
+                mob += self._knight_mobility(squares, msq, True)
+            for msq in b_knights_sq:
+                mob -= self._knight_mobility(squares, msq, False)
+            eg += mob * 3
+
         mg += int(struct_mg * pos_mult)
         eg += int(struct_eg * pos_mult)
 
@@ -629,12 +730,14 @@ class ChessAI:
         eg_phase = 24 - mg_phase
         score = (mg * mg_phase + eg * eg_phase) // 24
 
-        if phase <= 6 and abs(score) >= 220 and wk >= 0 and bk >= 0:
+        if phase <= 6 and abs(score) >= 150 and wk >= 0 and bk >= 0:
             king_dist = abs(wkr - bkr) + abs(wkf - bkf)
+            mop_scale = min(1.0, (abs(score) - 150) / 150.0)
+            mop_term = int(CENTER_DIST[bk] * 15) + (14 - king_dist) * 6
             if score > 0:
-                score += int(CENTER_DIST[bk] * 15) + (14 - king_dist) * 6
+                score += int(mop_term * mop_scale)
             else:
-                score -= int(CENTER_DIST[wk] * 15) + (14 - king_dist) * 6
+                score -= int((int(CENTER_DIST[wk] * 15) + (14 - king_dist) * 6) * mop_scale)
 
         if self.variant == "koth":
             hill = (27, 28, 35, 36)
@@ -660,7 +763,10 @@ class ChessAI:
             if wk < 0:
                 score -= 20000
 
-        score += 10 if board.turn == WHITE else -10
+        tempo = 18 if phase >= 16 else (14 if phase >= 8 else 10)
+        score += tempo if board.turn == WHITE else -tempo
+        if board.halfmove > 60 and abs(score) > 50:
+            score = score * max(0, 100 - board.halfmove) // 40
         return score if board.turn == WHITE else -score
 
     def _score_move(self, board: Board, move: int, tt_move: int, ply: int) -> int:
@@ -686,6 +792,79 @@ class ChessAI:
             if move == k[1]:
                 return 290_000
         return self.history[board.turn][from_sq][to_sq]
+
+    @staticmethod
+    def _rook_mobility(squares: List[int], sq: int, white: bool) -> int:
+        r, f = sq >> 3, sq & 7
+        cnt = 0
+        for dr, df in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            nr, nf = r + dr, f + df
+            while 0 <= nr < 8 and 0 <= nf < 8:
+                t = squares[(nr << 3) | nf]
+                if t == EMPTY:
+                    cnt += 1
+                else:
+                    if (t > 0) != white:
+                        cnt += 1
+                    break
+                nr += dr
+                nf += df
+        return cnt
+
+    @staticmethod
+    def _knight_mobility(squares: List[int], sq: int, white: bool) -> int:
+        r, f = sq >> 3, sq & 7
+        cnt = 0
+        for dr, df in ((2, 1), (2, -1), (-2, 1), (-2, -1), (1, 2), (1, -2), (-1, 2), (-1, -2)):
+            nr, nf = r + dr, f + df
+            if 0 <= nr < 8 and 0 <= nf < 8:
+                t = squares[(nr << 3) | nf]
+                if t == EMPTY or (t > 0) != white:
+                    cnt += 1
+        return cnt
+
+    @staticmethod
+    def _non_pawn_material(board: Board) -> int:
+        total = 0
+        for p in board.squares:
+            pt = abs(p)
+            if pt == KNIGHT:
+                total += 320
+            elif pt == BISHOP:
+                total += 330
+            elif pt == ROOK:
+                total += 500
+            elif pt == QUEEN:
+                total += 900
+        return total
+
+    @staticmethod
+    def _progress_bonus(board: Board, move: int) -> int:
+        from_sq = move & 63
+        to_sq = (move >> 6) & 63
+        piece = board.squares[from_sq]
+        pt = abs(piece)
+        bonus = 0
+        if pt == PAWN:
+            if piece > 0:
+                bonus += ((to_sq >> 3) - (from_sq >> 3)) * 2
+            else:
+                bonus += ((from_sq >> 3) - (to_sq >> 3)) * 2
+        elif pt == KING:
+            squares = board.squares
+            targets = [s for s in range(64) if squares[s] == (-PAWN if piece > 0 else PAWN)]
+            if targets:
+                d0 = min(abs((from_sq >> 3) - (t >> 3)) + abs((from_sq & 7) - (t & 7)) for t in targets)
+                d1 = min(abs((to_sq >> 3) - (t >> 3)) + abs((to_sq & 7) - (t & 7)) for t in targets)
+                bonus += (d0 - d1) * 2
+        elif pt == ROOK:
+            f = to_sq & 7
+            squares = board.squares
+            has_w = any(squares[s] == PAWN for s in range(f, 64, 8))
+            has_b = any(squares[s] == -PAWN for s in range(f, 64, 8))
+            if not has_w and not has_b:
+                bonus += 3
+        return max(-5, min(5, bonus))
 
     def _has_non_pawn_material(self, board: Board, side: int) -> bool:
         for p in board.squares:
@@ -737,6 +916,17 @@ class ChessAI:
         scored.sort(key=lambda x: x[0], reverse=True)
 
         for _, mv in scored:
+            to_sq = (mv >> 6) & 63
+            qflag = (mv >> 15) & 7
+            q_victim = PAWN if qflag == FLAG_EN_PASSANT else abs(squares[to_sq])
+            q_attacker = abs(squares[mv & 63])
+            q_promo = (mv >> 12) & 7
+            if (
+                not q_promo
+                and MVV_VICTIM[q_victim] < MVV_VICTIM[q_attacker]
+                and board.is_square_attacked(to_sq, -board.turn)
+            ):
+                continue
             if not board.make_move(mv, record_san=False):
                 continue
             score = -self._quiescence(board, -beta, -alpha, ply + 1)
@@ -780,7 +970,7 @@ class ChessAI:
         tt_move = 0
         tt_entry = self.tt.get(zhash)
         if tt_entry is not None:
-            tt_depth, tt_score, tt_flag, tt_move = tt_entry
+            tt_depth, tt_score, tt_flag, tt_move = tt_entry[0], tt_entry[1], tt_entry[2], tt_entry[3]
             if tt_depth >= depth and ply > 0:
                 if tt_score > MATE_THRESHOLD:
                     tt_score -= ply
@@ -812,7 +1002,7 @@ class ChessAI:
             and ply > 0
             and not in_check
             and beta < MATE_THRESHOLD
-            and self._has_non_pawn_material(board, board.turn)
+            and self._non_pawn_material(board) >= 1500
         ):
             old_ep, old_hash = board.make_null_move()
             r = 2 if depth < 6 else 3
@@ -919,8 +1109,10 @@ class ChessAI:
         else:
             flag = TT_EXACT
 
-        if len(self.tt) < 160000:
-            self.tt[zhash] = (depth, store_score, flag, best_move)
+        old_entry = self.tt.get(zhash)
+        if old_entry is None or old_entry[4] < self.tt_gen or old_entry[0] <= depth or len(self.tt) < 200000:
+            if len(self.tt) < 300000:
+                self.tt[zhash] = (depth, store_score, flag, best_move, self.tt_gen)
 
         return best_score
 
@@ -1086,6 +1278,20 @@ class ChessAI:
                 ]
                 if near_best:
                     best_move, best_score = random.choice(near_best)
+
+        if root_scores and noise_cp == 0 and abs(best_score) < MATE_THRESHOLD:
+            adj_best = best_score
+            for m_t in legal:
+                raw = root_scores.get(m_t)
+                if raw is None or abs(raw) >= MATE_THRESHOLD:
+                    continue
+                if exact_root and m_t not in exact_root:
+                    continue
+                adj = raw + self._progress_bonus(work_board, m_t)
+                if adj > adj_best:
+                    adj_best = adj
+                    best_move = m_t
+                    best_score = raw
 
         elapsed = time.perf_counter() - t0
         cand_list: List[Tuple[str, int]] = []
