@@ -14,3 +14,4 @@ videos/
 video_assets/
 *.egg-info/
 .DS_Store
+AUDIT_v9.md

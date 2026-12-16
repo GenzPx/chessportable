@@ -324,84 +324,7 @@ def react_to_player_move(
 
     return None
 
-BOT_VOICE_OPENING: Dict[str, List[str]] = {
-    "budi": [
-        "Wah main serius nih! Bentar, aku seruput kopi dulu ya~",
-        "Asyik, papan udah panas! Gorengan masih hangat lho di sebelah.",
-    ],
-    "tante_sari": [
-        "Hayo jangan grogi ya, Tante mainnya santai tapi tajam lho!",
-        "Eh rapi banget bukanya, belajar di mana nih?",
-    ],
-    "kakek_hasan": [
-        "Hmm, langkah klasik. Dulu tahun 80-an di pos ronda sering banget keluar ini.",
-        "Pelan-pelan nak, catur itu soal sabar — bukan soal buru-buru.",
-    ],
-    "mittens": [
-        "Meow~ kamu yakin mau masuk jalur ini? Cakar udah siap lho...",
-        "Purr... kelihatannya polos, padahal papan ini punyaku.",
-    ],
-    "raka": [
-        "Wihh, ini pembukaan yang kemarin dibahas di ekskul! Gas!",
-        "Oke oke, aku tau teori ini dikit-dikit — ayo adu cepat!",
-    ],
-    "surya": [
-        "Kalau ada kesempatan gambit, aku langsung sikat ya!",
-        "Jangan main terlalu aman dong, bikin papan ini meledak!",
-    ],
-    "kyoko": [
-        "Struktur rapi... tapi setiap petak lemah akan langsung aku hitung.",
-        "Menarik. Mari kita uji ketelitianmu dari awal.",
-    ],
-    "noctis": [
-        "Langkah pertama sudah tertulis. Sisanya tinggal menunggu celahmu terbuka.",
-        "Papan ini sunyi... sampai satu kesalahan kecil mengubah segalanya.",
-    ],
-    "jim": [
-        "Tunjukkan yang terbaik yang kamu punya. Aku tidak akan menahan diri.",
-        "Menarik. Mari kita lihat sejauh mana rencanamu bertahan.",
-    ],
-    "pak_rt": [
-        "Wah rame nih! Pak RT izin buka papan dulu ya warga!",
-        "Pelan-pelan aja, masih ada gorengan sama teh hangat di samping!",
-    ],
-    "alien": [
-        "Bip-bop! Siap lihat pengorbanan kuda dari galaksi lain?!",
-        "Hati-hati petak f7-mu ya, Alien lagi kelaparan nih!",
-    ],
-    "dimas": [
-        "Langkah pembukaan rapi... tapi nanti kita lihat siapa penguasa endgame.",
-        "Mari kita main bersih sampai pion terakhir.",
-    ],
-    "kaspar": [
-        "Ayo bertarung terbuka! Inisiatif adalah nyawa papan catur!",
-        "Jangan main terlalu pasif — serang dan tunjukkan nyalimu!",
-    ],
-    "omega": [
-        "Analisis dimulai. Gerbang terakhir sebelum Jim 4000.",
-        "Setiap langkahmu sedang dihitung hingga kedalaman akhir.",
-    ],
-    "mbah_dukun": [
-        "Kemenyan sudah menyala... Mbah sudah tau ke mana pionmu bakal melangkah!",
-        "Hati-hati ya nak, jebakan Mbah sering datang tanpa permisi!",
-    ],
-    "siska": [
-        "Ayo speedrun! Jangan kebanyakan mikir, langsung tempur di tengah!",
-        "Kopi es udah di tangan, siap main blitz kencang!",
-    ],
-    "talha": [
-        "Mari kita lihat apakah rajamu bisa bertahan dari badai pengorbanan!",
-        "Materi itu sementara — inisiatif adalah keabadian!",
-    ],
-    "magnus": [
-        "Main tenang, rapi, dan biarkan keunggulan kecil menumpuk di endgame.",
-        "Kita lihat siapa yang lebih sabar menjaga struktur papan.",
-    ],
-    "chronos": [
-        "Chronos aktif — Elo 3950. Seluruh cabang waktu telah terpetakan.",
-        "Satu gerbang terakhir sebelum sang legenda Jim 4000.",
-    ],
-}
+BOT_VOICE_OPENING: Dict[str, List[str]] = {}
 
 def react_bot_vs_bot(
     mover: BotProfile,
@@ -425,9 +348,10 @@ def react_bot_vs_bot(
         return None
 
     if ply == 1:
-        pool = BOT_VOICE_OPENING.get(mover.bot_id)
-        if pool:
-            return random.choice(pool)
+        from .charlines import pick_line
+        line = pick_line(mover.bot_id, "intro")
+        if line:
+            return line
         return f"Siap, {opponent.name}? Aku buka dengan {san}!"
     if gave_check:
         return f"Skak untukmu, {opponent.name}! ({san}) — " + mover.say("check")

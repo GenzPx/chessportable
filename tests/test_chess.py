@@ -282,7 +282,7 @@ class TestAIAndEvolving(unittest.TestCase):
 
         self.assertEqual(_parse_menu_selection("B", prof), ("extra_bots", None))
         self.assertEqual(_parse_menu_selection("13", prof), ("bot", BOT_BY_KEY["13"]))
-        self.assertEqual(_parse_menu_selection("noctis", prof), ("bot", BOT_BY_KEY["19"]))
+        self.assertEqual(_parse_menu_selection("leila", prof), ("bot", BOT_BY_KEY["19"]))
         self.assertEqual(_parse_menu_selection("A", prof), ("adaptive_global", 1000))
         self.assertEqual(_parse_menu_selection("A 1750", prof), ("adaptive_global", 1750))
         self.assertEqual(_parse_menu_selection("A list", prof), ("adaptive_roster", None))
@@ -406,8 +406,8 @@ class TestStorageThemesAndCLI(unittest.TestCase):
                 self.assertIn("A 0-39", menu_txt)
                 self.assertIn("Adaptif 1420", menu_txt)
                 extra_txt = strip_ansi(render_extra_bots_menu(prof2))
-                self.assertIn("Budi", extra_txt)
-                self.assertIn("Chronos", extra_txt)
+                self.assertIn("Elvin", extra_txt)
+                self.assertIn("Andrei", extra_txt)
                 roster_txt = strip_ansi(render_adaptive_roster(prof2))
                 self.assertIn("A 0", roster_txt)
                 self.assertIn("A 29", roster_txt)
@@ -532,8 +532,8 @@ class TestStorageThemesAndCLI(unittest.TestCase):
             self.assertEqual(proc.returncode, 0, f"stderr: {proc.stderr}")
             out = strip_ansi(proc.stdout)
             self.assertIn("Hi! Choose your ai!", out)
-            self.assertIn("(1) [✦] Starrys - Elo 150", out)
-            self.assertIn("(0) [✦] Jim - Elo 4000", out)
+            self.assertIn("(1) [✦] Scurry - Elo 150", out)
+            self.assertIn("(0) [✦] Victoria - Elo 4000", out)
             self.assertIn("Please Type A for adaptive version", out)
             self.assertIn("DAFTAR LAWAN ADAPTIF", out)
             self.assertIn("Lawan Adaptif:", out)
@@ -694,7 +694,7 @@ class TestV32GrandmasterArena(unittest.TestCase):
 
         hm_map, _ = compute_control_map(b_alien, WHITE)
         hm = render_board(b_alien, BOT_BY_KEY["21"], WHITE, heatmap_map=hm_map, hill_highlight=True)
-        self.assertIn("Alien", strip_ansi(hm))
+        self.assertIn("Fangs", strip_ansi(hm))
         bl = render_board(b_alien, BOT_BY_KEY["21"], WHITE, blindfold=True)
         self.assertNotIn("♛", strip_ansi(bl))
 
@@ -707,7 +707,7 @@ class TestV32GrandmasterArena(unittest.TestCase):
                 prof = load_profile()
                 self.assertIn("AKADEMI PEMBUKAAN", strip_ansi(render_trainer_menu(prof)))
                 self.assertIn("ARENA VARIAN CATUR", strip_ansi(render_variants_menu(prof)))
-                self.assertIn("PIALA ELIMINASI", strip_ansi(render_knockout_bracket([("Kamu","Budi"),("Raka","Mittens"),("Surya","Nabila"),("Kyoko","Jim")], ["Kamu",None,None,None], [None,None])))
+                self.assertIn("PIALA ELIMINASI", strip_ansi(render_knockout_bracket([("Kamu","Elvin"),("Arman","Mittens"),("Dmitri","Aisha"),("Mei","Victoria")], ["Kamu",None,None,None], [None,None])))
                 vw_tot, vw_unl = record_variant_win(prof, "chess960")
                 self.assertEqual(vw_tot, 1)
                 self.assertTrue(vw_unl)
@@ -1155,6 +1155,25 @@ class TestV911WorldChampionship(unittest.TestCase):
         self.assertNotIn("\x1b", pgn)
         self.assertNotIn('"[31m', pgn)
         self.assertIn("'[31m", pgn)
+
+    def test_engine_strength_endgame_awareness_and_simulations(self) -> None:
+        from chessportable.bots import BOT_BY_KEY as BK
+        from chessportable.board import move_from, name_to_sq
+
+        ug = BK["39"]
+        self.assertGreaterEqual(ug.max_depth, 20)
+        self.assertGreaterEqual(ug.think_time, 8.0)
+
+        ai = ChessAI()
+        kpk = Board("8/8/8/8/8/8/4P3/k3K3 w - - 0 1")
+        self.assertGreater(ai.evaluate(kpk), 300, "Rule of the square: pion tak terbendung harus dinilai menang")
+        hint = ai.get_hint(kpk, think_time=0.3)
+        self.assertEqual(move_from(hint.move), name_to_sq("e2"), "Langkah terbaik harus mendorong pion")
+
+        start = Board()
+        res = ai._search_root(start, max_depth=3, think_time=0.25, noise_cp=0)
+        self.assertTrue(res.candidates and len(res.candidates) >= 2, "Harus ada laporan simulasi kandidat")
+        self.assertIn(move_to_uci(res.move), [c[0] for c in res.candidates])
 
     def test_cli_range_and_klaim_parse(self) -> None:
         prof = {"adaptive_elo": 1000}

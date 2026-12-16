@@ -337,6 +337,7 @@ class SearchResult:
     elapsed: float
     from_book: bool = False
     memory_note: Optional[str] = None
+    candidates: Optional[List[Tuple[str, int]]] = None
 
 class SearchTimeout(Exception):
     pass
@@ -358,6 +359,7 @@ class ChessAI:
         self.aggression: float = 1.0
         self.positional: float = 1.0
         self.variant: str = "standard"
+        self.check_ext_limit: int = 3
 
     def clear_tables(self) -> None:
         if len(self.tt) > 140000:
@@ -500,6 +502,9 @@ class ChessAI:
             if not blocked:
                 struct_mg += PASSED_BONUS_MG[r]
                 struct_eg += PASSED_BONUS_EG[r]
+                steps = 7 - r
+                if bk >= 0 and max(abs(bkr - 7), abs(bkf - f)) > steps:
+                    struct_eg += 420 + steps * 30
 
         for sq in b_pawns_sq:
             r, f = sq >> 3, sq & 7
@@ -516,6 +521,9 @@ class ChessAI:
             if not blocked:
                 struct_mg -= PASSED_BONUS_MG[7 - r]
                 struct_eg -= PASSED_BONUS_EG[7 - r]
+                steps = r
+                if wk >= 0 and max(abs(wkr - 0), abs(wkf - f)) > steps:
+                    struct_eg -= 420 + steps * 30
 
 
         for sq in w_knights_sq:
@@ -758,7 +766,7 @@ class ChessAI:
                 return 0
 
         in_check = board.in_check()
-        if in_check and extensions < 3 and self.use_pruning:
+        if in_check and extensions < self.check_ext_limit and self.use_pruning:
             depth += 1
             extensions += 1
 
@@ -924,6 +932,7 @@ class ChessAI:
         noise_cp: int = 0,
         uci_biases: Optional[Dict[str, int]] = None,
         time_soft: float = 0.55,
+        verify_top: int = 0,
     ) -> SearchResult:
         t0 = time.perf_counter()
         self.nodes = 0
@@ -1014,6 +1023,25 @@ class ChessAI:
             except SearchTimeout:
                 break
 
+        if verify_top >= 2 and root_scores and completed_depth >= 2:
+            top_moves = sorted(root_scores.items(), key=lambda kv: kv[1], reverse=True)[:verify_top]
+            for vm, vs_old in top_moves:
+                if time.perf_counter() >= self.deadline - 0.01:
+                    break
+                if abs(vs_old) > MATE_THRESHOLD:
+                    continue
+                work_board.make_move(vm, record_san=False)
+                try:
+                    vs = -self._negamax(work_board, completed_depth, -INF, INF, 1, True, 0)
+                except SearchTimeout:
+                    work_board.unmake_move(pop_history=True)
+                    break
+                work_board.unmake_move(pop_history=True)
+                root_scores[vm] = vs
+                if vs > best_score:
+                    best_score = vs
+                    best_move = vm
+
         memory_note: Optional[str] = None
 
         if biases and root_scores and best_score < MATE_THRESHOLD:
@@ -1060,7 +1088,11 @@ class ChessAI:
                     best_move, best_score = random.choice(near_best)
 
         elapsed = time.perf_counter() - t0
-        return SearchResult(best_move, best_score, max(1, completed_depth), self.nodes, elapsed, False, memory_note)
+        cand_list: List[Tuple[str, int]] = []
+        if root_scores:
+            for m_c, s_c in sorted(root_scores.items(), key=lambda kv: kv[1], reverse=True)[:3]:
+                cand_list.append((move_to_uci(m_c), int(s_c)))
+        return SearchResult(best_move, best_score, max(1, completed_depth), self.nodes, elapsed, False, memory_note, cand_list)
 
     def choose_move(
         self,
@@ -1115,6 +1147,7 @@ class ChessAI:
         self.aggression = profile.aggression
         self.positional = profile.positional
         self.variant = variant
+        self.check_ext_limit = 6 if profile.max_depth >= 12 else 3
 
         if variant != "standard":
             self.tt.clear()
@@ -1161,7 +1194,13 @@ class ChessAI:
 
 
         think = time_override if time_override is not None else profile.think_time
-        time_soft = 0.55 if profile.max_depth <= 7 else 0.88
+        if profile.max_depth >= 12:
+            time_soft = 0.97
+        elif profile.max_depth >= 8:
+            time_soft = 0.88
+        else:
+            time_soft = 0.55
+        verify_top = 3 if profile.max_depth >= 12 else (2 if profile.max_depth >= 9 else 0)
         return self._search_root(
             board,
             max_depth=profile.max_depth,
@@ -1169,6 +1208,7 @@ class ChessAI:
             noise_cp=profile.noise_cp,
             uci_biases=uci_biases if uci_biases else None,
             time_soft=time_soft,
+            verify_top=verify_top,
         )
 
     def get_hint(self, board: Board, think_time: float = 0.85) -> SearchResult:

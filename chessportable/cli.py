@@ -2479,6 +2479,13 @@ def play_match(
                 extra_tag = f" {DIM}· langkah buku{RESET}"
             status_note = f"{CYAN}{t('bot_moved', name=active_bot.name, san=f'{BOLD}{bot_san}{RESET}')}{extra_tag}{bot_blast_note}"
 
+            if res.candidates and active_bot.elo >= 5000 and not res.from_book and len(res.candidates) > 1:
+                sim_parts = []
+                for u_c, s_c in res.candidates:
+                    sim_txt = "MATE" if abs(s_c) >= 29000 else f"{s_c / 100.0:+.2f}"
+                    sim_parts.append(f"{u_c} {sim_txt}")
+                status_note += f"\n  {DIM}🔬 Simulasi jalur terdalam: {' · '.join(sim_parts)}{RESET}"
+
             if (
                 variant == "standard"
                 and not bot_draw_offer
