@@ -1,0 +1,292 @@
+{
+  "_doc": "Character manifest ChessPortable — 41 karakter sesuai bots.py. portrait: images/NN-name.jpg",
+  "characters": [
+    {
+      "id": "scurry",
+      "name": "Scurry",
+      "title": "The Skittish Centipede",
+      "name_id": "Scurry",
+      "style": "chibi centipede, nervous"
+    },
+    {
+      "id": "rex",
+      "name": "Rex",
+      "title": "The Loyal Pup",
+      "name_id": "Rex",
+      "style": "golden retriever puppy, loyal"
+    },
+    {
+      "id": "yuki",
+      "name": "Yuki",
+      "title": "The Quiet Student",
+      "name_id": "Yuki",
+      "style": "Japanese schoolboy, quiet"
+    },
+    {
+      "id": "mittens",
+      "name": "Mittens",
+      "title": "The Sly Cat",
+      "name_id": "Mittens",
+      "style": "tuxedo cat, sly"
+    },
+    {
+      "id": "mateo",
+      "name": "Mateo",
+      "title": "The Sharpshooter",
+      "name_id": "Mateo",
+      "style": "Spanish young man, sunny"
+    },
+    {
+      "id": "hugo",
+      "name": "Hugo",
+      "title": "The Positional Master",
+      "name_id": "Hugo",
+      "style": "big friendly German man"
+    },
+    {
+      "id": "jaws",
+      "name": "Jaws",
+      "title": "The Deep-Sea Predator",
+      "name_id": "Jaws",
+      "style": "great white shark, toothy"
+    },
+    {
+      "id": "elena",
+      "name": "Elena",
+      "title": "The Ice-Cold Super-GM",
+      "name_id": "Elena",
+      "style": "Russian woman, ice queen"
+    },
+    {
+      "id": "oliver",
+      "name": "Oliver",
+      "title": "The Prodigy Engine",
+      "name_id": "Oliver",
+      "style": "British prodigy boy, posh"
+    },
+    {
+      "id": "victoria",
+      "name": "Victoria",
+      "title": "The Final Boss",
+      "name_id": "Victoria",
+      "style": "posh British lady, crown"
+    },
+    {
+      "id": "elvin",
+      "name": "Elvin",
+      "title": "The Daydreamer",
+      "name_id": "Elvin",
+      "style": "elf boy, dreamy, pointed ears"
+    },
+    {
+      "id": "amara",
+      "name": "Amara",
+      "title": "The Cheerful Rookie",
+      "name_id": "Amara",
+      "style": "cheerful African girl"
+    },
+    {
+      "id": "arman",
+      "name": "Arman",
+      "title": "The Ambitious Clubber",
+      "name_id": "Arman",
+      "style": "Persian young man, ambitious"
+    },
+    {
+      "id": "hans",
+      "name": "Hans",
+      "title": "The Old Strategist",
+      "name_id": "Hans",
+      "style": "old German strategist, glasses"
+    },
+    {
+      "id": "aisha",
+      "name": "Aisha",
+      "title": "The Structured Captain",
+      "name_id": "Aisha",
+      "style": "Arab woman captain, tidy"
+    },
+    {
+      "id": "dmitri",
+      "name": "Dmitri",
+      "title": "The Gambit Hunter",
+      "name_id": "Dmitri",
+      "style": "Russian man, fur coat, winter"
+    },
+    {
+      "id": "mei",
+      "name": "Mei",
+      "title": "The Tactical Genius",
+      "name_id": "Mei",
+      "style": "Chinese girl, twin buns"
+    },
+    {
+      "id": "lars",
+      "name": "Lars",
+      "title": "The Board Veteran",
+      "name_id": "Lars",
+      "style": "Swedish veteran, beard"
+    },
+    {
+      "id": "howler",
+      "name": "Howler",
+      "title": "The Alpha Predator",
+      "name_id": "Howler",
+      "style": "gray wolf, fierce, scar"
+    },
+    {
+      "id": "leila",
+      "name": "Leila",
+      "title": "The Silent Machine",
+      "name_id": "Leila",
+      "style": "Arab woman, veiled, calm"
+    },
+    {
+      "id": "carlos",
+      "name": "Carlos",
+      "title": "The Street Player",
+      "name_id": "Carlos",
+      "style": "street-smart Latin man, cap"
+    },
+    {
+      "id": "fangs",
+      "name": "Fangs",
+      "title": "The Venomous Trickster",
+      "name_id": "Fangs",
+      "style": "emerald snake, cunning"
+    },
+    {
+      "id": "inky",
+      "name": "Inky",
+      "title": "The Endgame Squeeze",
+      "name_id": "Inky",
+      "style": "purple octopus, tentacles"
+    },
+    {
+      "id": "rusty",
+      "name": "Rusty",
+      "title": "The Cunning Fox",
+      "name_id": "Rusty",
+      "style": "orange fox, sly grin"
+    },
+    {
+      "id": "snappy",
+      "name": "Snappy",
+      "title": "The River Ambusher",
+      "name_id": "Snappy",
+      "style": "green crocodile, jaws snap"
+    },
+    {
+      "id": "hoot",
+      "name": "Hoot",
+      "title": "The Night Thinker",
+      "name_id": "Hoot",
+      "style": "horned owl, moonlit, glasses"
+    },
+    {
+      "id": "sofia",
+      "name": "Sofia",
+      "title": "The Blitz Princess",
+      "name_id": "Sofia",
+      "style": "Spanish princess girl, fast"
+    },
+    {
+      "id": "nadia",
+      "name": "Nadia",
+      "title": "The Queen of Sacrifices",
+      "name_id": "Nadia",
+      "style": "Russian woman, dramatic"
+    },
+    {
+      "id": "isabella",
+      "name": "Isabella",
+      "title": "The Endgame Maestro",
+      "name_id": "Isabella",
+      "style": "Italian elegant woman"
+    },
+    {
+      "id": "andrei",
+      "name": "Andrei",
+      "title": "The Master of Time",
+      "name_id": "Andrei",
+      "style": "Russian man, chess clock"
+    },
+    {
+      "id": "natasha",
+      "name": "Natasha",
+      "title": "The Relentless",
+      "name_id": "Natasha",
+      "style": "spy woman, cold stare"
+    },
+    {
+      "id": "bjorn",
+      "name": "Bjorn",
+      "title": "The Berserker",
+      "name_id": "Bjorn",
+      "style": "viking warrior, axes"
+    },
+    {
+      "id": "freya",
+      "name": "Freya",
+      "title": "The Invisible Wind",
+      "name_id": "Freya",
+      "style": "norse woman, swift, flowing"
+    },
+    {
+      "id": "hector",
+      "name": "Hector",
+      "title": "The Colossus",
+      "name_id": "Hector",
+      "style": "giant Greek man, strong"
+    },
+    {
+      "id": "katarina",
+      "name": "Katarina",
+      "title": "The Avenger",
+      "name_id": "Katarina",
+      "style": "Slavic woman, scarred, fierce"
+    },
+    {
+      "id": "rafael",
+      "name": "Rafael",
+      "title": "The Evolved",
+      "name_id": "Rafael",
+      "style": "futuristic Spanish man, glow"
+    },
+    {
+      "id": "minji",
+      "name": "Min-Ji",
+      "title": "The Total Eclipse",
+      "name_id": "Min-Ji",
+      "style": "Korean girl, dark aura, quiet"
+    },
+    {
+      "id": "valentin",
+      "name": "Valentin",
+      "title": "The God of War",
+      "name_id": "Valentin",
+      "style": "French dramatic swordsman"
+    },
+    {
+      "id": "zara",
+      "name": "Zara",
+      "title": "The All-Knowing",
+      "name_id": "Zara",
+      "style": "mystic woman, glowing eyes"
+    },
+    {
+      "id": "unc_george",
+      "name": "UNC. George",
+      "title": "The Absolute Engine · Melampaui Stockfish 19",
+      "name_id": "Unc. George",
+      "style": "grizzled old man, flat cap"
+    },
+    {
+      "id": "genz",
+      "name": "Genz",
+      "title": "The Creator",
+      "name_id": "GenzPx",
+      "style": "young Indonesian coder, black hoodie, 3 fingers, Asian eyes, smug"
+    }
+  ]
+}

@@ -783,12 +783,12 @@
       "Poisoned but not beaten. Never that."
     ],
     "in_check": [
-      "Check?! GRRR! Who dares?!",
-      "My king is hunted! Then the hunt RETURNS!"
+      "Check?! SSSSS! Someone tempts the venom!",
+      "My king is cornered? Careful... cornered snakes bite harder."
     ],
     "captured": [
-      "My piece! Torn away! GRRR!",
-      "You took my piece... you'll taste those fangs soon."
+      "My piece?! SSSSS... venomous revenge will follow.",
+      "You took my piece... I sssshall remember the tastste of that loss."
     ]
   },
   "mateo": {
@@ -1641,12 +1641,12 @@
       "From trapped... to TRICKSTER KING! Yip!"
     ],
     "in_check": [
-      "Check detected. King unit in danger. *clank clank*",
-      "My king is under attack! Rusty is... concerned."
+      "Check?! Sly move... too sly for my taste.",
+      "My king in danger? Foxes always have an exit. ...Usually."
     ],
     "captured": [
-      "My piece unit has been decommissioned!",
-      "That capture! Right in the rust!"
+      "My piece? Stolen?! From ME?! The fox is FURIOUS.",
+      "Tsk tsk. That was my favorite morsel... I mean piece."
     ]
   },
   "isabella": {
