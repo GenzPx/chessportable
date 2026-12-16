@@ -2572,13 +2572,13 @@ def play_match(
             cmd = ""
             arg = ""
 
-        if cmd in ("help", "?"):
+        if cmd in ("help", "?", "bantuan"):
             print()
             print(render_help())
             print()
             continue
 
-        if cmd in ("q", "quit", "exit"):
+        if cmd in ("q", "quit", "exit", "keluar"):
             return ("quit", None)
 
         if cmd in ("menu", "new"):
@@ -2901,7 +2901,7 @@ def play_match(
             print(f"{YELLOW}Belum bisa klaim remis: butuh pengulangan posisi 3x atau aturan 50 langkah.{RESET}")
             continue
 
-        if cmd == "resign":
+        if cmd in ("resign", "menyerah", "serah", "nyerah"):
             confirm = _safe_input(f"{RED}Yakin mau menyerah?{RESET} [y/N]: ")
             if confirm and confirm.strip().lower() in ("y", "yes", "ya"):
                 res_code = "0-1" if player_color == WHITE else "1-0"
